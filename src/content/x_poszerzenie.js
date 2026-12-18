@@ -552,3 +552,246 @@ ADD('X.4', `
 - **ONZ**: Powszechna Deklaracja (1948), **pakty praw** (1966), Rada Praw Człowieka, Wysoki Komisarz ds. Praw Człowieka, komitety traktatowe,
 - **MTK** (Międzynarodowy Trybunał Karny, Haga, statut rzymski 1998, działa od 2002) – sądzi **osoby** za ludobójstwo, zbrodnie przeciwko ludzkości, zbrodnie wojenne i agresji,
 - **konwencje genewskie** (1949) – międzynarodowe prawo humanitarne; **IV konwencja** chroni **ludność cywilną** w czasie wojny i okupacji (zakaz zabijania, tortur, brania zakładników, deportacji, kar zbiorowych).`);
+
+/* ---------- Dział XI – Ustrój RP ---------- */
+ADD('XI.2', `
+## Typy konstytucji
+- **formalna** – akt o szczególnej nazwie, treści, trybie uchwalania i najwyższej mocy; **materialna** – ogół norm regulujących ustrój, niezależnie od tego, w jakim akcie się znajdują (np. Wielka Brytania nie ma konstytucji formalnej),
+- **pełna** – reguluje całość ustroju i prawa jednostki; **niepełna** – tylko wybrane kwestie (np. **Mała Konstytucja 1992**, bez katalogu praw),
+- **sztywna** – zmiana w trudniejszym trybie niż zwykła ustawa (Polska); **elastyczna** – zmieniana jak zwykła ustawa,
+- **preambuła** – uroczysty wstęp określający wartości, cele i źródła konstytucji.`);
+
+ADD('XI.4', `
+## Konstytucja po 1997 r. – nowelizacje
+- **2006** – **art. 55**: dopuszczenie ekstradycji obywatela polskiego (m.in. na podstawie europejskiego nakazu aresztowania),
+- **2009** – **art. 99 ust. 3**: posłem i senatorem nie może być osoba skazana prawomocnie na karę pozbawienia wolności za przestępstwo umyślne ścigane z oskarżenia publicznego.
+
+**Komisja Konstytucyjna Zgromadzenia Narodowego** (1993–1997) – złożona z posłów i senatorów, przygotowała projekt konstytucji (pierwszym przewodniczącym był A. Kwaśniewski).`);
+
+ADD('XI.6', `
+## Stany nadzwyczajne (art. 228–234)
+| Stan | Przesłanki | Kto wprowadza | Czas |
+|---|---|---|---|
+| **wojenny** | zewnętrzne zagrożenie, zbrojna napaść, obowiązek wspólnej obrony z umowy | **prezydent** na wniosek RM (Sejm zatwierdza w 48 h) | bez limitu |
+| **wyjątkowy** | zagrożenie ustroju, bezpieczeństwa obywateli lub porządku publicznego | **prezydent** na wniosek RM | max **90 dni** + jednorazowo **60** za zgodą Sejmu |
+| **klęski żywiołowej** | katastrofa naturalna lub awaria techniczna | **Rada Ministrów** | max **30 dni**, przedłużenie za zgodą Sejmu |
+
+- w czasie stanu i **90 dni** po nim nie można zmienić Konstytucji, ordynacji wyborczych, skrócić kadencji Sejmu ani przeprowadzić wyborów i referendum – kadencje organów ulegają przedłużeniu,
+- przykłady: stan wojenny 13 XII 1981 (PRL, wprowadzony niekonstytucyjnie), stan wyjątkowy przy granicy z Białorusią (2021), stan klęski żywiołowej po powodzi (wrzesień 2024).
+
+## Pojęcia
+- **prerogatywy** – uprawnienia prezydenta niewymagające **kontrasygnaty** premiera (art. 144 ust. 3, ok. 30), np. desygnowanie premiera, skrócenie kadencji Sejmu, prawo łaski, weto, wniosek do TK, zarządzenie wyborów,
+- **delikt konstytucyjny** – naruszenie Konstytucji lub ustawy w związku z zajmowanym stanowiskiem (nie musi być przestępstwem) → odpowiedzialność przed **Trybunałem Stanu**,
+- **domniemanie kompetencji** – sprawy polityki państwa niezastrzeżone dla innych organów należą do **Rady Ministrów** (art. 146 ust. 2),
+- **minister resortowy** (kieruje działem administracji) i **minister bez teki** (zadania zlecone przez premiera, bez ministerstwa),
+- **exposé** – wystąpienie premiera przedstawiające program rządu przed głosowaniem nad wotum zaufania,
+- **Rada Gabinetowa** – Rada Ministrów obradująca pod przewodnictwem prezydenta w sprawach szczególnej wagi (nie ma kompetencji RM),
+- **Rada Bezpieczeństwa Narodowego** – organ doradczy prezydenta w sprawach bezpieczeństwa,
+- **administracja zespolona** – podporządkowana **wojewodzie** (np. policja, straż pożarna, inspekcja budowlana w województwie); **niezespolona** – podlega bezpośrednio ministrom (np. administracja skarbowa, wojskowa, celna),
+- **służba cywilna** (art. 153) – korpus urzędników zapewniający **zawodowe, rzetelne, bezstronne i politycznie neutralne** wykonywanie zadań państwa.
+
+## Powołanie rządu – trzy kroki (art. 154–155)
+1. **prezydent** desygnuje premiera i powołuje rząd (14 dni od pierwszego posiedzenia Sejmu lub dymisji rządu); premier w 14 dni przedstawia **exposé** i prosi o **wotum zaufania** – **bezwzględna większość** w obecności co najmniej połowy posłów,
+2. jeśli się nie uda – **Sejm** w 14 dni wybiera premiera i rząd **bezwzględną większością**,
+3. jeśli i to zawiedzie – prezydent w 14 dni powołuje rząd, który potrzebuje wotum zaufania **zwykłą większością**; w razie porażki prezydent **skraca kadencję Sejmu**.
+
+## Wotum
+- **wotum zaufania** – z inicjatywy premiera, zwykłą większością,
+- **konstruktywne wotum nieufności** wobec rządu – wniosek co najmniej **46 posłów** ze wskazaniem nowego premiera; uchwała **większością ustawowej liczby posłów (231)**; głosowanie nie wcześniej niż 7 dni od zgłoszenia,
+- **wotum nieufności wobec ministra** – wniosek co najmniej **69 posłów**, uchwała większością ustawowej liczby posłów.`);
+
+ADD('XI.10', `
+## Wybory w Polsce – zestawienie
+| Wybory | Bierne prawo (wiek) | System | Próg |
+|---|---|---|---|
+| **Sejm** | 21 lat | proporcjonalny (d'Hondt), 41 okręgów | **5%** partie, **8%** koalicje (mniejszości zwolnione) |
+| **Senat** | 30 lat | większościowy, 100 okręgów jednomandatowych | – |
+| **Parlament Europejski** | 21 lat | proporcjonalny | 5% |
+| **Prezydent** | 35 lat | większość bezwzględna (ew. II tura) | – |
+| **rada gminy do 20 tys.** | 18 lat | większościowy, okręgi jednomandatowe | – |
+| **rada gminy pow. 20 tys., powiatu, sejmik** | 18 lat | proporcjonalny | 5% |
+| **wójt, burmistrz, prezydent miasta** | 25 lat | większość bezwzględna (ew. II tura) | – |
+
+- **czynne prawo wyborcze** – prawo do głosowania (od 18 lat); **bierne** – prawo do kandydowania,
+- **ordynacja wyborcza** – zbiór przepisów o wyborach (dziś **Kodeks wyborczy** z 2011 r.),
+- **klauzula zaporowa** (próg wyborczy) – minimalny odsetek głosów uprawniający do udziału w podziale mandatów,
+- wybory do Sejmu są **pięcioprzymiotnikowe** (powszechne, równe, bezpośrednie, tajne, **proporcjonalne**), do Senatu i na prezydenta – **czteroprzymiotnikowe** (bez proporcjonalności).
+
+## Systemy wyborcze – ocena
+- **proporcjonalny**: (+) wierne odzwierciedlenie poparcia, reprezentacja mniejszych ugrupowań; (−) rozdrobnienie parlamentu, trudniejsze tworzenie koalicji,
+- **większościowy**: (+) stabilne większości, bliski kontakt posła z okręgiem; (−) „zmarnowane” głosy, nadreprezentacja zwycięzców, słaba reprezentacja mniejszych partii.`);
+
+ADD('XI.11', `
+## Organy Sejmu – uzupełnienie
+- **Konwent Seniorów** – marszałek, wicemarszałkowie i przewodniczący klubów (oraz przedstawiciele porozumień co najmniej 15 posłów); organ opiniodawczy zapewniający współdziałanie klubów,
+- **klub poselski** – min. **15** posłów, **koło** – min. **3** posłów,
+- **mandat wolny** (art. 104) – poseł jest przedstawicielem Narodu, nie wiążą go instrukcje wyborców i nie można go odwołać; **mandat związany (imperatywny)** – przedstawiciel wykonuje instrukcje wyborców i może być przez nich odwołany (np. posłowie ziemscy w I RP),
+- **wygaśnięcie mandatu** – m.in. śmierć, zrzeczenie się, utrata prawa wybieralności, objęcie funkcji niepołączalnej, wyrok Trybunału Stanu.
+
+## Immunitet parlamentarny
+- **materialny** – poseł nie odpowiada za działalność wchodzącą w zakres mandatu (np. wypowiedzi na sali obrad) – także po wygaśnięciu mandatu (chyba że narusza prawa osób trzecich – wtedy za zgodą Sejmu),
+- **formalny (procesowy)** – pociągnięcie do odpowiedzialności karnej tylko za zgodą Sejmu (poseł może sam zgodzić się na pociągnięcie do odpowiedzialności),
+- **nietykalność** – posła nie można zatrzymać ani aresztować bez zgody Sejmu (wyjątek: ujęcie na gorącym uczynku, jeśli zatrzymanie jest niezbędne),
+- **ocena**: (+) chroni niezależność parlamentarzystów przed naciskami władzy wykonawczej; (−) bywa nadużywany jako ochrona przed odpowiedzialnością, narusza zasadę równości wobec prawa.`);
+
+ADD('XI.15', `
+## Rodzaje większości
+- **zwykła** – głosów „za” jest więcej niż „przeciw” (wstrzymujące się nie liczą się); np. większość ustaw,
+- **bezwzględna** – głosów „za” jest więcej niż łącznie „przeciw” i wstrzymujących się (ponad połowa głosujących); np. wotum zaufania w I i II kroku,
+- **kwalifikowana** – określona wyższa proporcja, np. **3/5** (odrzucenie weta prezydenta), **2/3** (zmiana Konstytucji w Sejmie, zgoda na ratyfikację przekazującą kompetencje organizacji międzynarodowej),
+- **większość ustawowej liczby** – ponad połowa składu (np. **231** posłów przy konstruktywnym wotum nieufności).`);
+
+ADD('XI.21', `
+## Zadania samorządu
+- **własne** – lokalne sprawy publiczne realizowane na własną odpowiedzialność (szkoły podstawowe, drogi gminne, wodociągi, odpady, transport lokalny),
+- **zlecone** – zadania administracji rządowej przekazane ustawą wraz ze środkami (dotacja celowa), np. USC, dowody osobiste, wybory,
+- **powierzone** – przejmowane na podstawie **porozumienia** z administracją rządową (dobrowolnie),
+- **zasada subsydiarności (pomocniczości)** – zadania wykonuje możliwie najniższy szczebel władzy, bliski obywatelowi (preambuła Konstytucji).
+
+## Kontrola i nadzór
+- **nadzór** sprawują: premier i **wojewodowie** (zgodność z prawem), w sprawach finansowych – **Regionalne Izby Obrachunkowe (RIO)**,
+- **zarząd komisaryczny** – ustanawiany przez premiera, gdy organy samorządu długotrwale nie wykonują zadań; Sejm może rozwiązać organ stanowiący, który rażąco narusza Konstytucję lub ustawy.
+
+## Referendum lokalne
+- z inicjatywy organu stanowiącego lub na wniosek **10%** mieszkańców (gmina, powiat) / **5%** (województwo),
+- **ważne** przy frekwencji co najmniej **30%**; w sprawie **odwołania** organu – co najmniej **3/5** liczby osób, które brały udział w jego wyborze.`);
+
+ADD('XI.22', `
+## Polityki publiczne
+- **polityka publiczna** – działania państwa (i samorządu) rozwiązujące określone problemy społeczne za pomocą programów, przepisów i środków publicznych,
+- **sektorowe** – dotyczą jednej dziedziny (zdrowotna, edukacyjna, rolna, energetyczna, transportowa),
+- **horyzontalne** – przekrojowe, obejmują wiele sektorów (regionalna, ochrony środowiska, równości szans, cyfryzacji, innowacji),
+- **zasady tworzenia**: diagnoza problemu, konsultacje społeczne, oparcie na danych (*evidence-based*), wybór narzędzi, wdrożenie, **ewaluacja**.
+
+## Polityka fiskalna
+- **funkcje**: **alokacyjna** (finansowanie dóbr publicznych – obrona, drogi), **redystrybucyjna** (przesuwanie dochodów od bogatszych do biedniejszych – podatki progresywne, świadczenia), **stabilizacyjna** (łagodzenie wahań koniunktury),
+- **aktywna** – świadome zmiany podatków i wydatków w celu pobudzenia lub schłodzenia gospodarki (J. M. Keynes); **pasywna** – działanie „automatycznych stabilizatorów” (np. w kryzysie rosną zasiłki, spadają wpływy z podatków bez nowych decyzji),
+- **środki publiczne** – dochody publiczne (podatki, opłaty), środki z UE, przychody z długu,
+- **dług publiczny** – zadłużenie sektora finansów publicznych; Konstytucja (art. 216 ust. 5) zakazuje przekroczenia **3/5 PKB**; **koszty obsługi długu** – odsetki płacone wierzycielom (szybko rosnąca pozycja budżetu),
+- **zagrożenia wysokiego długu**: rosnące odsetki, mniejsze możliwości reagowania na kryzys, utrata zaufania inwestorów, obciążenie przyszłych pokoleń, ryzyko niewypłacalności (Grecja 2010).
+
+## Główne podatki
+- **VAT** – od towarów i usług (pośredni; stawka podstawowa **23%**),
+- **akcyza** – na paliwa, alkohol, wyroby tytoniowe, energię,
+- **PIT** – od dochodów osób fizycznych (skala **12% i 32%**, kwota wolna 30 tys. zł; liniowy 19% dla przedsiębiorców),
+- **CIT** – od dochodów osób prawnych (**19%**, mali podatnicy **9%**),
+- **SD** – od spadków i darowizn, **PCC** – od czynności cywilnoprawnych (np. kupno używanego samochodu, pożyczka),
+- **cło** – opłata za przywóz towarów spoza UE (wspólna taryfa celna; dochód budżetu UE).
+
+## Inne polityki – przykłady
+- **zdrowotna** – NFZ finansuje świadczenia ze **składki zdrowotnej** (9%); problemy: kolejki, braki kadrowe, starzenie się społeczeństwa,
+- **regionalna** – wyrównywanie różnic między regionami; w UE – **polityka spójności** (EFRR, EFS+, Fundusz Spójności),
+- **żywnościowa i rolna** – **Wspólna Polityka Rolna** UE (dopłaty bezpośrednie, rozwój obszarów wiejskich), bezpieczeństwo żywności,
+- **B+R** – nakłady na **badania i rozwój**; w Polsce ok. 1,5% PKB (średnia UE ok. 2,2%).`);
+
+/* ---------- Dział XII – Formy ustroju ---------- */
+ADD('XII.1', `
+## Podstawowe pojęcia ustrojowe
+- **forma rządów** – sposób sprawowania władzy przez głowę państwa: **monarchia** lub **republika**,
+- **system rządów** – układ relacji między władzą ustawodawczą a wykonawczą (parlamentarno-gabinetowy, prezydencki, mieszany),
+- **reżim polityczny** – metody sprawowania władzy: demokratyczny, autorytarny, totalitarny,
+- **ustrój terytorialny**: **państwo unitarne** (jednolite – jeden ośrodek władzy, np. Polska, Francja), państwa złożone: **federacja** (podmioty z własnymi konstytucjami i parlamentami – USA, Niemcy, Szwajcaria, Rosja), **konfederacja** (luźny związek suwerennych państw – historycznie Szwajcaria do 1848 r., USA 1781–1789); **autonomia** – szeroki samorząd regionu (np. Katalonia, Szkocja, Wyspy Alandzkie),
+- **legislatywa** – władza ustawodawcza, **egzekutywa** – wykonawcza, **judykatywa** – sądownicza,
+- **egzekutywa monokratyczna** (jednolita – prezydent jest szefem rządu, USA) i **dualistyczna** (głowa państwa + rząd z premierem – Polska, Francja, Niemcy).
+
+## Klasyczna typologia (Arystoteles, Polibiusz)
+- władza jednego: **monarchia** – zwyrodnienie: **tyrania**,
+- władza nielicznych: **arystokracja** – zwyrodnienie: **oligarchia** (rządy bogatej grupy),
+- władza wielu: **politeja** – zwyrodnienie: **demokracja** (u Polibiusza – **ochlokracja**, rządy motłochu),
+- **timokracja** – rządy osób o wysokim majątku lub poczuciu honoru (Platon), **teokracja** – władza sprawowana w imię religii przez duchownych (Iran, Watykan).
+
+## Głowa państwa
+- **kolegialna**: **Szwajcaria** (7-osobowa Rada Związkowa), **Bośnia i Hercegowina** (3-osobowe Prezydium), **San Marino** (dwaj kapitanowie regenci),
+- **monarchia elekcyjna** – monarcha wybierany: **Watykan** (papież), **Malezja** (rotacyjnie spośród sułtanów), I RP (wolna elekcja).`);
+
+ADD('XII.3', `
+## Parlament – pojęcia
+- **bikameralny** (dwuizbowy – Polska, USA, Wielka Brytania) i **monokameralny** (jednoizbowy – np. Dania, Szwecja, Węgry, Litwa),
+- **izba refleksji** – druga izba poprawiająca ustawy i spowalniająca proces legislacyjny (np. Senat RP),
+- **plenum** – posiedzenie całej izby; **kworum** – minimalna liczba obecnych do podjęcia ważnej decyzji,
+- **spiker** – przewodniczący izby (np. Spiker Izby Gmin, Spiker Izby Reprezentantów),
+- **gabinet cieni** – zespół polityków opozycji przypisanych do resortów, gotowy przejąć rząd (Wielka Brytania).
+
+## Koalicje i rządy
+- **koalicja minimalnie zwycięska** – bez zbędnych partnerów (odejście któregokolwiek pozbawia ją większości),
+- **koalicja minimalnie zwarta** – złożona z partii ideowo najbliższych,
+- **wielka koalicja** – dwóch największych, zwykle rywalizujących partii (np. CDU/CSU i SPD w Niemczech),
+- **rząd mniejszościowy** – rząd bez większości w parlamencie, działający dzięki poparciu partii spoza koalicji lub tolerowaniu.
+
+## Systemy partyjne
+- **jednopartyjny** (ChRL, Korea Płn.), **partii hegemonicznej** (istnieją inne partie, ale nie mogą przejąć władzy – PRL),
+- **partii dominującej** – jedna partia wygrywa wybory przez dłuższy czas w warunkach wolnej konkurencji (np. LDP w Japonii),
+- **dwupartyjny** – rywalizacja dwóch dużych partii (USA – Demokraci i Republikanie; Wielka Brytania historycznie),
+- **wielopartyjny** – kilka partii o realnym znaczeniu, rządy koalicyjne (Polska, Niemcy, Holandia); w Polsce po 2023 r. – system wielopartyjny z dwoma biegunami (KO i PiS).`);
+
+/* ---------- Dział XIII – Polska po 1989 ---------- */
+ADD('XIII.2', `
+## Kalendarium przełomu
+- **1983** – Pokojowa Nagroda Nobla dla **Lecha Wałęsy**,
+- **16 IX 1988** – pierwsze rozmowy w **Magdalence** (poufne spotkania władz i opozycji przygotowujące Okrągły Stół),
+- **30 XI 1988** – telewizyjna debata **Wałęsa – Miodowicz** (szef OPZZ); zwycięstwo Wałęsy w oczach widzów,
+- **23 XII 1988** – **ustawa Wilczka** o działalności gospodarczej (swoboda zakładania firm: „co nie jest zabronione, jest dozwolone”),
+- **6 II – 5 IV 1989** – obrady **Okrągłego Stołu**,
+- **7 IV 1989** – **nowela kwietniowa**: Senat, urząd prezydenta, Zgromadzenie Narodowe, legalizacja „Solidarności”,
+- **4 VI 1989** – **wybory kontraktowe** (65% miejsc w Sejmie gwarantowanych dla PZPR i sojuszników, wolne wybory do Senatu),
+- **12 IX 1989** – Sejm zatwierdza rząd **Tadeusza Mazowieckiego**,
+- **29 XII 1989** – **nowela grudniowa**: nazwa „Rzeczpospolita Polska”, orzeł w koronie, usunięcie kierowniczej roli PZPR,
+- **25 XI i 9 XII 1990** – pierwsze powszechne wybory prezydenckie (**L. Wałęsa** pokonał S. Tymińskiego),
+- **27 X 1991** – pierwsze w pełni wolne wybory do Sejmu,
+- **4 VI 1992** – „**noc teczek**” – odwołanie rządu J. Olszewskiego po ujawnieniu listy agentów,
+- **2 IV 1997** – Konstytucja RP, **12 III 1999** – NATO, **1 V 2004** – UE,
+- **2 IV 2005** – śmierć **Jana Pawła II**, **10 IV 2010** – **katastrofa smoleńska**.
+
+## Pojęcia z epoki
+- **głasnost** (jawność) i **pierestrojka** (przebudowa) – reformy M. Gorbaczowa w ZSRS (od 1985), osłabiające kontrolę nad blokiem wschodnim,
+- **Pomarańczowa Alternatywa** – ruch happeningowy (W. „Major” Fydrych, Wrocław), ośmieszający władze absurdem (krasnoludki),
+- **trzeci obieg** – niezależna kultura młodzieżowa lat 80. (fanziny, muzyka) poza oficjalnym i opozycyjnym (drugim) obiegiem,
+- **reglamentacja** – ograniczanie sprzedaży dóbr; w PRL **kartki** na żywność i inne towary (cukier od 1976 r., powszechnie w latach 1981–1989).
+
+## Jesień Narodów 1989
+- **Węgry** – rozmowy okrągłego stołu, otwarcie granicy z Austrią, proklamowanie republiki (X 1989),
+- **NRD** – masowe demonstracje, **upadek muru berlińskiego (9 XI 1989)**, zjednoczenie Niemiec (**3 X 1990**),
+- **Czechosłowacja** – **aksamitna rewolucja** (XI 1989), prezydentem **V. Havel**,
+- **Bułgaria** – odsunięcie T. Żiwkowa (XI 1989),
+- **Rumunia** – jedyna krwawa rewolucja; obalenie i egzekucja **N. Ceaușescu** (XII 1989).`);
+
+ADD('XIII.3', `
+## Spory o rozliczenie PRL
+- **„gruba kreska”** – określenie z exposé T. Mazowieckiego (VIII 1989) o oddzieleniu odpowiedzialności nowego rządu od przeszłości; krytycy uznali je za rezygnację z rozliczeń komunizmu,
+- **„wojna na górze”** (1990) – konflikt w obozie solidarnościowym między L. Wałęsą (przyspieszenie zmian) a T. Mazowieckim (ewolucja), rozbicie „Solidarności” na partie,
+- **lustracja** – sprawdzanie, czy osoby pełniące funkcje publiczne współpracowały z tajnymi służbami PRL (ustawa lustracyjna 1997, oświadczenia lustracyjne, IPN),
+- **dekomunizacja** – usuwanie wpływów i symboli komunizmu (zmiana nazw ulic, pomników, obniżenie emerytur funkcjonariuszy SB),
+- **spór o Okrągły Stół** – dla jednych pokojowy kompromis i wzór dla regionu, dla innych „zmowa elit” umożliwiająca uwłaszczenie nomenklatury.`);
+
+ADD('XIII.5', `
+## Partie polityczne – zasady
+- **funkcje partii**: wyborcza, programowa, rekrutacyjna (kadry), rządzenia lub opozycji, socjalizacyjna, artykulacji i agregacji interesów,
+- **rejestracja** – wniosek do **Sądu Okręgowego w Warszawie** (ewidencja partii) z podpisami co najmniej **1000** pełnoletnich obywateli i statutem; członkami mogą być tylko obywatele polscy od 18 lat,
+- **subwencja** – coroczne środki z budżetu dla partii, które uzyskały co najmniej **3%** głosów (koalicje **6%**) w wyborach do Sejmu,
+- **dotacja podmiotowa** – jednorazowy zwrot części wydatków wyborczych proporcjonalnie do zdobytych mandatów,
+- partie nie mogą prowadzić działalności gospodarczej ani przyjmować pieniędzy od osób prawnych; mogą finansować się ze składek i wpłat obywateli (z limitami), a wydatki rozliczają przed PKW.
+
+## Ugrupowania lat 90. – przykłady
+**SdRP/SLD** (postkomuniści; A. Kwaśniewski, L. Miller), **PSL** (W. Pawlak), **Unia Demokratyczna/Unia Wolności** (T. Mazowiecki, B. Geremek, L. Balcerowicz), **Kongres Liberalno-Demokratyczny** (D. Tusk, J. K. Bielecki), **Porozumienie Centrum** (J. Kaczyński), **ZChN**, **KPN** (L. Moczulski), **Samoobrona** (A. Lepper), **AWS** (1996–2001; M. Krzaklewski, rząd J. Buzka).`);
+
+ADD('XIII.7', `
+## Reformy i zjawiska
+- **„terapia szokowa”** – szybkie wprowadzenie rynku w pakiecie Balcerowicza: uwolnienie cen, wymienialność złotego, ograniczenie dotacji, **popiwek** (podatek od ponadnormatywnych wynagrodzeń), urealnienie stóp procentowych,
+- **skutki społeczne**: bezrobocie (wcześniej nieznane), upadek PGR-ów i wielkich zakładów, spadek realnych płac na początku dekady, ubóstwo; z drugiej strony – koniec niedoborów i kolejek, rozwój przedsiębiorczości, szybki wzrost PKB od 1992 r.,
+- **cztery reformy rządu AWS (1999)**: **administracyjna** (16 województw, powiaty), **emerytalna** (trzy filary, OFE), **zdrowotna** (kasy chorych), **oświatowa** (gimnazja),
+- **industrializacja** (PRL) – forsowna budowa przemysłu ciężkiego (Nowa Huta) kosztem rolnictwa i konsumpcji.`);
+
+ADD('XIII.8', `
+**Powszechna prywatyzacja** – program **Narodowych Funduszy Inwestycyjnych** (od 1995 r.): obywatele kupowali za symboliczną opłatę (20 zł) **świadectwa udziałowe**, wymieniane na akcje NFI zarządzających kilkuset przedsiębiorstwami; efekty okazały się skromne.`);
+
+ADD('XIII.10b', `
+## Wybrane afery i komisje śledcze
+- **afera Rywina** (2002) – producent filmowy L. Rywin zaproponował Agorze (wydawcy „Gazety Wyborczej”) korzystny kształt ustawy medialnej za łapówkę 17,5 mln USD w imieniu „grupy trzymającej władzę”; pierwsza sejmowa komisja śledcza (2003–2004), symbol kryzysu zaufania do rządów SLD,
+- **Amber Gold** (2012) – piramida finansowa w Gdańsku, która oszukała ok. 19 tys. klientów; komisja śledcza (2016–2019) badała zaniedbania państwa (prokuratura, KNF).`);
+
+ADD('XIII.11', `
+## Główne linie sporu
+- **IV Rzeczpospolita** (hasło PiS z 2005 r.) – postulat gruntownej naprawy państwa: walka z korupcją (powołanie **CBA**), lustracja, rozliczenie „układu” postkomunistycznego, silniejsza władza wykonawcza,
+- **„Polska liberalna” vs „Polska solidarna”** (kampania 2005) – spór PO i PiS o model gospodarki i państwa,
+- **katastrofa smoleńska** (10 IV 2010; 96 ofiar, w tym prezydent **L. Kaczyński**) – raporty rosyjskiego MAK i polskiej komisji J. Millera wskazały na błędy w pilotażu i trudne warunki, podkomisja A. Macierewicza (2016–2023) forsowała tezę o wybuchu; spór głęboko spolaryzował scenę polityczną,
+- **spór aborcyjny** – ustawa z 1993 r. („kompromis aborcyjny”: trzy przesłanki), wyrok TK z **22 X 2020 r.** usuwający przesłankę embriopatologiczną i masowe protesty (Strajk Kobiet); dalsze propozycje liberalizacji i zaostrzenia po 2023 r.`);

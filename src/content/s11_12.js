@@ -368,7 +368,7 @@ R('XI.24', 'wyjaśnia, jakie są w RP źródła dochodów samorządu terytorialn
    - **udziały w podatkach** państwowych: **PIT** i **CIT** (największa pozycja; od 2025 r. nowy system oparty na ustawie o dochodach JST z 2024 r.),
    - **podatki i opłaty lokalne** (głównie gminne): **od nieruchomości**, **rolny**, **leśny**, **od środków transportowych**, opłata targowa, miejscowa, uzdrowiskowa, od posiadania psów (fakultatywna),
    - **opłaty** (np. za gospodarowanie odpadami, parkingi), dochody z **majątku** (najem, sprzedaż), odsetki, mandaty, spadki i darowizny.
-2. **Subwencja ogólna** – środki z budżetu państwa przekazywane **bez określonego przeznaczenia** (samorząd sam decyduje, na co je wyda); wyrównuje różnice w zamożności (np. część **oświatowa**, wyrównawcza, równoważąca).
+2. **Subwencja ogólna** – środki z budżetu państwa przekazywane **bez określonego przeznaczenia** (samorząd sam decyduje, na co je wyda); wyrównuje różnice w zamożności i uzupełnia dochody samorządów; **od 2025 r.** (nowa ustawa o dochodach JST) nie ma już osobnej części oświatowej – szkoły finansuje się głównie z większego udziału w PIT i CIT, a państwo uwzględnia tzw. **potrzeby oświatowe** przy wyliczaniu środków.
 3. **Dotacje celowe** – środki z budżetu państwa lub funduszy **na konkretny cel**, np. na **zadania zlecone z zakresu administracji rządowej** (np. wydawanie dowodów osobistych, USC), na inwestycje; **środki z UE**.
 4. **Przychody zwrotne** – kredyty, pożyczki, obligacje komunalne.
 
