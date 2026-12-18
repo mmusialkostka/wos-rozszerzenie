@@ -8,14 +8,14 @@ D = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(D, 'src')
 r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
 
-JS = ['dsl.js', 'content/s01_05.js', 'content/s06_10.js', 'content/s11_12.js', 'content/s13_15.js', '__XLSX__',
+JS = ['dsl.js', 'content/s01_05.js', 'content/s06_10.js', 'content/s11_12.js', 'content/s13_15.js', 'content/x_poszerzenie.js', '__XLSX__',
       'data_people.js', 'data_extra.js', '__PHOTOS__', 'core.js', 'app.js']
 
 # Pytania i pojęcia (a od wersji 2 także zadania sprawdzające) są w pytania.xlsx – edytowalne w Excelu.
 sys.path.insert(0, os.path.join(D, 'tools'))
 import xlsx_io
 def req_ids():
-    js = "global.window=global;const fs=require('fs');" + ''.join("eval(fs.readFileSync(%s,'utf8'));" % json.dumps(os.path.join(S, f)) for f in JS[:5]) + "process.stdout.write(JSON.stringify(Object.keys(WOS.REQ)))"
+    js = "global.window=global;const fs=require('fs');" + ''.join("eval(fs.readFileSync(%s,'utf8'));" % json.dumps(os.path.join(S, f)) for f in JS[:6]) + "process.stdout.write(JSON.stringify(Object.keys(WOS.REQ)))"
     return set(json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, encoding='utf-8', check=True).stdout))
 RIDS = req_ids()
 QS, TERMS, ERRS, WB = xlsx_io.read(os.path.join(D, 'pytania.xlsx'), RIDS)
