@@ -2,24 +2,24 @@
    DANE DO ĆWICZEŃ SPECJALNYCH
    ============================================================ */
 var WOS = window.WOS || (window.WOS = {});
-WOS.ASOF = 'październik 2026';
+WOS.ASOF = 'grudzień 2026';
 /* matura z WOS (poziom rozszerzony) – termin główny wg harmonogramu CKE */
 WOS.MATURA = '2027-05-12T09:00:00';
 
-/* ---------- Partie w Sejmie (stan na X 2026) ---------- */
+/* ---------- Partie w Sejmie (stan na XII 2026, api.sejm.gov.pl) ---------- */
 WOS.PARTIES = [
-  { id: 'KO', name: 'Koalicja Obywatelska', short: 'KO', color: '#e8590c', leader: 'Donald Tusk', seats: 156, ideo: 'centrum, liberalizm, chadecja (centroprawica i centrolewica)', ep: 'EPL', note: 'Do 25 X 2025 r. Platforma Obywatelska; połączyła się z Nowoczesną i Inicjatywą Polską.' },
+  { id: 'KO', name: 'Koalicja Obywatelska', short: 'KO', color: '#e8590c', leader: 'Donald Tusk', seats: 154, ideo: 'centrum, liberalizm, chadecja (centroprawica i centrolewica)', ep: 'EPL', note: 'Do 25 X 2025 r. Platforma Obywatelska; połączyła się z Nowoczesną i Inicjatywą Polską.' },
   { id: 'PiS', name: 'Prawo i Sprawiedliwość', short: 'PiS', color: '#1c3f94', leader: 'Jarosław Kaczyński', seats: 147, ideo: 'konserwatyzm narodowy, solidaryzm społeczny', ep: 'EKR', note: 'Kandydat na premiera: Przemysław Czarnek.' },
-  { id: 'RP', name: 'Rozwój Plus', short: 'R+', color: '#0b7285', leader: 'Mateusz Morawiecki', seats: 40, ideo: 'konserwatyzm, prawica gospodarcza', ep: 'EKR', note: 'Klub od 30 VII 2026 r. (rozłam w PiS); przewodniczący klubu: Łukasz Schreiber.' },
+  { id: 'RP', name: 'Rozwój Plus', short: 'R+', color: '#0b7285', leader: 'Mateusz Morawiecki', seats: 41, ideo: 'konserwatyzm, prawica gospodarcza', ep: 'EKR', note: 'Klub od 30 VII 2026 r. (rozłam w PiS); przewodniczący klubu: Łukasz Schreiber.' },
   { id: 'PSL', name: 'Polskie Stronnictwo Ludowe', short: 'PSL', color: '#2b8a3e', leader: 'Władysław Kosiniak-Kamysz', seats: 32, ideo: 'agraryzm, chadecja', ep: 'EPL', note: 'Klub: PSL – Trzecia Droga.' },
   { id: 'NL', name: 'Nowa Lewica', short: 'NL', color: '#c92a2a', leader: 'Włodzimierz Czarzasty', seats: 21, ideo: 'socjaldemokracja', ep: 'S&D', note: 'Koalicyjny Klub Parlamentarny Lewicy (z PPS i Unią Pracy).' },
   { id: 'Konf', name: 'Konfederacja Wolność i Niepodległość', short: 'Konf.', color: '#212529', leader: 'Sławomir Mentzen i Krzysztof Bosak', seats: 16, ideo: 'nacjonalizm (Ruch Narodowy) i libertarianizm (Nowa Nadzieja)', ep: 'PfE / ESN', note: 'Federacja Nowej Nadziei i Ruchu Narodowego; kieruje nią Rada Liderów.' },
-  { id: 'P2050', name: 'Polska 2050 Rzeczypospolitej Polskiej', short: 'PL2050', color: '#f2b705', leader: 'Katarzyna Pełczyńska-Nałęcz', seats: 15, ideo: 'centrum, chadecja, ekologia', ep: 'Renew', note: 'Założona przez Szymona Hołownię; nazwa zmieniona w III 2026 r.' },
+  { id: 'P2050', name: 'Polska 2050 Rzeczypospolitej Polskiej', short: 'PL2050', color: '#f2b705', leader: 'Paweł Śliz', seats: 15, ideo: 'centrum, chadecja, ekologia', ep: 'Renew', note: 'Założona przez Szymona Hołownię; przewodniczący od 2 XII 2026 r. (wcześniej K. Pełczyńska-Nałęcz, I–X 2026).' },
   { id: 'Centrum', name: 'Centrum (klub)', short: 'Centrum', color: '#7048e8', leader: 'Paulina Hennig-Kloska', seats: 15, ideo: 'centrum', ep: '–', note: 'Klub od II 2026 r. (rozłam w Polsce 2050); przewodniczący klubu: Mirosław Suchoń.' },
   { id: 'Razem', name: 'Razem', short: 'Razem', color: '#870000', leader: 'Adrian Zandberg i Aleksandra Owca', seats: 4, ideo: 'lewica socjaldemokratyczna', ep: '–', note: 'Koło poselskie; partia opuściła klub Lewicy w 2024 r.' },
   { id: 'KKP', name: 'Konfederacja Korony Polskiej', short: 'KKP', color: '#5c3d2e', leader: 'Grzegorz Braun', seats: 3, ideo: 'skrajna prawica, monarchizm', ep: 'niezrzeszeni', note: 'Koło poselskie.' }
 ];
-WOS.SEJM_OTHER = { 'Demokracja Bezpośrednia (koło)': 4, 'niezrzeszeni': 7 };
+WOS.SEJM_OTHER = { 'Demokracja Bezpośrednia (koło)': 3, 'niezrzeszeni': 9 };
 
 /* ---------- Doktryny: rozpoznaj po postulacie ---------- */
 WOS.DOCTRINES = ['konserwatyzm', 'liberalizm', 'nacjonalizm', 'socjalizm', 'chadecja'];
@@ -229,13 +229,13 @@ WOS.CHARTS = [
       ['Który komitet wygrał wybory do PE w 2024 r.?', ['PiS', 'KO', 'Konfederacja', 'Lewica'], 1, ''],
       ['Porównaj frekwencję w wyborach do PE (2024) i do Sejmu (2023):', ['była podobna', 'w wyborach do PE była o ok. 34 pkt proc. niższa', 'w wyborach do PE była wyższa', 'nie da się porównać'], 1, '40,65% wobec 74,38%.']
     ] },
-  { id: 'sejm2026', title: 'Liczba posłów w klubach i kołach (X 2026)', src: 'api.sejm.gov.pl', req: 'XIII.6', type: 'hbar', unit: 'posłów',
-    data: [['KO', 156], ['PiS', 147], ['Rozwój Plus', 40], ['PSL – Trzecia Droga', 32], ['Lewica', 21], ['Konfederacja', 16], ['Polska 2050', 15], ['Centrum', 15], ['niezrzeszeni', 7], ['Razem (koło)', 4], ['Demokracja Bezpośrednia (koło)', 4], ['KKP (koło)', 3]],
+  { id: 'sejm2026', title: 'Liczba posłów w klubach i kołach (XII 2026)', src: 'api.sejm.gov.pl', req: 'XIII.6', type: 'hbar', unit: 'posłów',
+    data: [['KO', 154], ['PiS', 147], ['Rozwój Plus', 41], ['PSL – Trzecia Droga', 32], ['Lewica', 21], ['Konfederacja', 16], ['Polska 2050', 15], ['Centrum', 15], ['niezrzeszeni', 9], ['Razem (koło)', 4], ['Demokracja Bezpośrednia (koło)', 3], ['KKP (koło)', 3]],
     note: 'Razem 460 posłów. Klub – min. 15 posłów, koło – min. 3.',
     qs: [
-      ['Ile posłów liczy łącznie KO, PSL, Lewica, Polska 2050 i Centrum?', ['224', '239', '252', '231'], 1, '156 + 32 + 21 + 15 + 15 = 239 – większość (powyżej 230).'],
+      ['Ile posłów liczy łącznie KO, PSL, Lewica, Polska 2050 i Centrum?', ['222', '237', '252', '231'], 1, '154 + 32 + 21 + 15 + 15 = 237 – większość (powyżej 230).'],
       ['Które ugrupowania mają dokładnie minimalną liczbę posłów potrzebną do utworzenia klubu?', ['Konfederacja', 'Polska 2050 i Centrum', 'Lewica', 'Razem'], 1, 'Po 15 posłów.'],
-      ['Gdyby PiS i Rozwój Plus znów działały razem, ile miałyby posłów?', ['167', '187', '194', '207'], 1, '147 + 40 = 187.']
+      ['Gdyby PiS i Rozwój Plus znów działały razem, ile miałyby posłów?', ['168', '188', '194', '207'], 1, '147 + 41 = 188.']
     ] },
   { id: 'referenda', title: 'Frekwencja w referendach ogólnokrajowych III RP', src: 'PKW', req: 'XI.17', type: 'vbar', unit: '%',
     data: [['1996', 32.4], ['1997', 42.9], ['2003', 58.9], ['2015', 7.8], ['2023', 40.9]],

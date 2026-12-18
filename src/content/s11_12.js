@@ -180,7 +180,7 @@ R('XI.11', 'wymienia główne organy Sejmu i Senatu RP', `
 Sejm i Senat obradujące wspólnie (przewodniczy Marszałek Sejmu, a w zastępstwie Marszałek Senatu) – m.in. zaprzysiężenie prezydenta, postawienie prezydenta w stan oskarżenia, uznanie trwałej niezdolności prezydenta, wysłuchanie orędzia.`);
 
 R('XI.12', 'wymienia aktualnych marszałków obu izb polskiego parlamentu', `
-**Stan na październik 2026 r.** (sprawdź aktualność przed egzaminem):
+**Stan na grudzień 2026 r.** (sprawdź aktualność przed egzaminem):
 
 - **Marszałek Sejmu: Włodzimierz Czarzasty** (Nowa Lewica) – od **18 listopada 2025 r.**; zastąpił **Szymona Hołownię** (Polska 2050), który był marszałkiem od 13 listopada 2023 r. Zmiana wynikała z **umowy koalicyjnej** o rotacji na stanowisku marszałka.
 - **Marszałek Senatu: Małgorzata Kidawa-Błońska** (Koalicja Obywatelska) – od **13 listopada 2023 r.** (wcześniej, w latach 2015, była marszałkiem Sejmu).
@@ -341,6 +341,8 @@ R('XI.23', 'przedstawia źródła dochodów budżetu państwa i kierunki wydatk�
 - **dochody: 647,2 mld zł**,
 - **wydatki: 918,9 mld zł**,
 - **deficyt: ok. 271,7 mld zł** (dług publiczny ok. 54% PKB wg metodologii krajowej).
+
+! **Budżet na 2027 r.** – Sejm uchwalił ustawę budżetową **4 grudnia 2026 r.** (236 za, 206 przeciw): dochody ok. **696,4 mld zł**, wydatki ok. **977,6 mld zł**, deficyt **do 281,2 mld zł**; na obronę **198,1 mld zł (4,51% PKB)**. Dalej: Senat, ewentualne poprawki, podpis prezydenta (sprawdź ostateczne kwoty).
 
 ## Źródła dochodów
 - **podatki pośrednie**: **VAT** (ok. **341,5 mld zł** – największe źródło), **akcyza** (ok. 103,3 mld – paliwa, alkohol, wyroby tytoniowe, energia),

@@ -472,7 +472,7 @@ Zwróć uwagę na: **ośrodek** (CBOS, IBRiS, Opinia24, United Surveys, OGB), **
 
 ## Inne wskaźniki (CBOS 2026)
 - oceny działalności (wrzesień 2026): **Sejm** – 30% dobrze / 57% źle, **Senat** 34% / 42%,
-- ranking zaufania do polityków (wrzesień 2026): na czele **prezydent Karol Nawrocki** (ok. 53% zaufania),
+- ranking zaufania do polityków (listopad 2026): na czele **prezydent Karol Nawrocki** (52%), dalej **W. Kosiniak-Kamysz** (40%) i **R. Sikorski** (39%); premier **D. Tusk** – 32% (6. miejsce),
 - **zaufanie społeczne**: ok. 3/4 Polaków uważa, że wobec innych trzeba być ostrożnym.
 
 Typowe zjawiska: **nieufność wobec polityków**, niski prestiż zawodu posła, polaryzacja – oceny instytucji silnie zależą od sympatii partyjnych.`);

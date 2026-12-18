@@ -71,26 +71,26 @@ Funkcje partii: **wyborcza**, **programowa**, **rekrutacyjna** (kadry), artykula
   - **jawność** – coroczne sprawozdania finansowe badane przez **PKW**; sankcje (utrata subwencji).`);
 
 R('XIII.6', 'wymienia reprezentowane w parlamencie RP partie polityczne oraz osoby stojące na ich czele', `
-**Stan na październik 2026 r.** – scena polityczna szybko się zmienia; sprawdź aktualność przed egzaminem (sejm.gov.pl).
+**Stan na grudzień 2026 r.** – scena polityczna szybko się zmienia; sprawdź aktualność przed egzaminem (sejm.gov.pl).
 
 ## Partie i ugrupowania reprezentowane w Sejmie X kadencji
 | Ugrupowanie | Lider | Klub / koło (posłowie) |
 |---|---|---|
-| **Koalicja Obywatelska** (25 X 2025 r. Platforma Obywatelska zmieniła nazwę na KO i połączyła się z Nowoczesną i Inicjatywą Polską; w klubie także Zieloni) | **Donald Tusk** (premier) | KP KO – **156** |
+| **Koalicja Obywatelska** (25 X 2025 r. Platforma Obywatelska zmieniła nazwę na KO i połączyła się z Nowoczesną i Inicjatywą Polską; w klubie także Zieloni) | **Donald Tusk** (premier) | KP KO – **154** |
 | **Prawo i Sprawiedliwość** | **Jarosław Kaczyński** (prezes) | KP PiS – **147** |
-| **Rozwój Plus** (klub od VII 2026, rozłam w PiS; partia w budowie) | **Mateusz Morawiecki**; przew. klubu Łukasz Schreiber | KP Rozwój Plus – **40** |
+| **Rozwój Plus** (klub od VII 2026, rozłam w PiS; partia w budowie) | **Mateusz Morawiecki**; przew. klubu Łukasz Schreiber | KP Rozwój Plus – **41** |
 | **Polskie Stronnictwo Ludowe** | **Władysław Kosiniak-Kamysz** | KP PSL – Trzecia Droga – **32** |
 | **Nowa Lewica** (w klubie także PPS i Unia Pracy) | **Włodzimierz Czarzasty** | Koalicyjny KP Lewicy – **21** |
 | **Konfederacja** (Nowa Nadzieja + Ruch Narodowy) | **Sławomir Mentzen** i **Krzysztof Bosak** (Rada Liderów) | KP Konfederacja – **16** |
-| **Polska 2050 Rzeczypospolitej Polskiej** | **Katarzyna Pełczyńska-Nałęcz** (od I 2026; wcześniej Sz. Hołownia) | KP Polska 2050 – **15** |
+| **Polska 2050 Rzeczypospolitej Polskiej** | **Paweł Śliz** (od 2 XII 2026; wcześniej K. Pełczyńska-Nałęcz, I–X 2026, a do I 2026 Sz. Hołownia) | KP Polska 2050 – **15** |
 | **Centrum** (klub od II 2026, rozłam w Polsce 2050) | **Paulina Hennig-Kloska**; przew. klubu Mirosław Suchoń | KP Centrum – **15** |
 | **Razem** | **Adrian Zandberg** i **Aleksandra Owca** (współprzewodniczący) | Koło Razem – **4** |
-| **Demokracja Bezpośrednia** | przew. koła Jarosław Sachajko | Koło – **4** |
+| **Demokracja Bezpośrednia** | przew. koła Jarosław Sachajko | Koło – **3** |
 | **Konfederacja Korony Polskiej** | **Grzegorz Braun** (eurodeputowany) | Koło KKP – **3** |
 
-Posłów niezrzeszonych: **7**. Łącznie **460** (dane: api.sejm.gov.pl).
+Posłów niezrzeszonych: **9**. Łącznie **460** (dane: api.sejm.gov.pl).
 
-**Rząd**: premier **Donald Tusk** (koalicja KO, PSL, Lewica, Polska 2050 i Centrum). **Prezydent**: **Karol Nawrocki** (od 6 VIII 2025, kandydat popierany przez PiS).`);
+**Rząd**: premier **Donald Tusk** (koalicja KO, PSL, Lewica, Polska 2050 i Centrum); wicepremierzy: **W. Kosiniak-Kamysz**, **R. Sikorski**, **A. Domański** (od XI 2026). W X 2026 r. z rządu odeszła K. Pełczyńska-Nałęcz – ministrem funduszy i polityki regionalnej została **Agnieszka Bartol** (XI 2026). **Prezydent**: **Karol Nawrocki** (od 6 VIII 2025, kandydat popierany przez PiS).`);
 
 R('XIII.7', 'charakteryzuje, na czym polegała transformacja gospodarcza w Polsce po 1989 roku', `
 Przejście od **gospodarki centralnie planowanej** do **gospodarki rynkowej**.

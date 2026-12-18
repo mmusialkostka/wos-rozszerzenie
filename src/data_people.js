@@ -9,14 +9,15 @@ WOS.PEOPLE = [];
 WOS.PEOPLE_CATS = { scena: 'Polska scena polityczna (2026)', prez: 'Prezydenci III RP', prem: 'Premierzy III RP', mysl: 'Myśliciele i teoretycy', mniej: 'Mniejszości i kultura', swiat: 'Świat i Unia Europejska' };
 (function () {
   function P(name, cat, desc, req, short) { WOS.PEOPLE.push({ name: name, cat: cat, desc: desc, req: req, short: short || name }); }
-  // scena polityczna – stan na X 2026
+  // scena polityczna – stan na XII 2026
   P('Karol Nawrocki', 'scena', 'Prezydent RP od 6 sierpnia 2025 r.; wcześniej prezes IPN.', 'XI.6');
   P('Donald Tusk', 'scena', 'Premier (od XII 2023 r.; wcześniej 2007–2014), lider Koalicji Obywatelskiej; przewodniczący Rady Europejskiej 2014–2019.', 'XIII.6');
   P('Włodzimierz Czarzasty', 'scena', 'Marszałek Sejmu od 18 XI 2025 r., przewodniczący Nowej Lewicy.', 'XI.12');
   P('Małgorzata Kidawa-Błońska', 'scena', 'Marszałek Senatu od 13 XI 2023 r. (Koalicja Obywatelska).', 'XI.12');
   P('Jarosław Kaczyński', 'scena', 'Prezes Prawa i Sprawiedliwości (od 2003 r.); premier 2006–2007.', 'XIII.6');
   P('Władysław Kosiniak-Kamysz', 'scena', 'Prezes PSL; wicepremier i minister obrony narodowej.', 'XIII.6');
-  P('Katarzyna Pełczyńska-Nałęcz', 'scena', 'Przewodnicząca Polski 2050 (od I 2026 r.).', 'XIII.6');
+  P('Katarzyna Pełczyńska-Nałęcz', 'scena', 'Przewodnicząca Polski 2050 (I–X 2026) i minister funduszy; w X 2026 r. odeszła z rządu i została usunięta z partii.', 'XIII.6');
+  P('Paweł Śliz', 'scena', 'Przewodniczący Polski 2050 od 2 XII 2026 r.; poseł z Krakowa.', 'XIII.6');
   P('Sławomir Mentzen', 'scena', 'Lider Nowej Nadziei, współprzewodniczący Rady Liderów Konfederacji.', 'XIII.6');
   P('Krzysztof Bosak', 'scena', 'Lider Ruchu Narodowego, współprzewodniczący Rady Liderów Konfederacji; wicemarszałek Sejmu.', 'XIII.6');
   P('Grzegorz Braun', 'scena', 'Lider Konfederacji Korony Polskiej, eurodeputowany.', 'XIII.6');

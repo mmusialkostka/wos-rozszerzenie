@@ -500,9 +500,10 @@
       return runQuiz({ title: 'Partie i liderzy', back: '#/partie', items: build(), rebuild: build });
     }
     var tot = WOS.PARTIES.reduce(function (a, p) { return a + p.seats; }, 0) + 15;
+    var oth = Object.keys(WOS.SEJM_OTHER).reduce(function (a, k) { return a + WOS.SEJM_OTHER[k]; }, 0);
     var h = head('Partie i liderzy', 'Ugrupowania reprezentowane w Sejmie X kadencji – stan na ' + esc(WOS.ASOF) + '. Liczby posłów wg api.sejm.gov.pl.', '#/cwicz');
     h += '<div class="row"><a class="btn primary" href="#/partie/quiz">' + ic('target') + 'Quiz: partie i liderzy</a><a class="btn" href="#/pkt/XIII.6">Notatka XIII.6</a></div>';
-    h += '<section class="card"><h2>Sejm – 460 posłów</h2><div class="seatbar" role="img" aria-label="Podział miejsc w Sejmie">' + WOS.PARTIES.map(function (p) { return '<i style="flex:' + p.seats + ';background:' + p.color + '" title="' + esc(p.short) + ': ' + p.seats + '"></i>'; }).join('') + '<i style="flex:15;background:var(--line2)" title="koło DB i niezrzeszeni: 15"></i></div><p class="muted small">Większość ustawowa: 231. Pozostali: koło Demokracja Bezpośrednia (4), niezrzeszeni (7).</p></section>';
+    h += '<section class="card"><h2>Sejm – 460 posłów</h2><div class="seatbar" role="img" aria-label="Podział miejsc w Sejmie">' + WOS.PARTIES.map(function (p) { return '<i style="flex:' + p.seats + ';background:' + p.color + '" title="' + esc(p.short) + ': ' + p.seats + '"></i>'; }).join('') + '<i style="flex:' + oth + ';background:var(--line2)" title="pozostali: ' + oth + '"></i></div><p class="muted small">Większość ustawowa: 231. Pozostali: ' + Object.keys(WOS.SEJM_OTHER).map(function (k) { return esc(k) + ' – ' + WOS.SEJM_OTHER[k]; }).join(', ') + '.</p></section>';
     h += '<section class="parties">' + WOS.PARTIES.map(function (p) {
       return '<div class="card party"><div class="phead2"><span class="plogo" style="background:' + p.color + '">' + esc(p.short) + '</span><div><b>' + esc(p.name) + '</b><small>' + p.seats + ' posłów</small></div></div><dl><dt>Lider</dt><dd>' + esc(p.leader) + '</dd><dt>Profil</dt><dd>' + esc(p.ideo) + '</dd><dt>Grupa w PE</dt><dd>' + esc(p.ep) + '</dd></dl><p class="muted small">' + esc(p.note) + '</p></div>';
     }).join('') + '</section>';
