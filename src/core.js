@@ -189,7 +189,7 @@ var WOS = window.WOS || (window.WOS = {});
     if (RM) return;
     var c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
     var W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext('2d');
-    var cols = ['#4c6ef5', '#f59f00', '#12b886', '#fa5252', '#be4bdb'];
+    var cols = ['#1e2f5e', '#d9a21b', '#18794e', '#a9bbe3', '#c2313e'];
     var P = []; for (var i = 0; i < 110; i++) P.push({ x: W / 2 + (Math.random() - .5) * 120, y: H / 3, vx: (Math.random() - .5) * 13, vy: Math.random() * -11 - 3, r: Math.random() * 7 + 3, c: pick(cols), a: Math.random() * 6 });
     var t0 = performance.now();
     (function f(t) {

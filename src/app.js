@@ -115,6 +115,7 @@
       (due ? 'Masz <b>' + due + '</b> pojęć do powtórki i ' + nl + ' nowych na dziś.' : nl ? 'Powtórki zrobione. Na dziś czeka <b>' + nl + '</b> nowych pojęć.' : 'Wszystkie powtórki i nowe pojęcia na dziś zrobione. Pora na ćwiczenia!') + '</p>' +
       '<div class="hero-btns"><a class="btn light" href="#/fiszki">' + ic('cards') + 'Fiszki' + (due + nl ? ' <span class="badge-n">' + (due + nl) + '</span>' : '') + '</a><a class="btn ghostw" href="#/blyskawica">' + ic('zap') + 'Błyskawica 60 s</a></div></div>' +
       '<div class="hero-r"><div class="bigring">' + bigRing(L.pct) + '<div><b>' + (L.i + 1) + '</b><small>poziom</small></div></div><p><b>' + esc(L.name) + '</b><br><small>' + S.xp + ' XP' + (L.next ? ' · do awansu: ' + (L.to - S.xp) : '') + '</small></p></div></section>';
+    h += weekStrip();
     if (!S.seenIntro) h += '<section class="card intro"><h2>' + ic('info') + ' Jak korzystać</h2><p>Aplikacja jest zbudowana wokół <b>podstawy programowej WOS (zakres rozszerzony)</b>. Każdy punkt ma notatkę, pojęcia i pytania. Za punkt zdobywasz gwiazdki: ★ – przeczytana notatka, ★★ – min. 60% poprawnych odpowiedzi (5+ pytań), ★★★ – min. 80% (10+ pytań).</p><p>Za poprawne odpowiedzi rośnie <b>combo</b> (×2, ×3, ×4), a z nim XP. Codziennie zrób kilka fiszek – powtórki pojawiają się wtedy, kiedy zaczynasz zapominać.</p><div class="row"><a class="btn primary" href="#/podstawa">Otwórz mapę podstawy</a><button class="btn ghost" id="hideIntro">Rozumiem</button></div></section>';
     h += '<section class="kpis"><div class="kpi">' + ic('book') + '<b>' + read + '<small>/' + reqs.length + '</small></b><span>przeczytane notatki</span></div><div class="kpi">' + ic('star') + '<b>' + s2 + '</b><span>punkty na ★★</span></div><div class="kpi">' + ic('trophy') + '<b>' + s3 + '</b><span>punkty na ★★★</span></div><div class="kpi">' + ic('cards') + '<b>' + SRS.mastery().learning + '</b><span>pojęć w powtórkach</span></div></section>';
     h += '<h2 class="sec">Ćwiczenia</h2><section class="tiles">' + EX.slice(0, 8).map(tile).join('') + '</section><p class="center"><a href="#/cwicz" class="btn ghost">Wszystkie ćwiczenia ' + ic('next') + '</a></p>';
@@ -123,10 +124,20 @@
     main.innerHTML = h;
     var hi = $('#hideIntro'); if (hi) hi.onclick = function () { S.seenIntro = true; G.save(); route(); };
   };
+  function weekStrip() {
+    var t = U.today(), dow = (new Date().getDay() + 6) % 7, names = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], h = '';
+    for (var i = 0; i < 7; i++) {
+      var d = t - dow + i, date = new Date((d * 86400000) + new Date().getTimezoneOffset() * 60000);
+      var act = S.days.indexOf(d) >= 0 && (S.xpLog[d] || 0) > 0, goal = S.goalDays.indexOf(d) >= 0;
+      h += '<div class="day' + (d === t ? ' today' : '') + (act ? ' act' : '') + (goal ? ' goal' : '') + '" title="' + (goal ? 'cel dzienny osiągnięty' : act ? 'dzień nauki' : '') + '">' + names[i] + '<b>' + date.getDate() + '</b><i></i></div>';
+    }
+    var st = G.streak();
+    return '<section class="card" style="padding:0"><div class="weekhead"><h2>Twój tydzień</h2><span class="tag ' + (st ? 'mid' : 'info') + '">' + ic('flame') + (st ? 'seria: ' + st + ' ' + (st === 1 ? 'dzień' : 'dni') : 'zacznij serię dziś') + '</span></div><div class="week">' + h + '</div></section>';
+  }
   function bigRing(p) { var r = 44, c = 2 * Math.PI * r; return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="bg"/><circle cx="50" cy="50" r="' + r + '" class="fg" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - p)) + '"/></svg>'; }
   function secTile(s) {
     var tot = s.reqs.length * 3, got = s.reqs.reduce(function (a, r) { return a + G.stars(r); }, 0);
-    return '<a class="sectile" href="#/dzial/' + s.id + '" style="--h:' + SEC_HUE[s.id] + '"><span class="sic">' + ic(SEC_IC[s.id]) + '</span><span class="snum">' + s.id + '</span><b>' + esc(s.title) + '</b>' + bar(got, tot, 'thin') + '<small>' + got + '/' + tot + ' ★</small></a>';
+    return '<a class="sectile" href="#/dzial/' + s.id + '" style="--h:' + SEC_HUE[s.id] + '"><span class="sic">' + ic(SEC_IC[s.id]) + '</span><span class="sbody"><span class="snum">Dział ' + s.id + '</span><b>' + esc(s.title) + '</b><span class="sbar">' + bar(got, tot, 'thin') + '<small>' + got + '/' + tot + ' ★</small></span></span></a>';
   }
 
   /* ============================================================
@@ -143,10 +154,17 @@
     h += '<div class="row"><a class="btn primary" href="#/quiz/' + id + '">' + ic('target') + 'Quiz z działu</a><a class="btn" href="#/fiszki/' + id + '">' + ic('cards') + 'Fiszki z działu</a></div>';
     h += '<section class="reqlist">' + s.reqs.map(function (r) {
       var q = WOS.QS.filter(function (x) { return x.req === r; }).length, st = G.reqStat(r);
-      return '<a class="reqrow" href="#/pkt/' + r + '"><span class="rid">' + reqLabel(r) + '</span><span class="rtxt">' + esc(WOS.REQ[r].text) + '<small>' + q + ' pytań' + (st.n ? ' · ' + Math.round(100 * st.ok / st.n) + '% poprawnych' : '') + (st.r ? ' · notatka ' + ic('check') : '') + '</small></span>' + starHTML(G.stars(r)) + '</a>';
+      return '<a class="reqrow" href="#/pkt/' + r + '"><span class="rid">' + reqLabel(r) + '</span><span class="rtxt">' + esc(WOS.REQ[r].text) + '<small>' + reqTag(r) + q + ' pytań' + (st.n ? ' · ' + Math.round(100 * st.ok / st.n) + '% poprawnych' : '') + (st.r ? ' · notatka ' + ic('check') : '') + '</small></span>' + starHTML(G.stars(r)) + '</a>';
     }).join('') + '</section>';
     main.innerHTML = h;
   };
+  function reqTag(r) {
+    var st = G.reqStat(r), s = G.stars(r);
+    if (s === 3) return '<span class="tag ok">opanowane</span>';
+    if (st.n >= 4 && st.ok / st.n < 0.6) return '<span class="tag bad">do powtórki</span>';
+    if (st.n || st.r) return '<span class="tag info">w trakcie</span>';
+    return '';
+  }
   V.pkt = function (id, tab) {
     var r = WOS.REQ[id]; if (!r) return go('#/podstawa');
     var s = secOf(r.sec), idx = s.reqs.indexOf(id), all = Object.keys(WOS.REQ), gi = all.indexOf(id);
@@ -154,7 +172,7 @@
     tab = tab || 'notatka';
     var terms = WOS.TERMS.filter(function (t) { return t.req === id; }), qs = WOS.QS.filter(function (q) { return q.req === id; }), st = G.reqStat(id);
     var h = head('<span class="secbadge" style="--h:' + SEC_HUE[r.sec] + '">' + ic(SEC_IC[r.sec]) + reqLabel(id) + '</span>', '', '#/dzial/' + r.sec);
-    h += '<section class="card reqhead" style="--h:' + SEC_HUE[r.sec] + '"><p class="kicker">Uczeń…</p><p class="reqtext">' + esc(r.text) + '</p><div class="reqmeta">' + starHTML(G.stars(id)) + '<span>' + (st.n ? st.ok + '/' + st.n + ' poprawnych' : 'jeszcze bez odpowiedzi') + '</span></div></section>';
+    h += '<section class="card reqhead" style="--h:' + SEC_HUE[r.sec] + '"><p class="kicker">Uczeń…</p><p class="reqtext">' + esc(r.text) + '</p><div class="reqmeta">' + starHTML(G.stars(id)) + reqTag(id) + '<span>' + (st.n ? st.ok + '/' + st.n + ' poprawnych' : 'jeszcze bez odpowiedzi') + '</span></div></section>';
     h += '<div class="tabs" role="tablist">' + [['notatka', 'Notatka', 'book'], ['pojecia', 'Pojęcia (' + terms.length + ')', 'cards'], ['cwicz', 'Ćwicz (' + qs.length + ')', 'target']].map(function (t) {
       return '<a role="tab" aria-selected="' + (t[0] === tab) + '" class="tab ' + (t[0] === tab ? 'on' : '') + '" href="#/pkt/' + id + '/' + t[0] + '">' + ic(t[2]) + t[1] + '</a>';
     }).join('') + '</div>';
@@ -316,7 +334,7 @@
     ['#/os', 'order', 'Oś czasu', 'ułóż wydarzenia', 110],
     ['#/egzamin', 'grad', 'Egzamin próbny', '30 pytań, 30 minut', 0]
   ];
-  function tile(t) { return '<a class="tile" href="' + t[0] + '" style="--h:' + t[4] + '"><span class="tic">' + ic(t[1]) + '</span><b>' + t[2] + '</b><small>' + t[3] + '</small></a>'; }
+  function tile(t) { return '<a class="tile" href="' + t[0] + '" style="--h:' + t[4] + '"><span class="tic">' + ic(t[1]) + '</span><span class="tt"><b>' + t[2] + '</b><small>' + t[3] + '</small></span></a>'; }
   V.cwicz = function () {
     main.innerHTML = head('Ćwiczenia', 'Każda poprawna odpowiedź to XP, a seria poprawnych – combo ×2, ×3, ×4.') + '<section class="tiles">' + EX.map(tile).join('') + '</section>';
   };
@@ -436,7 +454,7 @@
       return runQuiz({ title: 'Kto to? – ' + cats[cat], back: '#/osoby', items: build(), rebuild: build });
     }
     var h = head('Kto to?', 'Rozpoznawanie polityków, myślicieli i postaci z podstawy programowej. Zdjęcia: Wikimedia Commons (autorzy i licencje pod zdjęciami).', '#/cwicz');
-    h += '<section class="tiles">' + Object.keys(cats).map(function (c) { var n = WOS.PEOPLE.filter(function (p) { return p.cat === c; }).length; return '<a class="tile" href="#/osoby/' + c + '" style="--h:' + ({ scena: 15, prez: 0, prem: 225, mysl: 265, mniej: 140, swiat: 190 }[c]) + '"><span class="tic">' + ic(c === 'mysl' ? 'book' : c === 'swiat' ? 'globe' : 'user') + '</span><b>' + cats[c] + '</b><small>' + n + ' osób · quiz</small></a>'; }).join('') + '</section>';
+    h += '<section class="tiles">' + Object.keys(cats).map(function (c) { var n = WOS.PEOPLE.filter(function (p) { return p.cat === c; }).length; return tile(['#/osoby/' + c, c === 'mysl' ? 'book' : c === 'swiat' ? 'globe' : 'user', cats[c], n + ' osób · quiz', { scena: 15, prez: 0, prem: 225, mysl: 265, mniej: 140, swiat: 190 }[c]]); }).join('') + '</section>';
     h += '<h2 class="sec">Galeria</h2><div class="chips">' + Object.keys(cats).map(function (c, i) { return '<button class="chip ' + (i === 0 ? 'on' : '') + '" data-c="' + c + '">' + cats[c] + '</button>'; }).join('') + '</div><section class="gallery" id="gal"></section>';
     main.innerHTML = h;
     function gal(c) {
@@ -750,6 +768,10 @@
     var h = head('Profil');
     h += '<section class="card profile"><div class="bigring">' + bigRing(L.pct) + '<div><b>' + (L.i + 1) + '</b><small>poziom</small></div></div><div><h2>' + esc(L.name) + '</h2><p class="muted">' + S.xp + ' XP' + (L.next ? ' · następny stopień: ' + esc(L.next) + ' (' + (L.to - S.xp) + ' XP)' : '') + '</p><div class="ladder">' + G.LEVELS.map(function (l, i) { return '<span class="' + (i <= L.i ? 'on' : '') + '" title="' + l[0] + ' XP">' + esc(l[1]) + '</span>'; }).join('') + '</div></div></section>';
     h += '<section class="kpis"><div class="kpi">' + ic('flame') + '<b>' + G.streak() + '</b><span>dni z rzędu</span></div><div class="kpi">' + ic('target') + '<b>' + acc + '%</b><span>skuteczność (' + S.cnt.answers + ' odp.)</span></div><div class="kpi">' + ic('zap') + '<b>' + S.cnt.comboBest + '</b><span>najdłuższe combo</span></div><div class="kpi">' + ic('grad') + '<b>' + S.cnt.examBest + '%</b><span>najlepszy egzamin</span></div></section>';
+ h += '<h2 class="sec">Postęp w działach</h2><section class="card"><div class="secbars">' + WOS.SECS.map(function (s) {
+      var tot = s.reqs.length * 3, got = s.reqs.reduce(function (a, r) { return a + G.stars(r); }, 0);
+      return '<a href="#/dzial/' + s.id + '" title="' + esc(s.id + '. ' + s.title + ': ' + got + '/' + tot + ' gwiazdek') + '"><span class="bt" style="--h:' + SEC_HUE[s.id] + '"><i style="height:' + Math.round(100 * got / tot) + '%"></i></span>' + s.id + '</a>';
+    }).join('') + '</div><p class="muted small" style="margin:10px 0 0">Wysokość słupka = odsetek zdobytych gwiazdek w dziale.</p></section>';
     h += '<h2 class="sec">Odznaki (' + Object.keys(S.badges).length + '/' + G.BADGES.length + ')</h2><section class="badges">' + G.BADGES.map(function (b) { return '<div class="bdg ' + (S.badges[b[0]] ? 'got' : '') + '"><span class="bic">' + ic(b[3]) + '</span><b>' + esc(b[1]) + '</b><small>' + esc(b[2]) + '</small></div>'; }).join('') + '</section>';
     h += '<h2 class="sec">Ustawienia</h2><section class="card form"><label>Cel dzienny (XP) <input type="number" id="goal" min="20" max="500" step="10" value="' + s.goal + '"></label><label>Nowe pojęcia dziennie <input type="number" id="npd" min="0" max="60" value="' + s.newPerDay + '"></label><label class="sw"><input type="checkbox" id="snd"' + (s.sound ? ' checked' : '') + '> Dźwięki</label><label>Motyw <select id="th"><option value="">systemowy</option><option value="light"' + (s.theme === 'light' ? ' selected' : '') + '>jasny</option><option value="dark"' + (s.theme === 'dark' ? ' selected' : '') + '>ciemny</option></select></label></section>';
     h += '<section class="card"><h2>Kopia postępu</h2><p class="muted">Postęp jest zapisany w tej przeglądarce. Eksportuj go, by przenieść na inne urządzenie.</p><div class="row"><button class="btn" id="exp">Eksportuj</button><label class="btn">Importuj<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="rst">Wyzeruj</button></div></section>';
