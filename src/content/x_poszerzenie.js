@@ -276,3 +276,279 @@ ADD('VII.10', `
 
 ## Prognozy
 według ONZ ludność świata (ok. **8,2 mld** w 2025 r.) osiągnie szczyt ok. **10,3 mld** w połowie lat 80. XXI w.; prawie cały przyrost przypadnie na **Afrykę Subsaharyjską** i część Azji, a Europa, Japonia, Chiny i Korea Płd. będą się kurczyć.`);
+
+/* ---------- Dział VI – Społeczeństwo obywatelskie ---------- */
+ADD('VI.1', `
+## Trzy sektory życia publicznego
+- **I sektor – publiczny**: państwo i samorząd (władza, przymus, budżet),
+- **II sektor – prywatny (rynkowy)**: przedsiębiorstwa nastawione na zysk,
+- **III sektor – pozarządowy**: organizacje społeczne **non-profit** (stowarzyszenia, fundacje), działające dobrowolnie na rzecz dobra wspólnego.
+
+## Warunki dobrego społeczeństwa obywatelskiego
+wysoki **kapitał społeczny** i zaufanie, wolność zrzeszania się, **pluralizm**, demokratyczne państwo prawa, niezależne media, aktywni i świadomi obywatele, decentralizacja władzy (samorząd).
+
+## Społeczeństwo obywatelskie w dziejach Polski
+- **I RP** – samorządność szlachecka (sejmiki, konfederacje), idea „złotej wolności” i odpowiedzialności obywatela za Rzeczpospolitą (**republikanizm**),
+- **zabory** – **praca organiczna** i praca u podstaw (Wielkopolska: Bazar Poznański, kasy, kółka rolnicze; H. Cegielski, K. Marcinkowski), **Kasy Stefczyka** (1890), tajne nauczanie,
+- **II RP** – bujny rozwój stowarzyszeń, spółdzielni, harcerstwa; **II wojna** – **Polskie Państwo Podziemne** (tajna oświata, sądy, Rada Pomocy Żydom „Żegota”),
+- **PRL** – oficjalne organizacje kontrolowane przez partię; niezależne inicjatywy: **KOR** (1976), **NSZZ „Solidarność”** (1980), drugi obieg wydawniczy,
+- **dziś** – ok. 100 tys. aktywnych organizacji pozarządowych, wolontariat, **budżety obywatelskie**, inicjatywy lokalne; słabością pozostaje niski poziom zrzeszania się i zaufania.`);
+
+ADD('VI.4', `
+## Porównanie form organizacji
+| Forma | Kto zakłada | Rejestracja | Osobowość prawna |
+|---|---|---|---|
+| **stowarzyszenie rejestrowe** | min. **7 osób** | **KRS** (sąd rejonowy) | tak |
+| **stowarzyszenie zwykłe** | min. **3 osoby** | ewidencja **starosty** | nie (ma jednak zdolność prawną; bez działalności gospodarczej) |
+| **fundacja** | **fundator** (osoba fizyczna lub prawna) – przeznacza majątek na cel | akt notarialny, **KRS** | tak; **nie ma członków** |
+| **OPP** | status dla stowarzyszenia/fundacji po **2 latach** działalności pożytku publicznego | wpis w KRS | – (otrzymuje **1,5% podatku** PIT) |
+
+## Statut stowarzyszenia musi określać m.in.
+nazwę, teren działania i siedzibę, **cele i sposoby ich realizacji**, nabywanie i utratę członkostwa, prawa i obowiązki członków, **władze** (zarząd, organ kontroli – **komisja rewizyjna**, która kontroluje zarząd i finanse), sposób uzyskiwania środków, zasady zmiany statutu i rozwiązania.
+
+**KRS** (Krajowy Rejestr Sądowy) – rejestr sądowy składający się z rejestru przedsiębiorców, rejestru stowarzyszeń i innych organizacji oraz rejestru dłużników niewypłacalnych.
+
+## Think tanki (ośrodki analityczne)
+- **państwowe**: **PISM** (Polski Instytut Spraw Międzynarodowych), **OSW** (Ośrodek Studiów Wschodnich),
+- **niezależne**: Fundacja im. Stefana Batorego, Instytut Spraw Publicznych, Klub Jagielloński, Warsaw Enterprise Institute, Instytut Sobieskiego.`);
+
+ADD('VI.6', `
+## Rodzaje spółdzielni – przykłady
+- **SKOK** – spółdzielcze kasy oszczędnościowo-kredytowe (nawiązują do kas **F. Stefczyka**),
+- **banki spółdzielcze**, **spółdzielnie mieszkaniowe**, **spółdzielnie mleczarskie** i rolnicze,
+- **SKR** – spółdzielnie kółek rolniczych (usługi maszynowe dla rolników),
+- **spółdzielnie socjalne** – tworzone przez osoby zagrożone wykluczeniem (bezrobotni, niepełnosprawni) w celu **reintegracji społecznej i zawodowej**,
+- spółdzielnie pracy, spożywców („Społem”), uczniowskie.
+
+! Spółdzielnia różni się od spółki: **każdy członek ma jeden głos** bez względu na wniesiony udział, a celem jest zaspokajanie potrzeb członków, a nie tylko zysk.`);
+
+ADD('VI.7', `
+## Dialog społeczny
+- **centrale związkowe** (ogólnokrajowe zrzeszenia związków): **NSZZ „Solidarność”**, **OPZZ**, **Forum Związków Zawodowych**,
+- **organizacje pracodawców**: m.in. Konfederacja **Lewiatan**, **Pracodawcy RP**, **Business Centre Club**, **Związek Rzemiosła Polskiego**,
+- **Rada Dialogu Społecznego** (od **2015 r.**, zastąpiła Komisję Trójstronną) – forum rządu, związków zawodowych i pracodawców (m.in. negocjacje płacy minimalnej),
+- **samorządy zawodowe** (art. 17 Konstytucji) – zrzeszają obowiązkowo przedstawicieli zawodów zaufania publicznego (lekarze, adwokaci, radcy prawni, notariusze) i czuwają nad ich wykonywaniem.
+
+## Związki zawodowe – ocena
+- **zalety**: ochrona praw pracowników, negocjowanie płac i warunków pracy (układy zbiorowe), równowaga sił wobec pracodawcy, udział w stanowieniu prawa pracy,
+- **wady**: ryzyko upolitycznienia, blokowanie reform i restrukturyzacji, ochrona interesów wąskich grup kosztem innych, niskie uzwiązkowienie w Polsce (ok. 10%).
+
+## Grupy interesu i lobbing
+- **lobbing** – legalne wpływanie na decyzje władz w interesie określonej grupy; w Polsce reguluje go ustawa z **2005 r.** o działalności lobbingowej (rejestr lobbystów zawodowych),
+- **zalety**: dostarczanie wiedzy eksperckiej, reprezentacja interesów; **wady**: przewaga silnych i bogatych grup, ryzyko korupcji, brak przejrzystości.`);
+
+/* ---------- Dział VIII – Polityka ---------- */
+ADD('VIII.1', `
+## Typy kultury politycznej (G. Almond, S. Verba)
+- **zaściankowa (parochialna)** – brak wiedzy i zainteresowania polityką państwa; ludzie żyją sprawami lokalnymi (społeczności plemienne, odizolowane),
+- **poddańcza** – obywatele znają decyzje władz, ale nie uczestniczą w ich podejmowaniu; bierne posłuszeństwo (typowa dla państw autorytarnych),
+- **uczestnicząca** – obywatele są świadomi swojego wpływu i aktywnie biorą udział w polityce (demokracje),
+- **kultura obywatelska** – mieszanka z przewagą uczestniczącej (wzorcowo: Wielka Brytania, USA).
+
+## Partycypacja polityczna
+- **konwencjonalna** – zgodna z procedurami: udział w wyborach i referendach, członkostwo w partii, kontakt z posłem, petycje,
+- **niekonwencjonalna** – demonstracje, strajki, bojkoty, blokady, **nieposłuszeństwo obywatelskie**,
+- **symboliczna** – manifestowanie poglądów gestem (np. wywieszenie flagi, wpięcie symbolu, zmiana zdjęcia profilowego).
+
+**Nieposłuszeństwo obywatelskie** – świadome, **publiczne** i **pokojowe** złamanie niesprawiedliwego prawa z gotowością poniesienia kary (H. D. Thoreau, M. Gandhi, M. L. King).
+
+## Frekwencja w Polsce
+tradycyjnie niska (wybory do Sejmu 1991 – ok. 43%), rekordowa w **2023 r.** – **74,4%**; najniższa w wyborach do PE i samorządowych; przyczyny absencji: brak zaufania, poczucie braku wpływu, brak wiedzy.
+
+## Sondaże – plusy i minusy
+(+) informują o nastrojach, pomagają partiom poznać oczekiwania, kontrolują władzę; (−) mogą wpływać na wyborców (**efekt bandwagonu** – głos na faworyta, efekt „straconego głosu”), błędy próby, manipulacja pytaniami.`);
+
+ADD('VIII.2', `
+## Podstawowe pojęcia
+- **polityka** – działalność związana ze zdobywaniem, sprawowaniem i utrzymaniem władzy w państwie; także sztuka rządzenia dla dobra wspólnego (Arystoteles),
+- **myśl polityczna** – ogół idei i poglądów na temat państwa, władzy i polityki; **doktryna polityczna** – uporządkowany zbiór poglądów, wskazujący cele i metody ich realizacji,
+- **kompromis polityczny** – porozumienie stron, z których każda rezygnuje z części żądań,
+- **wspólnota polityczna** – ogół obywateli państwa połączonych wspólnymi instytucjami, prawem i wartościami; w Konstytucji – „**My, Naród Polski – wszyscy obywatele Rzeczypospolitej**” (Preambuła), art. 4 (władza zwierzchnia należy do Narodu).
+
+## Lewica i prawica – geneza
+podział z **francuskiego Zgromadzenia Narodowego (1789)**: po lewej stronie zasiadali zwolennicy zmian i ograniczenia władzy króla, po prawej – obrońcy tradycji i monarchii.
+- **lewica** – równość, sprawiedliwość społeczna, aktywna rola państwa w gospodarce, świeckość, prawa mniejszości,
+- **prawica** – tradycja, religia, naród, wolny rynek (prawica liberalna) lub interwencjonizm narodowy (prawica konserwatywna).
+
+**Teoria zderzenia cywilizacji** (S. Huntington, 1993/1996) – po zimnej wojnie główne konflikty będą przebiegać na granicach wielkich cywilizacji (zachodniej, islamskiej, chińskiej, prawosławnej itd.), a nie między ideologiami czy państwami.`);
+
+ADD('VIII.3', `
+## Inne nurty myśli politycznej
+- **anarchizm** – postulat zniesienia państwa i wszelkiej przymusowej władzy; życie w dobrowolnych wspólnotach (P. J. Proudhon, M. Bakunin, P. Kropotkin; w Polsce E. Abramowski – kooperatywy),
+- **libertarianizm** – skrajny liberalizm: maksimum wolności jednostki, minimalne państwo lub jego brak, niskie podatki, deregulacja (R. Nozick, F. A. von Hayek; w Polsce J. Korwin-Mikke, S. Mentzen),
+- **socjaldemokracja** – reformistyczna lewica: gospodarka rynkowa połączona z państwem opiekuńczym, progresywne podatki, silne związki zawodowe.`);
+
+ADD('VIII.4', `
+## Pojęcia pomocnicze
+- **absolutyzm** – monarchia, w której władca skupia pełnię władzy, nieograniczonej prawem (np. Ludwik XIV: „Państwo to ja”),
+- **autorytaryzm** – rządy jednostki lub wąskiej grupy z ograniczeniem pluralizmu, ale bez totalnej kontroli życia prywatnego i bez obowiązkowej ideologii,
+- **monopartyjność** – istnienie jednej legalnej partii, sprawującej monopol władzy (ZSRS, III Rzesza).
+
+## Cechy państwa totalitarnego
+monopartyjność, wódz i **kult jednostki**, obowiązująca **ideologia**, terror policji politycznej i **obozy**, **propaganda** i cenzura, kontrola gospodarki, mediów, edukacji i życia prywatnego, mobilizacja mas i likwidacja społeczeństwa obywatelskiego.
+
+## Społeczeństwo masowe a totalitaryzm
+H. Arendt i J. Ortega y Gasset: atomizacja jednostek w społeczeństwie masowym (zanik więzi, poczucie zagubienia) ułatwia manipulację tłumem i oddanie się wodzowi.`);
+
+ADD('VIII.5', `
+## Ustrój gospodarczy
+- **ZSRS**: **dyktatura proletariatu** (w praktyce dyktatura partii komunistycznej), likwidacja własności prywatnej, **gospodarka centralnie planowana** (plany pięcioletnie), kolektywizacja rolnictwa,
+- **III Rzesza**: utrzymanie własności prywatnej przy silnej kontroli państwa – **etatyzm** (państwo jako główny podmiot gospodarczy) i **korporacjonizm** (przymusowe zrzeszanie pracodawców i pracowników w organizacjach kontrolowanych przez państwo; także włoski faszyzm).`);
+
+ADD('VIII.7', `
+## Populizm i zjawiska pokrewne
+- **demagogia** – zdobywanie poparcia obietnicami bez pokrycia i odwoływaniem się do emocji, uprzedzeń i prostych rozwiązań,
+- **klientelizm** – wymiana poparcia politycznego na korzyści (posady, pieniądze, przywileje) dla swoich „klientów”,
+- **nepotyzm** – faworyzowanie krewnych i znajomych przy obsadzie stanowisk,
+- **korupcja** – nadużycie władzy publicznej dla prywatnej korzyści (łapownictwo, płatna protekcja).
+
+## Walka z korupcją w Polsce
+**CBA** (od 2006 r.), **NIK**, prokuratura; jawność oświadczeń majątkowych polityków, zamówienia publiczne, ochrona **sygnalistów** (ustawa 2024 r.), wolne media, niezależne sądy; w rankingu Transparency International Polska zajmuje miejsca w połowie stawki UE.`);
+
+ADD('VIII.8', `
+## Zasady demokracji
+- **suwerenność narodu** – władza zwierzchnia należy do Narodu (art. 4),
+- **pluralizm polityczny** – swoboda tworzenia partii i stowarzyszeń, wolna konkurencja polityczna (art. 11–13),
+- **praworządność** – organy władzy działają na podstawie i w granicach prawa (art. 7),
+- **podział władz** – ustawodawcza, wykonawcza, sądownicza równoważą się (art. 10; Monteskiusz),
+- **konstytucjonalizm** – władza jest ograniczona konstytucją, a konstytucja ma najwyższą moc prawną (art. 8).
+
+## Demokracja – ocena
+- **zalety**: wolność i prawa jednostki, pokojowa zmiana władzy, kontrola rządzących, legitymizacja decyzji, możliwość korekty błędów,
+- **wady**: powolność decyzji, ryzyko „tyranii większości”, podatność na populizm i demagogię, niska kompetencja części wyborców, krótkowzroczność (perspektywa kadencji).
+
+## Dzieje demokracji – w skrócie
+starożytne **Ateny** (demokracja bezpośrednia, Klejstenes, Perykles), republika rzymska, średniowieczne parlamenty (**Wielka Karta Swobód** 1215), nowożytność – **Deklaracja Niepodległości USA** (1776), Konstytucja USA (1787), Deklaracja Praw Człowieka i Obywatela (1789); w Polsce – **demokracja szlachecka** (Nihil novi 1505, artykuły henrykowskie 1573), Konstytucja 3 maja (1791), II RP (Konstytucja marcowa 1921 – demokracja parlamentarna; od 1926 r. rządy sanacji, konstytucja kwietniowa 1935), PRL – **demokracja fasadowa** (wybory bez wyboru, kierownicza rola PZPR).`);
+
+/* ---------- Dział IX – Komunikowanie ---------- */
+ADD('IX.1', `
+## Pojęcia
+- **mass media** – środki masowego przekazu docierające do licznej, rozproszonej i anonimowej publiczności (prasa, radio, telewizja, internet),
+- **stereotyp** – uproszczony, utrwalony i trudno zmienialny obraz grupy ludzi (W. Lippmann: „obrazy w naszych głowach”),
+- **perswazja** – jawne przekonywanie za pomocą argumentów; **manipulacja** – ukryte wpływanie na kogoś wbrew jego interesowi, bez jego świadomości,
+- **public relations (PR)** – planowe budowanie wizerunku i relacji instytucji z otoczeniem.
+
+## Przeszkody w komunikacji
+szum informacyjny, bariery językowe i kulturowe, stereotypy i uprzedzenia, emocje, różnice wiedzy, brak informacji zwrotnej, nadmiar informacji.
+
+## Funkcje mediów
+informacyjna, **kontrolna** (patrzenie władzy na ręce – „**czwarta władza**”), opiniotwórcza, edukacyjna, rozrywkowa, integracyjna, reklamowa (ekonomiczna), mobilizacyjna.`);
+
+ADD('IX.2', `
+## Media społecznościowe – ocena
+- **zalety**: szybki dostęp do informacji, oddolna mobilizacja obywateli, bezpośredni kontakt z politykami, dziennikarstwo obywatelskie,
+- **wady**: dezinformacja i **fake newsy**, mowa nienawiści, **bańki informacyjne** (algorytmy podsuwają treści zgodne z poglądami – E. Pariser), polaryzacja, uzależnienie, wykorzystanie danych osobowych.
+
+## Najważniejsze polskie media (przykłady)
+- **telewizja**: TVP (publiczna), TVN, Polsat, TV Republika; informacyjne: TVP Info, TVN24, Polsat News,
+- **radio**: Polskie Radio, RMF FM, Radio ZET, Radio Maryja, TOK FM,
+- **prasa / portale**: „Gazeta Wyborcza”, „Rzeczpospolita”, „Dziennik Gazeta Prawna”, „Polityka”, „Tygodnik Powszechny”, „Do Rzeczy”, „Sieci”; portale Onet, WP, Interia.`);
+
+ADD('IX.3', `
+## Techniki manipulacji i dezinformacji
+- **cherry-picking** – wybieranie tylko tych danych, które pasują do tezy, z pominięciem pozostałych,
+- **efekt autorytetu** – przekonywanie przez powołanie się na znaną osobę lub „eksperta”, a nie na argumenty,
+- **fake news** – fałszywa informacja podawana jako prawdziwa wiadomość,
+- **fact-checking** – sprawdzanie prawdziwości wypowiedzi i informacji (np. Demagog, Konkret24, AFP Sprawdzam).`);
+
+ADD('IX.4', `
+## Walka z dyfamacją – narzędzia
+- **zniesławienie** (art. 212 k.k.) i **znieważenie** (art. 216 k.k.) – przestępstwa ścigane z oskarżenia prywatnego,
+- powództwo cywilne o **ochronę dóbr osobistych** (przeprosiny, zadośćuczynienie),
+- **sprostowanie** w prasie (prawo prasowe),
+- w kampanii wyborczej – **tryb wyborczy** (sąd rozpatruje sprawę w 24 godziny),
+- działania państw: kampanie informacyjne, dyplomacja publiczna (np. walka z określeniem „polskie obozy śmierci”).`);
+
+ADD('IX.7', `
+## Cenzura – rodzaje
+- **prewencyjna** – kontrola treści **przed** publikacją (w PRL: Główny Urząd Kontroli Prasy, Publikacji i Widowisk); w Polsce **zakazana** (art. 54 ust. 2 Konstytucji),
+- **represyjna** – sankcje **po** publikacji (kary, zakaz rozpowszechniania),
+- **współczesne formy**: blokowanie stron i serwisów (Chiny – „Wielki Firewall”, Rosja, Iran), usuwanie treści i kont przez platformy, autocenzura dziennikarzy, presja ekonomiczna, inwigilacja.
+
+**ACTA** (2012) – międzynarodowa umowa o zwalczaniu obrotu podróbkami i naruszeń praw autorskich; po masowych protestach w Polsce i Europie, obawiających się cenzury internetu, nie została ratyfikowana (Parlament Europejski odrzucił ją w lipcu 2012 r.).`);
+
+/* ---------- Dział X – Prawo ---------- */
+ADD('X.1', `
+## Prawo – podstawowe rozróżnienia
+- **prawo w znaczeniu przedmiotowym** – zbiór norm prawnych ustanowionych lub uznanych przez państwo; **w znaczeniu podmiotowym** – uprawnienie przysługujące konkretnej osobie (np. prawo własności),
+- **prawo naturalne** – wynika z natury człowieka lub rozumu, jest uniwersalne i niezmienne; (+) chroni przed niesprawiedliwym prawem stanowionym; (−) trudno jednoznacznie ustalić jego treść,
+- **prawo pozytywne (stanowione)** – ustanowione przez państwo; (+) pewność i przewidywalność prawa; (−) może być niesprawiedliwe („ustawowe bezprawie” – G. Radbruch),
+- **legislacja** – proces tworzenia prawa; **orzecznictwo** – ogół wyroków sądów,
+- **aktywizm sędziowski** – sytuacja, gdy sądy nie tylko stosują, ale de facto tworzą prawo lub wpływają na politykę, rozszerzająco interpretując przepisy.
+
+## Normy społeczne
+- **moralne** – oparte na sumieniu i ocenie dobra i zła; sankcja: wyrzuty sumienia, potępienie,
+- **religijne** – wynikają z wiary; sankcja: kara religijna,
+- **obyczajowe** – zasady dobrego wychowania w danej grupie; sankcja: dezaprobata otoczenia,
+- **zwyczajowe** – utrwalone, powtarzane zachowania (tradycja),
+- **prawne** – ustanowione lub uznane przez państwo i zabezpieczone **przymusem państwowym**.
+
+## Systemy prawne – ocena
+- **common law** (Wielka Brytania, USA, Kanada, Australia): (+) elastyczność, dostosowanie do nowych sytuacji; (−) trudna dostępność prawa, duża rola i władza sędziów,
+- **civil law (kontynentalny)** (Polska, Francja, Niemcy): (+) pewność, jasność i przejrzystość skodyfikowanych przepisów; (−) mniejsza elastyczność, „inflacja prawa”,
+- **prawo religijne** – np. **szariat** (prawo islamskie oparte na Koranie i sunnie; Iran, Arabia Saudyjska).
+
+**Konkordat** – umowa międzynarodowa między Stolicą Apostolską a państwem regulująca status Kościoła katolickiego (w Polsce podpisany w 1993 r., ratyfikowany w 1998 r.).`);
+
+ADD('X.2', `
+## Budowa normy prawnej
+- **hipoteza** – określa adresata i okoliczności, w których norma obowiązuje,
+- **dyspozycja** – nakazane lub zakazane zachowanie,
+- **sankcja** – skutek niezastosowania się do dyspozycji.
+
+## Rodzaje norm prawnych
+- **imperatywne** (bezwzględnie obowiązujące) – nie można ich wyłączyć umową; **dyspozytywne** – obowiązują, jeśli strony nie postanowią inaczej,
+- **generalne** (adresat określony rodzajowo, np. „kierowca”) – **indywidualne** (konkretna osoba),
+- **abstrakcyjne** (zachowanie powtarzalne) – **konkretne** (jednorazowe),
+- **doskonała** (sankcja nieważności czynności), **mniej niż doskonała** (kara, ale czynność jest ważna), **niedoskonała** (brak sankcji).
+
+## Reguły kolizyjne (usuwanie sprzeczności)
+- **lex superior derogat legi inferiori** – akt wyższego rzędu uchyla akt niższego rzędu,
+- **lex specialis derogat legi generali** – przepis szczególny ma pierwszeństwo przed ogólnym,
+- **lex posterior derogat legi priori** – akt późniejszy uchyla wcześniejszy (tej samej rangi),
+- **lex posterior generalis non derogat legi priori speciali** – późniejszy przepis ogólny nie uchyla wcześniejszego szczególnego.
+
+## Sentencje prawnicze
+- **lex retro non agit** – prawo nie działa wstecz,
+- **ignorantia iuris nocet** – nieznajomość prawa szkodzi,
+- **dura lex, sed lex** – twarde prawo, ale prawo,
+- **nullum crimen / nulla poena sine lege** – nie ma przestępstwa ani kary bez ustawy,
+- **in dubio pro reo** – wątpliwości rozstrzyga się na korzyść oskarżonego,
+- **nemo iudex in causa sua** – nikt nie może być sędzią we własnej sprawie.
+
+## Hierarchia źródeł prawa w Polsce (art. 87–94 Konstytucji)
+1. **Konstytucja**,
+2. **umowy międzynarodowe ratyfikowane za zgodą wyrażoną w ustawie** (tzw. **duża ratyfikacja**, art. 89 – m.in. sojusze, członkostwo w organizacjach, wolności obywatelskie, duże obciążenia finansowe) oraz **prawo UE** (pierwszeństwo przed ustawami),
+3. **ustawy** i **rozporządzenia z mocą ustawy** (wydaje je prezydent wyłącznie w czasie **stanu wojennego**, gdy Sejm nie może się zebrać, art. 234),
+4. umowy ratyfikowane bez zgody ustawowej (**mała ratyfikacja** – sam prezydent),
+5. **rozporządzenia** (wykonawcze, wydawane na podstawie szczegółowego upoważnienia ustawy),
+6. **akty prawa miejscowego** (obowiązują na obszarze działania organu, np. uchwały rady gminy).
+
+- **akty normatywne** – zawierają normy generalne i abstrakcyjne (ustawy, rozporządzenia); **akty nienormatywne** – rozstrzygają konkretne sprawy (wyroki, decyzje administracyjne),
+- **dzienniki urzędowe**: **Dziennik Ustaw** (ustawy, rozporządzenia), **Monitor Polski** (uchwały, zarządzenia), **wojewódzkie dzienniki urzędowe** (prawo miejscowe),
+- **vacatio legis** – okres między ogłoszeniem aktu a jego wejściem w życie (zwykle co najmniej **14 dni**).`);
+
+ADD('X.3', `
+## Cechy praw człowieka
+- **powszechność** – przysługują każdemu, bez względu na rasę, płeć, narodowość,
+- **przyrodzoność** – wynikają z samego faktu bycia człowiekiem, nie są nadawane przez państwo,
+- **niezbywalność** – nie można się ich zrzec ani ich przekazać,
+- **nienaruszalność** – państwo nie może ich odebrać, a jedynie w określonych granicach ograniczyć.
+
+**Prawa człowieka a prawa obywatela**: prawa człowieka przysługują każdemu, prawa obywatela – tylko obywatelom danego państwa (np. prawa wyborcze, dostęp do służby publicznej).
+
+## Uniwersalność praw człowieka – spór
+krytycy (np. tzw. „wartości azjatyckie”, państwa islamskie) twierdzą, że prawa człowieka są wytworem kultury zachodniej i bywają narzędziem polityki; zwolennicy uniwersalizmu wskazują na wspólną godność człowieka i Powszechną Deklarację Praw Człowieka (1948).
+
+## Łamanie praw człowieka – przykłady
+**Chiny** (Ujgurzy w Sinciangu, Tybet, Hongkong), **Korea Płn.** (obozy pracy), **Rosja** (represje opozycji, zbrodnie w Ukrainie), **Iran** (kara śmierci, prawa kobiet), **Afganistan** (talibowie – zakaz edukacji dziewcząt), **Białoruś** (więźniowie polityczni), **Arabia Saudyjska**, **Mjanma** (Rohingja).`);
+
+ADD('X.4', `
+## Ochrona praw człowieka – narzędzia
+- **klauzula limitacyjna** (art. 31 ust. 3 Konstytucji) – ograniczenia praw tylko **w ustawie**, gdy są **konieczne** w demokratycznym państwie dla bezpieczeństwa, porządku publicznego, środowiska, zdrowia, moralności publicznej albo wolności i praw innych osób; nie mogą naruszać **istoty** wolności,
+- **skarga konstytucyjna** (art. 79) – do **Trybunału Konstytucyjnego** na przepis, na podstawie którego wydano ostateczne rozstrzygnięcie naruszające konstytucyjne prawa skarżącego (po wyczerpaniu drogi prawnej),
+- **wniosek do RPO** – bezpłatny, pisemny (także e-mail), z oznaczeniem wnioskodawcy i opisem sprawy; RPO może podjąć sprawę, wskazać środki działania lub przekazać ją właściwemu organowi,
+- **EKPC** (Europejska Konwencja Praw Człowieka, Rada Europy, 1950) – katalog praw z mechanizmem sądowym; **ETPCz** w Strasburgu przyjmuje skargi jednostek **po wyczerpaniu krajowych środków** prawnych, w terminie **4 miesięcy** od ostatecznego orzeczenia; wyroki wiążą państwa,
+- **ONZ**: Powszechna Deklaracja (1948), **pakty praw** (1966), Rada Praw Człowieka, Wysoki Komisarz ds. Praw Człowieka, komitety traktatowe,
+- **MTK** (Międzynarodowy Trybunał Karny, Haga, statut rzymski 1998, działa od 2002) – sądzi **osoby** za ludobójstwo, zbrodnie przeciwko ludzkości, zbrodnie wojenne i agresji,
+- **konwencje genewskie** (1949) – międzynarodowe prawo humanitarne; **IV konwencja** chroni **ludność cywilną** w czasie wojny i okupacji (zakaz zabijania, tortur, brania zakładników, deportacji, kar zbiorowych).`);
