@@ -2,9 +2,8 @@
    MINI-JĘZYK TREŚCI
    SEC(id, tytuł)            – dział podstawy programowej
    R(id, wymaganie, notatka) – punkt podstawy + notatka (mini-markdown)
-   T(pojęcie, definicja)     – pojęcie przypisane do bieżącego punktu
-   Q(pytanie, [odp.], nr poprawnej, wyjaśnienie) – pytanie jednokrotnego wyboru
-   TF(zdanie, prawda?, wyjaśnienie)               – prawda / fałsz
+   Pojęcia i pytania NIE są tutaj – są w pliku pytania.xlsx (edycja w Excelu),
+   build.py wstawia je jako WOS.TERMS i WOS.QS.
    Notatka: wiersze „## ” – śródtytuł, „- ” – punkt listy, „! ” – ramka „zapamiętaj”,
    „> ” – cytat/źródło, **pogrubienie**, pusty wiersz – nowy akapit.
    ============================================================ */

@@ -1,13 +1,28 @@
 # Składa aplikację:
 #  1) WOS_rozszerzenie.html – jeden plik do otwierania na komputerze,
 #  2) docs/ – wersja PWA (instalowana na telefonie) do opublikowania na GitHub Pages.
-import os, json, hashlib, shutil
+import os, sys, json, hashlib, shutil, subprocess
+try: sys.stdout.reconfigure(encoding='utf-8')
+except Exception: pass
 D = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(D, 'src')
 r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
 
-JS = ['dsl.js', 'content/s01_05.js', 'content/s06_10.js', 'content/s11_12.js', 'content/s13_15.js',
+JS = ['dsl.js', 'content/s01_05.js', 'content/s06_10.js', 'content/s11_12.js', 'content/s13_15.js', '__XLSX__',
       'data_people.js', 'data_extra.js', '__PHOTOS__', 'core.js', 'app.js']
+
+# Pytania i pojęcia (a od wersji 2 także zadania sprawdzające) są w pytania.xlsx – edytowalne w Excelu.
+sys.path.insert(0, os.path.join(D, 'tools'))
+import xlsx_io
+def req_ids():
+    js = "global.window=global;const fs=require('fs');" + ''.join("eval(fs.readFileSync(%s,'utf8'));" % json.dumps(os.path.join(S, f)) for f in JS[:5]) + "process.stdout.write(JSON.stringify(Object.keys(WOS.REQ)))"
+    return set(json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, encoding='utf-8', check=True).stdout))
+QS, TERMS, ERRS, WB = xlsx_io.read(os.path.join(D, 'pytania.xlsx'), req_ids())
+if ERRS:
+    print('UWAGA – pominięte wiersze w pytania.xlsx:'); [print('  ' + e) for e in ERRS]
+print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć')
+def xlsx_js():
+    return 'WOS.QS = ' + json.dumps(QS, ensure_ascii=False) + ';\nWOS.TERMS = ' + json.dumps(TERMS, ensure_ascii=False) + ';'
 
 def photos_js():
     p = json.load(open(os.path.join(D, 'tools', 'photos_people.json'), encoding='utf-8'))
@@ -17,7 +32,7 @@ def photos_js():
 def bundle(pwa):
     html = r('index.html')
     html = html.replace('<!--CSS-->', '<style>\n' + r('style.css') + '\n</style>')
-    parts = [photos_js() if f == '__PHOTOS__' else r(f) for f in JS]
+    parts = [photos_js() if f == '__PHOTOS__' else xlsx_js() if f == '__XLSX__' else r(f) for f in JS]
     html = html.replace('<!--JS-->', '\n'.join('<script>\n' + p.replace('</script', '<\\/script') + '\n</script>' for p in parts))
     if pwa:
         html = html.replace('<!--PWA-->', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">')
