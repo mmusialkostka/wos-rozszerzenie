@@ -57,6 +57,7 @@ var WOS = window.WOS || (window.WOS = {});
     settings: { theme: '', sound: true, goal: 60, newPerDay: 15 },
     days: [], xp: 0, xpLog: {}, badges: {}, goalDays: [],
     cnt: { faces: 0, dhondt: 0, charts: 0, constitution: 0, blitzBest: 0, examBest: 0, perfect: 0, comboBest: 0, majority: 0, timeline: 0, systems: 0, doctrines: 0, answers: 0, correct: 0 },
+    mist: {},
     seenIntro: false
   };
   try {
@@ -87,6 +88,13 @@ var WOS = window.WOS || (window.WOS = {});
     if (s.n >= 5 && acc >= 0.6) st = Math.max(st, 2);
     if (s.n >= 10 && acc >= 0.8 && s.r) st = 3;
     return st;
+  }
+  /* „Moje błędy”: pytanie wraca, aż uczeń odpowie dobrze 2 razy z rzędu */
+  function recordMistake(key, ok) {
+    if (!key) return;
+    if (!ok) S.mist[key] = { s: 0, d: today() };
+    else if (S.mist[key]) { S.mist[key].s++; if (S.mist[key].s >= 2) { delete S.mist[key]; S.cnt.fixed = (S.cnt.fixed || 0) + 1; } }
+    save();
   }
   function recordAnswer(reqId, ok) {
     S.cnt.answers++; if (ok) S.cnt.correct++;
@@ -135,6 +143,7 @@ var WOS = window.WOS || (window.WOS = {});
     ['charts', 'Analityk', '15 trafnych odpowiedzi do wykresów', 'chart', function () { return S.cnt.charts >= 15; }],
     ['const', 'Konstytucjonalista', '40 trafień w ćwiczeniach z Konstytucji', 'scale', function () { return S.cnt.constitution >= 40; }],
     ['exam', 'Maturzysta', 'Egzamin próbny zaliczony na min. 80%', 'grad', function () { return S.cnt.examBest >= 80; }],
+    ['fix', 'Wyciągam wnioski', '10 pytań usuniętych z „Moich błędów”', 'check', function () { return (S.cnt.fixed || 0) >= 10; }],
     ['s7', 'Tydzień nauki', '7 dni nauki z rzędu', 'calendar', function () { return streak() >= 7; }],
     ['s30', 'Miesiąc nauki', '30 dni nauki z rzędu', 'calendar', function () { return streak() >= 30; }]
   ];
@@ -219,7 +228,7 @@ var WOS = window.WOS || (window.WOS = {});
   WOS.G = {
     S: S, KEY: KEY, save: save, streak: streak, xpToday: xpToday, level: level, LEVELS: LEVELS, addXP: addXP, onChange: onChange,
     BADGES: BADGES, checkBadges: checkBadges, toast: toast, confetti: confetti, sfx: sfx,
-    reqStat: reqStat, stars: stars, recordAnswer: recordAnswer, countRead: countRead, countStars: countStars
+    reqStat: reqStat, stars: stars, recordAnswer: recordAnswer, recordMistake: recordMistake, countRead: countRead, countStars: countStars
   };
   WOS.SRS = { card: card, grade: grade, preview: preview, newLeft: newLeft, due: dueTerms, fresh: freshTerms, mastery: termMastery };
 })();

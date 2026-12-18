@@ -50,6 +50,11 @@
     order: '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/>',
     eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     play: '<path d="m6 3 14 9-14 9z"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+    print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+    expand: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+    redo: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    screen: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+    task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
   };
   function ic(n, c) { return '<svg class="ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
@@ -72,7 +77,7 @@
     ['start', 'Start', 'home', 1], ['podstawa', 'Podstawa', 'map', 1], ['fiszki', 'Fiszki', 'cards', 1], ['cwicz', 'Ćwicz', 'target', 1],
     ['osoby', 'Kto to?', 'user'], ['partie', 'Partie', 'vote'], ['doktryny', 'Doktryny', 'book'], ['dane', 'Dane i wykresy', 'chart'],
     ['mandaty', 'Mandaty (D’Hondt)', 'calc'], ['konstytucja', 'Konstytucja', 'scale'], ['egzamin', 'Egzamin próbny', 'grad'],
-    ['slownik', 'Słownik pojęć', 'search'], ['profil', 'Profil', 'trophy', 1]
+    ['bledy', 'Moje błędy', 'redo'], ['slownik', 'Słownik pojęć', 'list'], ['szukaj', 'Szukaj', 'search'], ['rzutnik', 'Tryb rzutnika', 'screen'], ['profil', 'Profil', 'trophy', 1]
   ];
   function renderNav(cur) {
     document.getElementById('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + ic(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('');
@@ -82,6 +87,7 @@
     var L = G.level(), x = G.xpToday(), goal = S.settings.goal, st = G.streak();
     document.getElementById('status').innerHTML =
       '<a href="#/profil" class="lv"><span class="lvdot">' + (L.i + 1) + '</span><span class="lvtxt"><b>' + esc(L.name) + '</b>' + bar(S.xp - L.from, L.to - L.from, 'thin') + '</span></a>' +
+      '<a class="pill srch" href="#/szukaj" title="Szukaj" aria-label="Szukaj">' + ic('search') + '</a>' +
       '<span class="pill ' + (st ? 'hot' : '') + '" title="Seria dni nauki">' + ic('flame') + st + '</span>' +
       '<span class="pill goal ' + (x >= goal ? 'done' : '') + '" title="Cel dzienny">' + ring(Math.min(1, x / goal)) + Math.min(x, goal) + '/' + goal + '</span>';
   }
@@ -94,7 +100,7 @@
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
     var h = (location.hash || '#/start').slice(2).split('/');
     var name = h[0] || 'start'; if (!V[name]) name = 'start';
-    var navMap = { dzial: 'podstawa', pkt: 'podstawa', quiz: 'cwicz', blyskawica: 'cwicz', wykres: 'dane', systemy: 'cwicz', os: 'cwicz', wiekszosci: 'cwicz' };
+    var navMap = { druk: 'podstawa', dzial: 'podstawa', pkt: 'podstawa', quiz: 'cwicz', blyskawica: 'cwicz', wykres: 'dane', systemy: 'cwicz', os: 'cwicz', wiekszosci: 'cwicz' };
     renderNav(navMap[name] || name); renderStatus();
     main.innerHTML = '';
     V[name].apply(null, h.slice(1).map(decodeURIComponent));
@@ -110,12 +116,12 @@
   V.start = function () {
     var L = G.level(), hr = new Date().getHours(), hello = hr < 11 ? 'Dzień dobry' : hr < 18 ? 'Cześć' : 'Dobry wieczór';
     var due = SRS.due().length, nl = Math.min(SRS.newLeft(), SRS.fresh().length), reqs = Object.keys(WOS.REQ);
-    var read = G.countRead(), s3 = G.countStars(3), s2 = G.countStars(2);
+    var read = G.countRead(), s3 = G.countStars(3), s2 = G.countStars(2), nm = mistakeKeys().length;
     var h = '<section class="hero"><div class="hero-l"><p class="kicker">WOS · zakres rozszerzony</p><h1>' + hello + '!</h1><p>' +
       (due ? 'Masz <b>' + due + '</b> pojęć do powtórki i ' + nl + ' nowych na dziś.' : nl ? 'Powtórki zrobione. Na dziś czeka <b>' + nl + '</b> nowych pojęć.' : 'Wszystkie powtórki i nowe pojęcia na dziś zrobione. Pora na ćwiczenia!') + '</p>' +
-      '<div class="hero-btns"><a class="btn light" href="#/fiszki">' + ic('cards') + 'Fiszki' + (due + nl ? ' <span class="badge-n">' + (due + nl) + '</span>' : '') + '</a><a class="btn ghostw" href="#/blyskawica">' + ic('zap') + 'Błyskawica 60 s</a></div></div>' +
+      '<div class="hero-btns"><a class="btn light" href="#/fiszki">' + ic('cards') + 'Fiszki' + (due + nl ? ' <span class="badge-n">' + (due + nl) + '</span>' : '') + '</a>' + (nm ? '<a class="btn ghostw" href="#/bledy">' + ic('redo') + 'Moje błędy <span class="badge-n">' + nm + '</span></a>' : '<a class="btn ghostw" href="#/blyskawica">' + ic('zap') + 'Błyskawica 60 s</a>') + '</div></div>' +
       '<div class="hero-r"><div class="bigring">' + bigRing(L.pct) + '<div><b>' + (L.i + 1) + '</b><small>poziom</small></div></div><p><b>' + esc(L.name) + '</b><br><small>' + S.xp + ' XP' + (L.next ? ' · do awansu: ' + (L.to - S.xp) : '') + '</small></p></div></section>';
-    h += weekStrip();
+    h += maturaCard() + weekStrip();
     if (!S.seenIntro) h += '<section class="card intro"><h2>' + ic('info') + ' Jak korzystać</h2><p>Aplikacja jest zbudowana wokół <b>podstawy programowej WOS (zakres rozszerzony)</b>. Każdy punkt ma notatkę, pojęcia i pytania. Za punkt zdobywasz gwiazdki: ★ – przeczytana notatka, ★★ – min. 60% poprawnych odpowiedzi (5+ pytań), ★★★ – min. 80% (10+ pytań).</p><p>Za poprawne odpowiedzi rośnie <b>combo</b> (×2, ×3, ×4), a z nim XP. Codziennie zrób kilka fiszek – powtórki pojawiają się wtedy, kiedy zaczynasz zapominać.</p><div class="row"><a class="btn primary" href="#/podstawa">Otwórz mapę podstawy</a><button class="btn ghost" id="hideIntro">Rozumiem</button></div></section>';
     h += '<section class="kpis"><div class="kpi">' + ic('book') + '<b>' + read + '<small>/' + reqs.length + '</small></b><span>przeczytane notatki</span></div><div class="kpi">' + ic('star') + '<b>' + s2 + '</b><span>punkty na ★★</span></div><div class="kpi">' + ic('trophy') + '<b>' + s3 + '</b><span>punkty na ★★★</span></div><div class="kpi">' + ic('cards') + '<b>' + SRS.mastery().learning + '</b><span>pojęć w powtórkach</span></div></section>';
     h += '<h2 class="sec">Ćwiczenia</h2><section class="tiles">' + EX.slice(0, 8).map(tile).join('') + '</section><p class="center"><a href="#/cwicz" class="btn ghost">Wszystkie ćwiczenia ' + ic('next') + '</a></p>';
@@ -145,13 +151,13 @@
      ============================================================ */
   V.podstawa = function () {
     var h = head('Podstawa programowa', 'WOS, zakres rozszerzony – podstawa z 2022 r. ze zmianami z 2024 r. (bez treści usuniętych). Wybierz dział.');
-    h += '<section class="secgrid big">' + WOS.SECS.map(secTile).join('') + '</section>';
+    h += '<div class="row"><a class="btn ghost" href="#/druk/all">' + ic('print') + 'Drukuj / PDF – cała podstawa</a></div><section class="secgrid big">' + WOS.SECS.map(secTile).join('') + '</section>';
     main.innerHTML = h;
   };
   V.dzial = function (id) {
     var s = secOf(id); if (!s) return go('#/podstawa');
     var h = head('<span class="secbadge" style="--h:' + SEC_HUE[id] + '">' + ic(SEC_IC[id]) + id + '</span> ' + esc(s.title), s.reqs.length + ' punktów · ' + WOS.QS.filter(function (q) { return WOS.REQ[q.req].sec === id; }).length + ' pytań · ' + WOS.TERMS.filter(function (t) { return WOS.REQ[t.req].sec === id; }).length + ' pojęć', '#/podstawa');
-    h += '<div class="row"><a class="btn primary" href="#/quiz/' + id + '">' + ic('target') + 'Quiz z działu</a><a class="btn" href="#/fiszki/' + id + '">' + ic('cards') + 'Fiszki z działu</a></div>';
+    h += '<div class="row"><a class="btn primary" href="#/quiz/' + id + '">' + ic('target') + 'Quiz z działu</a><a class="btn" href="#/fiszki/' + id + '">' + ic('cards') + 'Fiszki z działu</a><a class="btn ghost" href="#/druk/' + id + '">' + ic('print') + 'Drukuj notatki</a></div>';
     h += '<section class="reqlist">' + s.reqs.map(function (r) {
       var q = WOS.QS.filter(function (x) { return x.req === r; }).length, st = G.reqStat(r);
       return '<a class="reqrow" href="#/pkt/' + r + '"><span class="rid">' + reqLabel(r) + '</span><span class="rtxt">' + esc(WOS.REQ[r].text) + '<small>' + reqTag(r) + q + ' pytań' + (st.n ? ' · ' + Math.round(100 * st.ok / st.n) + '% poprawnych' : '') + (st.r ? ' · notatka ' + ic('check') : '') + '</small></span>' + starHTML(G.stars(r)) + '</a>';
@@ -195,17 +201,17 @@
      GENERATORY PYTAŃ
      ============================================================ */
   function fromBank(q) {
-    if (q.type === 'tf') return { q: q.q, opts: ['Prawda', 'Fałsz'], a: q.a ? 0 : 1, expl: q.expl, req: q.req, kind: 'tf' };
+    if (q.type === 'tf') return { key: 'q:' + q.id, q: q.q, opts: ['Prawda', 'Fałsz'], a: q.a ? 0 : 1, expl: q.expl, req: q.req, kind: 'tf' };
     var order = shuffle(q.opts.map(function (_, i) { return i; }));
-    return { q: q.q, opts: order.map(function (i) { return q.opts[i]; }), a: order.indexOf(q.a), expl: q.expl, req: q.req };
+    return { key: 'q:' + q.id, q: q.q, opts: order.map(function (i) { return q.opts[i]; }), a: order.indexOf(q.a), expl: q.expl, req: q.req };
   }
   function termQ(t, reverse) {
     var sec = WOS.REQ[t.req].sec;
     var pool = WOS.TERMS.filter(function (x) { return x !== t && WOS.REQ[x.req].sec === sec; });
     if (pool.length < 3) pool = WOS.TERMS.filter(function (x) { return x !== t; });
     var opts = shuffle([t].concat(shuffle(pool).slice(0, 3)));
-    if (reverse) return { q: 'Co oznacza pojęcie: <b>' + esc(t.term) + '</b>?', html: true, opts: opts.map(function (x) { return x.def; }), a: opts.indexOf(t), expl: '', req: t.req, small: true };
-    return { q: 'Które pojęcie pasuje do definicji?<span class="defq">' + esc(t.def) + '</span>', html: true, opts: opts.map(function (x) { return x.term; }), a: opts.indexOf(t), expl: '', req: t.req };
+    if (reverse) return { key: 't:' + t.id, q: 'Co oznacza pojęcie: <b>' + esc(t.term) + '</b>?', html: true, opts: opts.map(function (x) { return x.def; }), a: opts.indexOf(t), expl: '', req: t.req, small: true };
+    return { key: 't:' + t.id, q: 'Które pojęcie pasuje do definicji?<span class="defq">' + esc(t.def) + '</span>', html: true, opts: opts.map(function (x) { return x.term; }), a: opts.indexOf(t), expl: '', req: t.req };
   }
   function buildQuiz(reqs, n) {
     var set = {}; reqs.forEach(function (r) { set[r] = 1; });
@@ -219,7 +225,7 @@
     var same = pool.filter(function (x) { return x !== p && x.cat === p.cat; });
     if (same.length < 3) same = pool.filter(function (x) { return x !== p; });
     var opts = shuffle([p].concat(shuffle(same).slice(0, 3))), ph = photo(p.name);
-    return { q: ph ? 'Kto to jest?' : 'Kto to? <span class="defq">' + esc(p.desc) + '</span>', html: true, img: ph, opts: opts.map(function (x) { return x.short; }), a: opts.indexOf(p), expl: '<b>' + esc(p.short) + '</b> – ' + esc(p.desc), req: p.req, counter: 'faces' };
+    return { key: 'p:' + p.name, q: ph ? 'Kto to jest?' : 'Kto to? <span class="defq">' + esc(p.desc) + '</span>', html: true, img: ph, opts: opts.map(function (x) { return x.short; }), a: opts.indexOf(p), expl: '<b>' + esc(p.short) + '</b> – ' + esc(p.desc), req: p.req, counter: 'faces' };
   }
 
   /* ============================================================
@@ -264,6 +270,7 @@
       var ok = i === it.a;
       answers.push({ it: it, given: i, ok: ok });
       G.recordAnswer(it.req, ok);
+      if (mode !== 'blitz') G.recordMistake(it.key, ok);
       if (o.counter || it.counter) { if (ok) { S.cnt[o.counter || it.counter] = (S.cnt[o.counter || it.counter] || 0) + 1; G.save(); } }
       var r = btn.getBoundingClientRect();
       if (ok) {
@@ -332,7 +339,9 @@
     ['#/wiekszosci', 'parl', 'Kworum i większości', 'czy uchwała przeszła?', 30],
     ['#/systemy', 'globe', 'Systemy polityczne', 'UK, RFN, USA, Francja…', 190],
     ['#/os', 'order', 'Oś czasu', 'ułóż wydarzenia', 110],
-    ['#/egzamin', 'grad', 'Egzamin próbny', '30 pytań, 30 minut', 0]
+    ['#/egzamin', 'grad', 'Egzamin próbny', '30 pytań, 30 minut', 0],
+    ['#/bledy', 'redo', 'Moje błędy', 'popraw to, co sprawiło trudność', 345],
+    ['#/rzutnik', 'screen', 'Tryb rzutnika', 'powtórka z klasą na dużym ekranie', 210]
   ];
   function tile(t) { return '<a class="tile" href="' + t[0] + '" style="--h:' + t[4] + '"><span class="tic">' + ic(t[1]) + '</span><span class="tt"><b>' + t[2] + '</b><small>' + t[3] + '</small></span></a>'; }
   V.cwicz = function () {
@@ -544,7 +553,7 @@
   }
   function chartQ(c, q) {
     var order = shuffle(q[1].map(function (_, i) { return i; }));
-    return { q: q[0], opts: order.map(function (i) { return q[1][i]; }), a: order.indexOf(q[2]), expl: q[3] ? esc(q[3]) + ' <i>Źródło: ' + esc(c.src) + '</i>' : '<i>Źródło: ' + esc(c.src) + '</i>', req: c.req, chart: '<p class="chtitle">' + esc(c.title) + '</p>' + chartHTML(c, true), counter: 'charts' };
+    return { key: 'c:' + c.id + ':' + c.qs.indexOf(q), q: q[0], opts: order.map(function (i) { return q[1][i]; }), a: order.indexOf(q[2]), expl: q[3] ? esc(q[3]) + ' <i>Źródło: ' + esc(c.src) + '</i>' : '<i>Źródło: ' + esc(c.src) + '</i>', req: c.req, chart: '<p class="chtitle">' + esc(c.title) + '</p>' + chartHTML(c, true), counter: 'charts' };
   }
   V.dane = function () {
     var h = head('Dane i wykresy', 'Na maturze analizujesz dane: wyniki wyborów, sondaże, statystyki GUS. Do każdego wykresu są pytania.', '#/cwicz');
@@ -743,6 +752,164 @@
     h += '<section class="card"><div class="tblwrap"><table class="tbl cmp"><tbody>' + rows.map(function (r, i) { return '<tr>' + r.map(function (c, j) { return (j === 0 || i === 0 ? '<th>' : '<td>') + esc(c) + (j === 0 || i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
     main.innerHTML = h;
   };
+
+  /* ============================================================
+     MOJE BŁĘDY
+     ============================================================ */
+  function mistakeItem(key) {
+    var p = key.split(':'), x;
+    if (p[0] === 'q') { x = WOS.QS.filter(function (q) { return q.id === p[1]; })[0]; return x && fromBank(x); }
+    if (p[0] === 't') { x = WOS.TERMS.filter(function (t) { return t.id === p[1]; })[0]; return x && termQ(x, Math.random() < .3); }
+    if (p[0] === 'c') { x = WOS.CHARTS.filter(function (c) { return c.id === p[1]; })[0]; return x && x.qs[+p[2]] && chartQ(x, x.qs[+p[2]]); }
+    if (p[0] === 'p') { x = WOS.PEOPLE.filter(function (q) { return q.name === p.slice(1).join(':'); })[0]; return x && personQ(x, WOS.PEOPLE); }
+    if (p[0] === 'z') return null;
+    return null;
+  }
+  function mistakeKeys() {
+    return Object.keys(S.mist).filter(function (k) {
+      if (k.indexOf('z:') === 0) return false;
+      if (mistakeItem(k)) return true;
+      delete S.mist[k]; return false;
+    });
+  }
+  V.bledy = function (go_) {
+    var keys = mistakeKeys(); G.save();
+    var build = function () { return shuffle(mistakeKeys()).slice(0, 15).map(mistakeItem).filter(Boolean); };
+    if (go_ === 'start' && keys.length) return runQuiz({ title: 'Moje błędy', back: '#/bledy', items: build(), rebuild: build });
+    var h = head('Moje błędy', 'Pytania, na które odpowiedziałeś źle, wracają tutaj. Pytanie znika z listy po <b>dwóch poprawnych odpowiedziach z rzędu</b>.', '#/cwicz');
+    if (!keys.length) {
+      h += '<section class="card empty"><span class="bigic">' + ic('check') + '</span><h2>Brak błędów do poprawienia</h2><p class="muted">Gdy pomylisz się w quizie, pytanie trafi tutaj.</p><div class="row center"><a class="btn primary" href="#/quiz">Quiz z działów</a></div></section>';
+      main.innerHTML = h; return;
+    }
+    var bySec = {}; keys.forEach(function (k) { var it = mistakeItem(k), s = it && it.req && WOS.REQ[it.req] ? WOS.REQ[it.req].sec : '–'; bySec[s] = (bySec[s] || 0) + 1; });
+    h += '<section class="card flashhub"><div class="nums"><div><b>' + keys.length + '</b><small>do poprawienia</small></div><div><b>' + keys.filter(function (k) { return S.mist[k].s === 1; }).length + '</b><small>już raz dobrze</small></div><div><b>' + (S.cnt.fixed || 0) + '</b><small>poprawione</small></div></div>' +
+      '<div class="row center"><a class="btn primary" href="#/bledy/start">' + ic('play') + 'Popraw błędy (' + Math.min(15, keys.length) + ')</a></div></section>';
+    h += '<h2 class="sec">Według działów</h2><section class="chips">' + WOS.SECS.filter(function (s) { return bySec[s.id]; }).map(function (s) { return '<a class="chip" href="#/dzial/' + s.id + '">' + s.id + '. ' + esc(s.title) + ' <span class="badge-n">' + bySec[s.id] + '</span></a>'; }).join('') + '</section>';
+    main.innerHTML = h;
+  };
+
+  /* ============================================================
+     WYSZUKIWARKA
+     ============================================================ */
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l'); }
+  function plain(s) { return String(s).replace(/^\s*(## |! |> |- |\d+\. |\|)/gm, '').replace(/\*+/g, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim(); }
+  var IDX = null;
+  function buildIdx() {
+    IDX = [];
+    Object.keys(WOS.REQ).forEach(function (k) { var r = WOS.REQ[k]; IDX.push({ k: 'Notatka', t: reqLabel(k) + ' – ' + r.text, b: plain(r.notes), h: '#/pkt/' + k, ic: 'book' }); });
+    WOS.TERMS.forEach(function (t) { IDX.push({ k: 'Pojęcie', t: t.term, b: t.def, h: '#/pkt/' + t.req + '/pojecia', ic: 'cards' }); });
+    WOS.PEOPLE.forEach(function (p) { IDX.push({ k: 'Osoba', t: p.short, b: p.desc, h: p.req ? '#/pkt/' + p.req : '#/osoby', ic: 'user' }); });
+    WOS.ARTICLES.forEach(function (a) { IDX.push({ k: 'Konstytucja', t: 'art. ' + a[0], b: a[1], h: '#/konstytucja', ic: 'scale' }); });
+    WOS.PARTIES.forEach(function (p) { IDX.push({ k: 'Partia', t: p.name, b: 'lider: ' + p.leader + '; ' + p.ideo + '; ' + p.note, h: '#/partie', ic: 'vote' }); });
+    WOS.CHARTS.forEach(function (c) { IDX.push({ k: 'Wykres', t: c.title, b: c.src + (c.note ? '; ' + c.note : ''), h: '#/wykres/' + c.id, ic: 'chart' }); });
+    (WOS.TASKS || []).forEach(function (z) { IDX.push({ k: 'Zadanie', t: z.title, b: plain(z.src || ''), h: '#/zadania/' + z.id, ic: 'list' }); });
+    IDX.forEach(function (x) { x.nt = norm(x.t); x.nb = norm(x.b); });
+  }
+  function snippet(text, ntext, q) {
+    var i = ntext.indexOf(q); if (i < 0) return esc(text.slice(0, 140)) + (text.length > 140 ? '…' : '');
+    var a = Math.max(0, i - 60), b = Math.min(text.length, i + q.length + 80);
+    return (a ? '…' : '') + esc(text.slice(a, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length, b)) + (b < text.length ? '…' : '');
+  }
+  V.szukaj = function (q0) {
+    if (!IDX) buildIdx();
+    var h = head('Szukaj', 'Notatki, pojęcia, osoby, artykuły Konstytucji, partie i wykresy – w jednym miejscu. Polskie znaki są opcjonalne.');
+    h += '<div class="filters one"><input type="search" id="q" placeholder="np. wotum nieufności, Locke, art. 10…" aria-label="Szukaj" value="' + esc(q0 || '') + '" autocomplete="off"></div><div class="chips" id="kinds"></div><section class="results" id="res"></section>';
+    main.innerHTML = h;
+    var kind = '';
+    function draw() {
+      var raw = $('#q').value.trim(), q = norm(raw);
+      if (q.length < 2) { $('#res').innerHTML = '<p class="muted">Wpisz co najmniej 2 znaki.</p>'; $('#kinds').innerHTML = ''; return; }
+      var words = q.split(/\s+/);
+      var hits = IDX.filter(function (x) { return words.every(function (w) { return x.nt.indexOf(w) >= 0 || x.nb.indexOf(w) >= 0; }); });
+      hits.forEach(function (x) { x.sc = (x.nt.indexOf(q) === 0 ? 0 : x.nt.indexOf(q) > 0 ? 1 : x.nt.indexOf(words[0]) >= 0 ? 2 : 3) + (x.k === 'Pojęcie' ? -.5 : 0); });
+      hits.sort(function (a, b) { return a.sc - b.sc; });
+      var counts = {}; hits.forEach(function (x) { counts[x.k] = (counts[x.k] || 0) + 1; });
+      $('#kinds').innerHTML = '<button class="chip' + (!kind ? ' on' : '') + '" data-k="">Wszystko <span class="badge-n">' + hits.length + '</span></button>' + Object.keys(counts).map(function (k) { return '<button class="chip' + (kind === k ? ' on' : '') + '" data-k="' + k + '">' + k + ' <span class="badge-n">' + counts[k] + '</span></button>'; }).join('');
+      $$('#kinds .chip').forEach(function (b) { b.onclick = function () { kind = b.getAttribute('data-k'); draw(); }; });
+      var list = hits.filter(function (x) { return !kind || x.k === kind; }).slice(0, 80);
+      $('#res').innerHTML = list.map(function (x) {
+        return '<a class="reqrow" href="' + x.h + '"><span class="pic" style="--h:' + ({ Notatka: 225, 'Pojęcie': 265, Osoba: 15, Konstytucja: 45, Partia: 340, Wykres: 190, Zadanie: 140 }[x.k]) + '">' + ic(x.ic) + '</span><span class="rtxt"><b>' + snippet(x.t, x.nt, words[0]) + '</b><small><span class="tag info">' + x.k + '</span>' + snippet(x.b, x.nb, words[0]) + '</small></span></a>';
+      }).join('') || '<p class="muted">Brak wyników.</p>';
+    }
+    var t; $('#q').oninput = function () { clearTimeout(t); t = setTimeout(draw, 120); };
+    draw(); $('#q').focus();
+  };
+
+  /* ============================================================
+     WYDRUK NOTATEK Z DZIAŁU
+     ============================================================ */
+  V.druk = function (id) {
+    var secs = id === 'all' ? WOS.SECS : WOS.SECS.filter(function (s) { return s.id === id; });
+    if (!secs.length) return go('#/podstawa');
+    var h = '<div class="noprint">' + head('Wydruk notatek', 'Podgląd wydruku: ' + (id === 'all' ? 'cała podstawa (' + Object.keys(WOS.REQ).length + ' punktów – ok. 100 stron)' : 'dział ' + id) + '. W oknie drukowania możesz wybrać „Zapisz jako PDF”.', id === 'all' ? '#/podstawa' : '#/dzial/' + id) +
+      '<div class="row"><button class="btn primary" id="pr">' + ic('print') + 'Drukuj / zapisz PDF</button><label class="sw"><input type="checkbox" id="wt" checked> z pojęciami</label></div></div>';
+    h += '<div class="printdoc">' + secs.map(function (s) {
+      return '<section class="psec"><h1>' + s.id + '. ' + esc(s.title) + '</h1>' + s.reqs.map(function (r) {
+        var R = WOS.REQ[r], terms = WOS.TERMS.filter(function (t) { return t.req === r; });
+        return '<article class="preq"><h2><span class="rid">' + reqLabel(r) + '</span> ' + esc(R.text) + '</h2><div class="notes">' + U.md(R.notes) + '</div>' + (terms.length ? '<div class="pterms"><h3>Pojęcia</h3><dl>' + terms.map(function (t) { return '<dt>' + esc(t.term) + '</dt><dd>' + esc(t.def) + '</dd>'; }).join('') + '</dl></div>' : '') + '</article>';
+      }).join('') + '</section>';
+    }).join('') + '<p class="pfoot">WOS – rozszerzenie · notatki pomocnicze · dane: ' + esc(WOS.ASOF) + '</p></div>';
+    main.innerHTML = h;
+    $('#pr').onclick = function () { window.print(); };
+    $('#wt').onchange = function () { document.body.classList.toggle('noterms', !this.checked); };
+    cleanup = function () { document.body.classList.remove('noterms'); };
+  };
+
+  /* ============================================================
+     LICZNIK DO MATURY
+     ============================================================ */
+  function maturaCard() {
+    var d = new Date(WOS.MATURA), now = new Date(), left = Math.ceil((d - now) / 86400000);
+    if (!(left > 0)) return '';
+    var reqs = Object.keys(WOS.REQ), none = reqs.filter(function (r) { return !G.stars(r); }).length, low = reqs.filter(function (r) { return G.stars(r) < 2; }).length;
+    var weeks = Math.max(1, Math.floor(left / 7)), per = Math.ceil(low / weeks);
+    return '<section class="card matura"><div class="mleft"><b>' + left + '</b><span>' + (left === 1 ? 'dzień' : 'dni') + '<br>do matury</span></div><div class="mright"><p class="kicker">WOS rozszerzony · ' + d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) + ', godz. ' + d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) + '</p>' +
+      '<p>' + (low ? 'Do opanowania (★★) zostało <b>' + low + '</b> z ' + reqs.length + ' punktów podstawy' + (none ? ', w tym <b>' + none + '</b> jeszcze nieruszonych' : '') + '. Plan: <b>' + per + ' ' + (per === 1 ? 'punkt' : per < 5 ? 'punkty' : 'punktów') + ' tygodniowo</b>.' : 'Wszystkie punkty podstawy mają co najmniej ★★ – teraz powtórki i zadania sprawdzające!') + '</p>' +
+      bar(reqs.length - low, reqs.length) + '</div></section>';
+  }
+
+  /* ============================================================
+     TRYB RZUTNIKA (praca z klasą)
+     ============================================================ */
+  V.rzutnik = function () {
+    var h = head('Tryb rzutnika', 'Pytania na duży ekran do powtórki z klasą: duża czcionka, odpowiedź odsłaniasz kliknięciem. Wyniki nie są zapisywane.', '#/cwicz');
+    h += '<section class="card"><h2>Działy</h2><section class="chips">' + WOS.SECS.map(function (s) { return '<label class="chip"><input type="checkbox" value="' + s.id + '"><span>' + s.id + '. ' + esc(s.title) + '</span></label>'; }).join('') + '</section>' +
+      '<div class="form"><label>Liczba pytań <select id="pn"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Rodzaj <select id="pk"><option value="mix">pytania i pojęcia</option><option value="q">tylko pytania</option><option value="t">tylko pojęcia</option>' + ((WOS.TASKS || []).length ? '' : '') + '</select></label></div>' +
+      '<div class="actions" style="margin-top:16px"><button class="btn primary block" id="go">' + ic('play') + 'Start na pełnym ekranie</button></div><p class="muted small">Sterowanie: <kbd>spacja</kbd> – pokaż odpowiedź, <kbd>→</kbd> / <kbd>←</kbd> – następne / poprzednie, <kbd>Esc</kbd> – koniec.</p></section>';
+    main.innerHTML = h;
+    $('#go').onclick = function () {
+      var secs = $$('.chips input').filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+      if (!secs.length) secs = WOS.SECS.map(function (s) { return s.id; });
+      var set = {}; WOS.SECS.forEach(function (s) { if (secs.indexOf(s.id) >= 0) s.reqs.forEach(function (r) { set[r] = 1; }); });
+      var n = +$('#pn').value, kind = $('#pk').value;
+      var qs = kind === 't' ? [] : shuffle(WOS.QS.filter(function (q) { return set[q.req]; })).map(fromBank);
+      var ts = kind === 'q' ? [] : shuffle(WOS.TERMS.filter(function (t) { return set[t.req]; })).map(function (t) { return termQ(t, false); });
+      var items = kind === 'mix' ? shuffle(qs.slice(0, Math.ceil(n * .7)).concat(ts.slice(0, n))).slice(0, n) : qs.concat(ts).slice(0, n);
+      projector(items, secs);
+    };
+  };
+  function projector(items, secs) {
+    var k = 0, shown = false;
+    document.body.classList.add('proj');
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { });
+    function draw() {
+      var it = items[k];
+      main.innerHTML = '<div class="projbar"><span>' + (k + 1) + ' / ' + items.length + (it.req ? ' · ' + reqLabel(it.req) : '') + '</span><span class="row" style="margin:0"><button class="btn ghost" id="pf" title="Pełny ekran">' + ic('expand') + '</button><button class="btn ghost" id="px">' + ic('x') + 'Zakończ</button></span></div>' +
+        '<div class="projq"><p class="qtext">' + (it.html ? it.q : esc(it.q)) + '</p><div class="projopts">' + it.opts.map(function (o, i) { return '<div class="popt' + (shown && i === it.a ? ' right' : shown ? ' dim' : '') + '"><span>' + 'ABCD'[i] + '</span>' + esc(o) + '</div>'; }).join('') + '</div>' +
+        (shown && it.expl ? '<div class="fb ok projexpl">' + (it.expl.indexOf('<b>') >= 0 ? it.expl : esc(it.expl)) + '</div>' : '') + '</div>' +
+        '<div class="projnav"><button class="btn" id="pp"' + (k ? '' : ' disabled') + '>' + ic('back') + 'Poprzednie</button>' + (shown ? '<button class="btn primary" id="pn2">' + (k + 1 < items.length ? 'Następne' + ic('next') : 'Koniec') + '</button>' : '<button class="btn primary" id="ps">' + ic('eye') + 'Pokaż odpowiedź</button>') + '</div>';
+      $('#px').onclick = stop; $('#pf').onclick = function () { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); else if (document.exitFullscreen) document.exitFullscreen(); };
+      $('#pp').onclick = prev; if ($('#ps')) $('#ps').onclick = show; if ($('#pn2')) $('#pn2').onclick = next;
+    }
+    function show() { shown = true; draw(); }
+    function next() { if (!shown) return show(); if (k + 1 >= items.length) return stop(); k++; shown = false; draw(); }
+    function prev() { if (k) { k--; shown = false; draw(); } }
+    function stop() { route(); }
+    function onKey(e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shown ? next() : show(); } else if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); else if (e.key === 'Escape') stop(); }
+    document.addEventListener('keydown', onKey);
+    cleanup = function () { document.removeEventListener('keydown', onKey); document.body.classList.remove('proj'); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { }); };
+    draw(); void secs;
+  }
 
   /* ============================================================
      SŁOWNIK

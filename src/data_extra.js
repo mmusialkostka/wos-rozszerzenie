@@ -3,6 +3,8 @@
    ============================================================ */
 var WOS = window.WOS || (window.WOS = {});
 WOS.ASOF = 'październik 2026';
+/* matura z WOS (poziom rozszerzony) – termin główny wg harmonogramu CKE */
+WOS.MATURA = '2027-05-12T09:00:00';
 
 /* ---------- Partie w Sejmie (stan na X 2026) ---------- */
 WOS.PARTIES = [
