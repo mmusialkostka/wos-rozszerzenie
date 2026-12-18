@@ -99,3 +99,109 @@ def read(path, req_ids):
         tseen.add(tid)
         terms.append({'id': tid, 'term': term, 'def': d, 'req': req})
     return qs, terms, errs, wb
+
+# ---------------- Zadania sprawdzające ----------------
+Z_COLS = ['Zadanie', 'Punkt', 'Tytuł', 'Materiał', 'Nr', 'Typ', 'Polecenie', 'Dane', 'Odpowiedź', 'Pkt', 'Wyjaśnienie']
+Z_TYPES = ['wybór', 'wielokrotny', 'P/F', 'dopasuj', 'kolejność', 'luki', 'krótka']
+Z_HELP = [
+    'Zadania sprawdzające – arkusz „Zadania”',
+    '',
+    '• Jedno zadanie = kilka wierszy z tym samym ID w kolumnie „Zadanie” (każdy wiersz to jeden podpunkt). Tytuł i Materiał wpisz tylko w pierwszym wierszu zadania.',
+    '• Materiał: tekst źródłowy, dane, opis sytuacji. Można używać: **pogrubienie**, wiersz „> ” – cytat, tabela: wiersze zaczynające się od | (np. | Partia | % |).',
+    '• Typy podpunktów (kolumna „Typ”) i jak wypełnić „Dane” oraz „Odpowiedź” (każda pozycja w „Dane” w osobnej linii – Alt+Enter w komórce):',
+    '   wybór – Dane: odpowiedzi; Odpowiedź: litera poprawnej (A, B, C…).',
+    '   wielokrotny – Dane: odpowiedzi; Odpowiedź: litery poprawnych, np. A, C.',
+    '   P/F – Dane: zdania; Odpowiedź: P lub F dla każdego zdania po kolei, np. P, F, P.',
+    '   dopasuj – Dane: elementy do przyporządkowania, potem linia ---, potem możliwości (A, B, C… – mogą być nadmiarowe); Odpowiedź: np. 1-B, 2-A, 3-D.',
+    '   kolejność – Dane: elementy W POPRAWNEJ kolejności (aplikacja je przetasuje); Odpowiedź: puste.',
+    '   luki – Polecenie zawiera luki [1], [2]…; Dane: wyrazy do wyboru; Odpowiedź: np. 1-C, 2-A.',
+    '   krótka – uczeń wpisuje odpowiedź; Odpowiedź: akceptowane warianty oddzielone średnikiem, np. Trybunał Konstytucyjny; TK. Wielkość liter i polskie znaki nie mają znaczenia, drobne literówki są tolerowane.',
+    '• Pkt: 1 albo 2. Przy 2 pkt: komplet poprawnych = 2, jeden błąd = 1, więcej błędów = 0 (jak w zasadach oceniania).',
+]
+
+def write_tasks(wb, tasks):
+    ws = wb.create_sheet('Zadania', 3)
+    _hdr(ws, Z_COLS, [9, 8, 26, 60, 5, 11, 48, 42, 16, 5, 48])
+    for t in tasks:
+        for i, it in enumerate(t['rows']):
+            ws.append([t['id'], t['req'] if i == 0 else t['req'], t['title'] if i == 0 else '', t['src'] if i == 0 else '', i + 1, it['typ'], it['q'], it.get('dane', ''), it.get('odp', ''), it.get('pkt', 1), it.get('expl', '')])
+    n = ws.max_row + 1000
+    dv = DataValidation(type='list', formula1='"' + ','.join(Z_TYPES) + '"', allow_blank=True); ws.add_data_validation(dv); dv.add(f'F2:F{n}')
+    dv2 = DataValidation(type='list', formula1='"1,2"', allow_blank=True); ws.add_data_validation(dv2); dv2.add(f'J2:J{n}')
+    dv3 = DataValidation(type='list', formula1="='Punkty podstawy'!$A$2:$A$500", allow_blank=True); ws.add_data_validation(dv3); dv3.add(f'B2:B{n}')
+    for row in ws.iter_rows(min_row=2):
+        for c in row: c.alignment = WRAP
+    ins = wb['Instrukcja']; ins.append(['']); 
+    for l in Z_HELP: ins.append([l])
+    ins.cell(ins.max_row - len(Z_HELP) + 1, 1).font = Font(bold=True, size=14)
+
+def _lines(s): return [x.strip() for x in str(s or '').replace('\r', '').split('\n') if x.strip()]
+def _letters(s): return [x.strip().upper() for x in str(s or '').replace(';', ',').split(',') if x.strip()]
+def _pairs(s):
+    out = {}
+    for p in _letters(s):
+        if '-' not in p: raise ValueError(f'„{p}” – oczekiwano np. 1-B')
+        a, b = p.split('-', 1); out[int(a.strip())] = b.strip()
+    return out
+L = 'ABCDEFGHIJKLMNOP'
+
+def read_tasks(wb, req_ids):
+    if 'Zadania' not in wb.sheetnames: return [], []
+    ws = wb['Zadania']; errs, tasks, byid = [], [], {}
+    hdr = [_s(c.value) for c in ws[1]]; ix = {h: i for i, h in enumerate(hdr)}
+    for rn, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
+        g = lambda k: _s(row[ix[k]]) if ix[k] < len(row) else ''
+        zid = g('Zadanie')
+        if not zid: continue
+        where = f'Zadania, wiersz {rn} ({zid})'
+        if zid not in byid:
+            req = g('Punkt')
+            if req not in req_ids: errs.append(f'{where}: nieznany punkt „{req}”'); byid[zid] = None; continue
+            byid[zid] = {'id': zid, 'req': req, 'title': g('Tytuł') or zid, 'src': str(row[ix['Materiał']] or '').strip(), 'items': []}
+            tasks.append(byid[zid])
+        t = byid[zid]
+        if t is None: continue
+        typ, q, dane, odp = g('Typ').lower(), g('Polecenie'), row[ix['Dane']], g('Odpowiedź')
+        try: pts = int(float(g('Pkt') or 1))
+        except ValueError: pts = 1
+        it = {'q': q, 'pts': 2 if pts >= 2 else 1, 'expl': g('Wyjaśnienie')}
+        try:
+            if typ == 'wybór':
+                o = _lines(dane); a = _letters(odp)
+                if len(o) < 2 or len(a) != 1 or L.index(a[0]) >= len(o): raise ValueError('potrzebne ≥2 odpowiedzi i jedna litera poprawnej')
+                it.update(t='mc', opts=o, a=L.index(a[0]))
+            elif typ == 'wielokrotny':
+                o = _lines(dane); a = _letters(odp)
+                if len(o) < 3 or not a or any(L.index(x) >= len(o) for x in a): raise ValueError('potrzebne ≥3 odpowiedzi i litery poprawnych')
+                it.update(t='multi', opts=o, a=sorted(L.index(x) for x in a))
+            elif typ in ('p/f', 'pf'):
+                o = _lines(dane); a = _letters(odp)
+                if len(o) != len(a) or any(x not in ('P', 'F') for x in a): raise ValueError('liczba P/F musi równać się liczbie zdań')
+                it.update(t='pf', stmts=o, a=[x == 'P' for x in a])
+            elif typ == 'dopasuj':
+                o = _lines(dane)
+                if '---' not in o: raise ValueError('w Dane brak linii ---')
+                k = o.index('---'); left, right = o[:k], o[k + 1:]; p = _pairs(odp)
+                if sorted(p) != list(range(1, len(left) + 1)) or any(L.index(v) >= len(right) for v in p.values()): raise ValueError('odpowiedź musi wskazać literę dla każdego elementu 1…n')
+                it.update(t='match', left=left, right=right, a=[L.index(p[i + 1]) for i in range(len(left))])
+            elif typ == 'kolejność':
+                o = _lines(dane)
+                if len(o) < 3: raise ValueError('potrzebne ≥3 elementy')
+                it.update(t='order', items=o)
+            elif typ == 'luki':
+                o = _lines(dane); p = _pairs(odp)
+                import re
+                gaps = sorted(int(x) for x in re.findall(r'\[(\d+)\]', q))
+                if not gaps or sorted(p) != gaps or any(L.index(v) >= len(o) for v in p.values()): raise ValueError('luki [1]… w poleceniu muszą odpowiadać parom w odpowiedzi')
+                it.update(t='gaps', opts=o, a={str(k): L.index(v) for k, v in p.items()})
+            elif typ == 'krótka':
+                acc = [x.strip() for x in odp.split(';') if x.strip()]
+                if not acc: raise ValueError('brak akceptowanych odpowiedzi')
+                it.update(t='short', acc=acc)
+            else: raise ValueError(f'nieznany typ „{typ}”')
+            if not q and typ != 'luki': raise ValueError('brak polecenia')
+        except ValueError as e:
+            errs.append(f'{where}: {e}'); continue
+        t['items'].append(it)
+    tasks = [t for t in tasks if t['items']]
+    return tasks, errs

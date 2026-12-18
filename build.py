@@ -17,12 +17,14 @@ import xlsx_io
 def req_ids():
     js = "global.window=global;const fs=require('fs');" + ''.join("eval(fs.readFileSync(%s,'utf8'));" % json.dumps(os.path.join(S, f)) for f in JS[:5]) + "process.stdout.write(JSON.stringify(Object.keys(WOS.REQ)))"
     return set(json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, encoding='utf-8', check=True).stdout))
-QS, TERMS, ERRS, WB = xlsx_io.read(os.path.join(D, 'pytania.xlsx'), req_ids())
+RIDS = req_ids()
+QS, TERMS, ERRS, WB = xlsx_io.read(os.path.join(D, 'pytania.xlsx'), RIDS)
+TASKS, TERRS = xlsx_io.read_tasks(WB, RIDS); ERRS += TERRS
 if ERRS:
     print('UWAGA – pominięte wiersze w pytania.xlsx:'); [print('  ' + e) for e in ERRS]
-print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć')
+print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć,', len(TASKS), 'zadań sprawdzających')
 def xlsx_js():
-    return 'WOS.QS = ' + json.dumps(QS, ensure_ascii=False) + ';\nWOS.TERMS = ' + json.dumps(TERMS, ensure_ascii=False) + ';'
+    return 'WOS.QS = ' + json.dumps(QS, ensure_ascii=False) + ';\nWOS.TERMS = ' + json.dumps(TERMS, ensure_ascii=False) + ';\nWOS.TASKS = ' + json.dumps(TASKS, ensure_ascii=False) + ';'
 
 def photos_js():
     p = json.load(open(os.path.join(D, 'tools', 'photos_people.json'), encoding='utf-8'))

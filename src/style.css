@@ -501,3 +501,55 @@ body.noterms .pterms { display: none; }
   .key { border: 1px solid #d9c38a; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- Zadania sprawdzające ---------- */
+.ztask { padding: 22px 24px; }
+.zhead { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.zhead h2 { margin: 0; font-size: 1.2rem; }
+.zhead .kicker a { color: inherit; }
+.zsrc { background: var(--surface2); border-radius: 18px; padding: 16px 18px; margin-bottom: 16px; font-size: .98rem; }
+.zsrc > :last-child { margin-bottom: 0; }
+.zsrc blockquote { background: var(--surface); }
+.zitem { padding: 14px 0 6px; border-top: 1px solid var(--line); }
+.zq { font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
+.zpts { color: var(--muted); font-weight: 600; font-size: .85rem; white-space: nowrap; }
+.zopts { display: grid; gap: 8px; }
+.zopt { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; min-height: 50px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; font-size: .97rem; }
+.zopt span { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font: 800 .8rem var(--head); color: var(--muted); }
+.zopt:hover { border-color: var(--primary-2); }
+.zopt.sel { border-color: var(--primary-2); background: var(--primary-soft); }
+.zopt.sel span { background: var(--primary); color: var(--on-primary); }
+.zitem.done .zopt { cursor: default; }
+.zopt.right { border-color: var(--ok); background: var(--ok-soft); }
+.zopt.right span { background: var(--ok); color: #fff; }
+.zopt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.zpf { display: grid; gap: 6px; }
+.zpfrow { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--surface2); }
+.zpfrow p { margin: 0; font-size: .96rem; }
+.zpfrow.okr { background: var(--ok-soft); } .zpfrow.badr { background: var(--bad-soft); }
+.seg { display: inline-flex; flex: none; background: var(--surface); border-radius: 99px; padding: 3px; box-shadow: var(--shadow); }
+.seg button { width: 44px; height: 38px; border: none; background: transparent; border-radius: 99px; font: 800 .9rem var(--head); color: var(--muted); cursor: pointer; }
+.seg button.sel { background: var(--primary); color: var(--on-primary); }
+.zitem.done .seg button.right { outline: 2px solid var(--ok); outline-offset: -2px; }
+.zmatch { display: grid; gap: 8px; }
+.zmrow { display: grid; grid-template-columns: 1fr minmax(150px, 40%); gap: 10px; align-items: center; font-size: .96rem; }
+.zmrow select, .zgaps select { min-height: 42px; border-radius: 12px; padding: 6px 10px; max-width: 100%; }
+.zright { margin: 12px 0 0; padding: 12px 14px 12px 36px; background: var(--surface2); border-radius: 14px; font-size: .93rem; }
+.zright li { margin-bottom: .2em; }
+.zgaps { line-height: 2.4; font-size: 1rem; }
+.zgaps select { min-height: 36px; margin: 0 2px; }
+select.good { border-color: var(--ok); background: var(--ok-soft); } select.badi { border-color: var(--bad); background: var(--bad-soft); }
+.zorder { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; counter-reset: zo; }
+.zorder li { display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 12px; border-radius: 14px; background: var(--surface2); counter-increment: zo; }
+.zorder li::before { content: counter(zo); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font: 800 .8rem var(--head); color: var(--muted); }
+.zorder .ztxt { flex: 1; font-size: .96rem; }
+.zud { display: flex; gap: 4px; flex: none; }
+.zud .iconbtn { width: 36px; height: 36px; }
+.zud .iconbtn .ic { transform: rotate(90deg); }
+.zorder li.okr { background: var(--ok-soft); } .zorder li.badr { background: var(--bad-soft); }
+.zitem.done .zud { display: none; }
+.zshort { width: 100%; max-width: 460px; }
+.zsol { margin: .4em 0 0; padding-left: 1.3em; }
+.zfb { margin-top: 10px; }
+.zfb:empty { display: none; }
+@media (max-width: 640px) { .ztask { padding: 18px 16px; } .zmrow { grid-template-columns: 1fr; gap: 4px; } }

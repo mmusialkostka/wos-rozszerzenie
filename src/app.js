@@ -77,7 +77,7 @@
     ['start', 'Start', 'home', 1], ['podstawa', 'Podstawa', 'map', 1], ['fiszki', 'Fiszki', 'cards', 1], ['cwicz', 'Ćwicz', 'target', 1],
     ['osoby', 'Kto to?', 'user'], ['partie', 'Partie', 'vote'], ['doktryny', 'Doktryny', 'book'], ['dane', 'Dane i wykresy', 'chart'],
     ['mandaty', 'Mandaty (D’Hondt)', 'calc'], ['konstytucja', 'Konstytucja', 'scale'], ['egzamin', 'Egzamin próbny', 'grad'],
-    ['bledy', 'Moje błędy', 'redo'], ['slownik', 'Słownik pojęć', 'list'], ['szukaj', 'Szukaj', 'search'], ['rzutnik', 'Tryb rzutnika', 'screen'], ['profil', 'Profil', 'trophy', 1]
+    ['zadania', 'Zadania sprawdzające', 'task'], ['bledy', 'Moje błędy', 'redo'], ['slownik', 'Słownik pojęć', 'list'], ['szukaj', 'Szukaj', 'search'], ['rzutnik', 'Tryb rzutnika', 'screen'], ['profil', 'Profil', 'trophy', 1]
   ];
   function renderNav(cur) {
     document.getElementById('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + ic(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('');
@@ -98,9 +98,9 @@
   var V = {}, cleanup = null;
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
-    var h = (location.hash || '#/start').slice(2).split('/');
+    var h = (location.hash || '#/start').slice(2).split('?')[0].split('/');
     var name = h[0] || 'start'; if (!V[name]) name = 'start';
-    var navMap = { druk: 'podstawa', dzial: 'podstawa', pkt: 'podstawa', quiz: 'cwicz', blyskawica: 'cwicz', wykres: 'dane', systemy: 'cwicz', os: 'cwicz', wiekszosci: 'cwicz' };
+    var navMap = { rzutnik: 'rzutnik', druk: 'podstawa', dzial: 'podstawa', pkt: 'podstawa', quiz: 'cwicz', blyskawica: 'cwicz', wykres: 'dane', systemy: 'cwicz', os: 'cwicz', wiekszosci: 'cwicz' };
     renderNav(navMap[name] || name); renderStatus();
     main.innerHTML = '';
     V[name].apply(null, h.slice(1).map(decodeURIComponent));
@@ -176,10 +176,10 @@
     var s = secOf(r.sec), idx = s.reqs.indexOf(id), all = Object.keys(WOS.REQ), gi = all.indexOf(id);
     var prev = all[gi - 1], next = all[gi + 1];
     tab = tab || 'notatka';
-    var terms = WOS.TERMS.filter(function (t) { return t.req === id; }), qs = WOS.QS.filter(function (q) { return q.req === id; }), st = G.reqStat(id);
+    var terms = WOS.TERMS.filter(function (t) { return t.req === id; }), qs = WOS.QS.filter(function (q) { return q.req === id; }), st = G.reqStat(id), zs = (WOS.TASKS || []).filter(function (z) { return z.req === id; });
     var h = head('<span class="secbadge" style="--h:' + SEC_HUE[r.sec] + '">' + ic(SEC_IC[r.sec]) + reqLabel(id) + '</span>', '', '#/dzial/' + r.sec);
     h += '<section class="card reqhead" style="--h:' + SEC_HUE[r.sec] + '"><p class="kicker">Uczeń…</p><p class="reqtext">' + esc(r.text) + '</p><div class="reqmeta">' + starHTML(G.stars(id)) + reqTag(id) + '<span>' + (st.n ? st.ok + '/' + st.n + ' poprawnych' : 'jeszcze bez odpowiedzi') + '</span></div></section>';
-    h += '<div class="tabs" role="tablist">' + [['notatka', 'Notatka', 'book'], ['pojecia', 'Pojęcia (' + terms.length + ')', 'cards'], ['cwicz', 'Ćwicz (' + qs.length + ')', 'target']].map(function (t) {
+    h += '<div class="tabs" role="tablist">' + [['notatka', 'Notatka', 'book'], ['pojecia', 'Pojęcia (' + terms.length + ')', 'cards'], ['cwicz', 'Ćwicz (' + qs.length + ')', 'target']].concat(zs.length ? [['zadania', 'Zadania (' + zs.length + ')', 'task']] : []).map(function (t) {
       return '<a role="tab" aria-selected="' + (t[0] === tab) + '" class="tab ' + (t[0] === tab ? 'on' : '') + '" href="#/pkt/' + id + '/' + t[0] + '">' + ic(t[2]) + t[1] + '</a>';
     }).join('') + '</div>';
     if (tab === 'notatka') {
@@ -187,6 +187,8 @@
       h += st.r ? '<p class="center muted">' + ic('check') + ' Notatka przeczytana</p>' : '<div class="actions"><button class="btn primary block" id="markRead">' + ic('check') + 'Przeczytane (+10 XP)</button></div>';
     } else if (tab === 'pojecia') {
       h += terms.length ? '<section class="termlist">' + terms.map(function (t) { var c = SRS.card(t.id); return '<div class="term"><b>' + esc(t.term) + '</b><p>' + esc(t.def) + '</p>' + (c ? '<small class="muted">w powtórkach · następna za ' + days(c.d - U.today()) + '</small>' : '') + '</div>'; }).join('') + '</section><div class="actions"><a class="btn primary block" href="#/fiszki/' + id + '">' + ic('cards') + 'Ucz się tych pojęć</a></div>' : '<p class="muted">Brak pojęć.</p>';
+    } else if (tab === 'zadania') {
+      h += '<section class="reqlist">' + zs.map(taskRow).join('') + '</section>';
     } else {
       h += '<section class="card"><h2>Ćwicz ten punkt</h2><p>' + qs.length + ' pytań z banku + pytania o pojęcia. Odpowiedzi liczą się do gwiazdek tego punktu.</p><button class="btn primary block" id="startReq">' + ic('play') + 'Start</button></section>';
     }
@@ -329,6 +331,7 @@
      ============================================================ */
   var EX = [
     ['#/quiz', 'target', 'Quiz z działów', 'wybierz działy, 15 pytań z combo', 250],
+    ['#/zadania', 'task', 'Zadania sprawdzające', 'materiał źródłowy, punktacja', 140],
     ['#/blyskawica', 'zap', 'Błyskawica 60 s', 'ile zdążysz w minutę?', 45],
     ['#/osoby', 'user', 'Kto to?', 'politycy, myśliciele, postaci', 210],
     ['#/partie', 'vote', 'Partie i liderzy', 'scena polityczna ' + WOS.ASOF, 15],
@@ -777,6 +780,8 @@
     var build = function () { return shuffle(mistakeKeys()).slice(0, 15).map(mistakeItem).filter(Boolean); };
     if (go_ === 'start' && keys.length) return runQuiz({ title: 'Moje błędy', back: '#/bledy', items: build(), rebuild: build });
     var h = head('Moje błędy', 'Pytania, na które odpowiedziałeś źle, wracają tutaj. Pytanie znika z listy po <b>dwóch poprawnych odpowiedziach z rzędu</b>.', '#/cwicz');
+    var zk = Object.keys(S.mist).filter(function (k) { return k.indexOf('z:') === 0 && (WOS.TASKS || []).some(function (z) { return 'z:' + z.id === k; }); });
+    if (zk.length) h += '<h2 class="sec">Zadania sprawdzające do poprawy (' + zk.length + ')</h2><section class="reqlist" style="margin-bottom:20px">' + zk.map(function (k) { return taskRow(WOS.TASKS.filter(function (z) { return 'z:' + z.id === k; })[0]); }).join('') + '</section>';
     if (!keys.length) {
       h += '<section class="card empty"><span class="bigic">' + ic('check') + '</span><h2>Brak błędów do poprawienia</h2><p class="muted">Gdy pomylisz się w quizie, pytanie trafi tutaj.</p><div class="row center"><a class="btn primary" href="#/quiz">Quiz z działów</a></div></section>';
       main.innerHTML = h; return;
@@ -910,6 +915,102 @@
     cleanup = function () { document.removeEventListener('keydown', onKey); document.body.classList.remove('proj'); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { }); };
     draw(); void secs;
   }
+
+  /* ============================================================
+     ZADANIA SPRAWDZAJĄCE (materiał źródłowy + podpunkty, punktacja)
+     ============================================================ */
+  var LT = 'ABCDEFGHIJKLMNOP';
+  function anorm(s) { return norm(s).replace(/[^a-z0-9ąćęłńóśźż ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 1; j <= n; j++) d[0][j] = j; for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+  function shortOk(given, acc) { var g = anorm(given); if (!g) return false; return acc.some(function (a) { var x = anorm(a); return g === x || lev(g, x) <= (x.length >= 12 ? 2 : x.length >= 6 ? 1 : 0); }); }
+  function taskPts(z) { return z.items.reduce(function (a, it) { return a + it.pts; }, 0); }
+  function itemHTML(it, zi, ii) {
+    var id = 'z' + zi + '_' + ii, h = '';
+    if (it.t === 'mc' || it.t === 'multi') h = '<div class="zopts" data-multi="' + (it.t === 'multi' ? 1 : 0) + '">' + it.opts.map(function (o, i) { return '<button type="button" class="zopt" data-i="' + i + '"><span>' + LT[i] + '</span>' + U.inline(o) + '</button>'; }).join('') + '</div>';
+    else if (it.t === 'pf') h = '<div class="zpf">' + it.stmts.map(function (s, i) { return '<div class="zpfrow" data-i="' + i + '"><p>' + (i + 1) + '. ' + U.inline(s) + '</p><span class="seg"><button type="button" data-v="1">P</button><button type="button" data-v="0">F</button></span></div>'; }).join('') + '</div>';
+    else if (it.t === 'match') h = '<div class="zmatch">' + it.left.map(function (l, i) { return '<label class="zmrow"><span>' + (i + 1) + '. ' + U.inline(l) + '</span><select data-i="' + i + '"><option value="">– wybierz –</option>' + it.right.map(function (r, j) { return '<option value="' + j + '">' + LT[j] + '. ' + esc(r.length > 70 ? r.slice(0, 68) + '…' : r) + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div><ol class="zright" type="A">' + it.right.map(function (r) { return '<li>' + U.inline(r) + '</li>'; }).join('') + '</ol>';
+    else if (it.t === 'order') { var ord = shuffle(it.items.map(function (_, i) { return i; })); if (ord.every(function (v, i) { return v === i; })) ord.reverse(); h = '<ol class="zorder">' + ord.map(function (k) { return '<li data-k="' + k + '"><span class="ztxt">' + U.inline(it.items[k]) + '</span><span class="zud"><button type="button" class="iconbtn" data-d="-1" aria-label="W górę">' + ic('back') + '</button><button type="button" class="iconbtn" data-d="1" aria-label="W dół">' + ic('next') + '</button></span></li>'; }).join('') + '</ol>'; }
+    else if (it.t === 'gaps') h = '<p class="zgaps">' + esc(it.q).replace(/\[(\d+)\]/g, function (_, n) { return '<select data-g="' + n + '" aria-label="Luka ' + n + '"><option value="">(' + n + ')</option>' + it.opts.map(function (o, j) { return '<option value="' + j + '">' + esc(o) + '</option>'; }).join('') + '</select>'; }) + '</p>';
+    else if (it.t === 'short') h = '<input type="text" class="zshort" autocomplete="off" placeholder="Twoja odpowiedź" aria-label="Odpowiedź">';
+    return '<div class="zitem" id="' + id + '"><div class="zq"><b>' + (zi + 1) + '.' + (ii + 1) + '.</b> ' + (it.t === 'gaps' ? 'Uzupełnij luki, wybierając właściwe wyrazy.' : U.inline(it.q)) + ' <span class="zpts">(0–' + it.pts + ' pkt)</span></div>' + h + '<div class="zfb"></div></div>';
+  }
+  function bindItem(el, it) {
+    $$('.zopt', el).forEach(function (b) { b.onclick = function () { if (el.classList.contains('done')) return; var multi = b.parentNode.getAttribute('data-multi') === '1'; if (!multi) $$('.zopt', el).forEach(function (x) { x.classList.remove('sel'); }); b.classList.toggle('sel', multi ? !b.classList.contains('sel') : true); }; });
+    $$('.zpfrow', el).forEach(function (r) { $$('button', r).forEach(function (b) { b.onclick = function () { if (el.classList.contains('done')) return; $$('button', r).forEach(function (x) { x.classList.toggle('sel', x === b); }); }; }); });
+    $$('.zorder [data-d]', el).forEach(function (b) { b.onclick = function () { if (el.classList.contains('done')) return; var li = b.closest('li'), d = +b.getAttribute('data-d'); if (d < 0 && li.previousElementSibling) li.parentNode.insertBefore(li, li.previousElementSibling); else if (d > 0 && li.nextElementSibling) li.parentNode.insertBefore(li.nextElementSibling, li); }; });
+  }
+  function gradeItem(el, it) {
+    var errs = 0, fb = '', given;
+    if (it.t === 'mc') { given = $$('.zopt', el).map(function (b) { return b.classList.contains('sel'); }); errs = given[it.a] && given.filter(Boolean).length === 1 ? 0 : 1; $$('.zopt', el).forEach(function (b, i) { b.classList.toggle('right', i === it.a); b.classList.toggle('wrong', given[i] && i !== it.a); }); fb = 'Poprawna odpowiedź: <b>' + LT[it.a] + '</b>.'; }
+    else if (it.t === 'multi') { $$('.zopt', el).forEach(function (b, i) { var s = b.classList.contains('sel'), r = it.a.indexOf(i) >= 0; if (s !== r) errs++; b.classList.toggle('right', r); b.classList.toggle('wrong', s && !r); }); fb = 'Poprawne odpowiedzi: <b>' + it.a.map(function (i) { return LT[i]; }).join(', ') + '</b>.'; }
+    else if (it.t === 'pf') { $$('.zpfrow', el).forEach(function (r, i) { var s = r.querySelector('.sel'), v = s ? s.getAttribute('data-v') === '1' : null; if (v !== it.a[i]) errs++; r.classList.add(v === it.a[i] ? 'okr' : 'badr'); $$('button', r).forEach(function (b) { b.classList.toggle('right', (b.getAttribute('data-v') === '1') === it.a[i]); }); }); fb = 'Poprawnie: <b>' + it.a.map(function (v, i) { return (i + 1) + ' – ' + (v ? 'P' : 'F'); }).join(', ') + '</b>.'; }
+    else if (it.t === 'match') { $$('.zmatch select', el).forEach(function (s, i) { var ok = s.value !== '' && +s.value === it.a[i]; if (!ok) errs++; s.classList.add(ok ? 'good' : 'badi'); }); fb = 'Poprawnie: <b>' + it.a.map(function (v, i) { return (i + 1) + ' – ' + LT[v]; }).join(', ') + '</b>.'; }
+    else if (it.t === 'order') { $$('.zorder li', el).forEach(function (li, i) { var ok = +li.getAttribute('data-k') === i; if (!ok) errs++; li.classList.add(ok ? 'okr' : 'badr'); }); fb = 'Poprawna kolejność: <ol class="zsol">' + it.items.map(function (x) { return '<li>' + U.inline(x) + '</li>'; }).join('') + '</ol>'; }
+    else if (it.t === 'gaps') { $$('.zgaps select', el).forEach(function (s) { var g = s.getAttribute('data-g'), ok = s.value !== '' && +s.value === it.a[g]; if (!ok) errs++; s.classList.add(ok ? 'good' : 'badi'); }); fb = 'Poprawnie: <b>' + Object.keys(it.a).sort(function (a, b) { return a - b; }).map(function (g) { return '(' + g + ') ' + esc(it.opts[it.a[g]]); }).join(', ') + '</b>.'; }
+    else if (it.t === 'short') { var inp = $('.zshort', el), ok = shortOk(inp.value, it.acc); if (!ok) errs = 1; inp.classList.add(ok ? 'good' : 'badi'); inp.disabled = true; fb = 'Akceptowana odpowiedź: <b>' + esc(it.acc[0]) + '</b>' + (it.acc.length > 1 ? ' (także: ' + it.acc.slice(1).map(esc).join(', ') + ')' : '') + '.'; }
+    var sc = errs === 0 ? it.pts : it.pts === 2 && errs === 1 ? 1 : 0;
+    el.classList.add('done', sc === it.pts ? 'full' : sc ? 'part' : 'zero');
+    $$('select', el).forEach(function (s) { s.disabled = true; });
+    $('.zfb', el).innerHTML = '<div class="fb ' + (sc === it.pts ? 'ok' : sc ? 'mid' : 'bad') + '"><b>' + sc + '/' + it.pts + ' pkt</b>' + (sc === it.pts ? '' : ' · ' + fb) + (it.expl ? '<p>' + U.inline(it.expl) + '</p>' : '') + '</div>';
+    return sc;
+  }
+  function runTasks(list, o) {
+    var t0 = Date.now(), timer = null, done = false, max = list.reduce(function (a, z) { return a + taskPts(z); }, 0);
+    var h = head(esc(o.title), o.lead || '', o.back);
+    if (o.time) h += '<div class="qbar"><div class="qprog"><span>' + list.length + ' zad. · ' + max + ' pkt</span></div><div class="timer" id="timer"></div></div>';
+    h += list.map(function (z, zi) {
+      return '<section class="card ztask"><div class="zhead"><span class="pic" style="--h:' + SEC_HUE[WOS.REQ[z.req].sec] + '">' + ic('task') + '</span><div><p class="kicker">Zadanie ' + (zi + 1) + ' · ' + taskPts(z) + ' pkt · <a href="#/pkt/' + z.req + '">' + reqLabel(z.req) + '</a></p><h2>' + esc(z.title) + '</h2></div></div>' +
+        (z.src ? '<div class="zsrc notes">' + U.md(z.src) + '</div>' : '') + z.items.map(function (it, ii) { return itemHTML(it, zi, ii); }).join('') + '</section>';
+    }).join('');
+    h += '<div class="actions" id="zact"><button class="btn primary block" id="zchk">' + ic('check') + 'Sprawdź' + (list.length > 1 ? ' wszystkie zadania' : '') + '</button></div><div id="zres"></div>';
+    main.innerHTML = h;
+    list.forEach(function (z, zi) { z.items.forEach(function (it, ii) { bindItem($('#z' + zi + '_' + ii), it); }); });
+    function check() {
+      if (done) return; done = true; clearInterval(timer);
+      var got = 0;
+      list.forEach(function (z, zi) {
+        var zg = 0;
+        z.items.forEach(function (it, ii) { var sc = gradeItem($('#z' + zi + '_' + ii), it); zg += sc; G.recordAnswer(z.req, sc === it.pts); });
+        got += zg; var p = Math.round(100 * zg / taskPts(z));
+        S.tasks = S.tasks || {}; var r = S.tasks[z.id] || { best: 0, n: 0 }; r.n++; r.last = p; r.best = Math.max(r.best, p); S.tasks[z.id] = r;
+        if (p < 100) S.mist['z:' + z.id] = { s: 0, d: U.today() }; else if (S.mist['z:' + z.id]) { delete S.mist['z:' + z.id]; S.cnt.fixed = (S.cnt.fixed || 0) + 1; }
+      });
+      S.cnt.taskPts = (S.cnt.taskPts || 0) + got; G.save();
+      var b = $('#zchk').getBoundingClientRect(); G.addXP(got * 5, b.left + b.width / 2, b.top); G.sfx(got === max ? 'badge' : got ? 'ok' : 'bad');
+      if (got === max && max >= 4) G.confetti();
+      var pct = Math.round(100 * got / max);
+      $('#zact').innerHTML = '';
+      $('#zres').innerHTML = '<section class="card result"><div class="resring">' + bigRing(got / max) + '<div><b>' + got + '/' + max + '</b><small>pkt · ' + pct + '%</small></div></div><h2>' + (pct === 100 ? 'Komplet punktów!' : pct >= 70 ? 'Bardzo dobrze' : pct >= 40 ? 'Nieźle – popraw błędy' : 'Warto wrócić do notatek') + '</h2><p class="muted">+' + got * 5 + ' XP' + (pct < 100 ? ' · zadania z błędami trafiły do „Moich błędów”' : '') + '</p><div class="row center"><button class="btn primary" id="again">' + ic('swap') + 'Jeszcze raz</button><a class="btn" href="' + o.back + '">Wróć</a></div></section>';
+      $('#again').onclick = function () { runTasks(o.rebuild ? o.rebuild() : list, o); window.scrollTo(0, 0); };
+      G.checkBadges();
+    }
+    $('#zchk').onclick = check;
+    if (o.time) {
+      timer = setInterval(function () { var left = Math.max(0, o.time - Math.floor((Date.now() - t0) / 1000)), tm = $('#timer'); if (tm) { tm.innerHTML = ic('clock') + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); tm.classList.toggle('low', left <= 60); } if (left <= 0) { G.toast('Koniec czasu', 'Zadania zostały sprawdzone'); check(); } }, 500);
+      cleanup = function () { clearInterval(timer); };
+    }
+  }
+  function taskRow(z) {
+    var r = (S.tasks || {})[z.id];
+    return '<a class="reqrow" href="#/zadania/' + encodeURIComponent(z.id) + '"><span class="pic" style="--h:' + SEC_HUE[WOS.REQ[z.req].sec] + '">' + ic('task') + '</span><span class="rtxt"><b>' + esc(z.title) + '</b><small><span class="rid">' + reqLabel(z.req) + '</span>' + z.items.length + ' podp. · ' + taskPts(z) + ' pkt' + (r ? ' · <span class="tag ' + (r.best === 100 ? 'ok' : r.best >= 50 ? 'mid' : 'bad') + '">najlepiej ' + r.best + '%</span>' : '') + '</small></span>' + ic('next') + '</a>';
+  }
+  V.zadania = function (id) {
+    var T = WOS.TASKS || [];
+    if (id === 'zestaw' || id === 'zestaw-czas') {
+      var build = function () { var by = {}; shuffle(T).forEach(function (z) { var s = WOS.REQ[z.req].sec; if (!by[s]) by[s] = z; }); var l = shuffle(Object.keys(by).map(function (k) { return by[k]; })).slice(0, 6); return l.length < 6 ? shuffle(T).slice(0, 6) : l; };
+      var l = build(), pts = l.reduce(function (a, z) { return a + taskPts(z); }, 0);
+      return runTasks(l, { title: 'Zestaw zadań sprawdzających', lead: l.length + ' zadań z różnych działów, ' + pts + ' pkt.' + (id === 'zestaw-czas' ? ' Czas: ' + Math.round(pts * 1.5) + ' min.' : ''), back: '#/zadania', time: id === 'zestaw-czas' ? Math.round(pts * 1.5) * 60 : 0, rebuild: build });
+    }
+    if (id) { var z = T.filter(function (x) { return x.id === id; })[0]; if (!z) return go('#/zadania'); return runTasks([z], { title: 'Zadanie sprawdzające', lead: 'Przeczytaj materiał i rozwiąż wszystkie polecenia. Na końcu kliknij „Sprawdź”.', back: '#/zadania' }); }
+    var sec = (location.hash.split('?')[1] || '').replace('d=', '');
+    var h = head('Zadania sprawdzające', 'Zadania na materiale źródłowym – tekstach, danych, przepisach – z punktacją 0–1 lub 0–2 pkt za polecenie. Sprawdzane automatycznie.', '#/cwicz');
+    if (!T.length) { main.innerHTML = h + '<section class="card empty"><p>Brak zadań.</p></section>'; return; }
+    var done = T.filter(function (z) { return (S.tasks || {})[z.id]; }).length;
+    h += '<section class="card flashhub"><div class="nums"><div><b>' + T.length + '</b><small>zadań</small></div><div><b>' + done + '</b><small>rozwiązanych</small></div><div><b>' + (S.cnt.taskPts || 0) + '</b><small>zdobytych pkt</small></div></div><div class="row center"><a class="btn primary" href="#/zadania/zestaw">' + ic('play') + 'Losowy zestaw (6 zadań)</a><a class="btn" href="#/zadania/zestaw-czas">' + ic('clock') + 'Zestaw na czas</a></div></section>';
+    h += '<section class="chips"><a class="chip' + (!sec ? ' on' : '') + '" href="#/zadania">Wszystkie</a>' + WOS.SECS.filter(function (s) { return T.some(function (z) { return WOS.REQ[z.req].sec === s.id; }); }).map(function (s) { return '<a class="chip' + (sec === s.id ? ' on' : '') + '" href="#/zadania?d=' + s.id + '">' + s.id + '</a>'; }).join('') + '</section>';
+    h += '<section class="reqlist">' + T.filter(function (z) { return !sec || WOS.REQ[z.req].sec === sec; }).map(taskRow).join('') + '</section>';
+    main.innerHTML = h;
+  };
 
   /* ============================================================
      SŁOWNIK
