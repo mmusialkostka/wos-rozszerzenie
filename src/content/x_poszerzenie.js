@@ -795,3 +795,41 @@ ADD('XIII.11', `
 - **„Polska liberalna” vs „Polska solidarna”** (kampania 2005) – spór PO i PiS o model gospodarki i państwa,
 - **katastrofa smoleńska** (10 IV 2010; 96 ofiar, w tym prezydent **L. Kaczyński**) – raporty rosyjskiego MAK i polskiej komisji J. Millera wskazały na błędy w pilotażu i trudne warunki, podkomisja A. Macierewicza (2016–2023) forsowała tezę o wybuchu; spór głęboko spolaryzował scenę polityczną,
 - **spór aborcyjny** – ustawa z 1993 r. („kompromis aborcyjny”: trzy przesłanki), wyrok TK z **22 X 2020 r.** usuwający przesłankę embriopatologiczną i masowe protesty (Strajk Kobiet); dalsze propozycje liberalizacji i zaostrzenia po 2023 r.`);
+
+/* ---------- Procedury: cywilna, karna, administracyjna (w uproszczeniu) ---------- */
+ADD('X.2', `
+## Postępowania sądowe i administracyjne – w skrócie
+! To tylko podstawy – wystarczą, by rozpoznać rodzaj sprawy, jej uczestników i drogę odwoławczą.
+
+### Postępowanie cywilne (Kodeks postępowania cywilnego)
+- **czego dotyczy**: spory o pieniądze, majątek, umowy, odszkodowania, sprawy rodzinne (rozwód, alimenty), spadki,
+- **jak się zaczyna**: **pozew** składa **powód** przeciwko **pozwanemu** (w procesie); w sprawach bez sporu (np. stwierdzenie nabycia spadku) jest **wniosek** i **uczestnicy** – to **postępowanie nieprocesowe**,
+- **zasada**: sąd zwykle działa **na wniosek strony** – nie wszczyna sprawy sam; każda strona musi **udowodnić** swoje twierdzenia,
+- **kto orzeka**: sąd **rejonowy** lub **okręgowy** (w poważniejszych sprawach) → **wyrok** (w procesie) lub **postanowienie**,
+- **odwołanie**: **apelacja** do sądu wyższej instancji (zwykle **14 dni** od doręczenia wyroku z uzasadnieniem) → wyjątkowo **skarga kasacyjna** do **Sądu Najwyższego**,
+- **inne drogi**: **mediacja** i ugoda; **e-sąd** (elektroniczne postępowanie upominawcze – nakaz zapłaty w prostych sprawach o pieniądze).
+
+### Postępowanie karne (Kodeks postępowania karnego)
+- **czego dotyczy**: **przestępstwa** (zbrodnie i występki); drobniejsze czyny to **wykroczenia** (osobna procedura, np. mandat),
+- **etap 1 – postępowanie przygotowawcze**: **śledztwo** lub prostsze **dochodzenie** prowadzi **prokurator** albo **policja**; zbiera dowody, może przedstawić **zarzuty** podejrzanemu; sąd może zastosować **tymczasowe aresztowanie**,
+- **etap 2 – akt oskarżenia** kierowany przez **prokuratora** (**oskarżyciela publicznego**) do sądu; podejrzany staje się **oskarżonym**,
+- **etap 3 – rozprawa** przed sądem rejonowym lub okręgowym → **wyrok** (skazujący, uniewinniający) albo umorzenie,
+- **uczestnicy**: oskarżony i jego **obrońca**, **pokrzywdzony** (może być **oskarżycielem posiłkowym**), w niektórych sprawach (np. zniesławienie) – **oskarżyciel prywatny**,
+- **zasady**: **domniemanie niewinności**, **in dubio pro reo**, prawo do obrony, jawność rozprawy,
+- **odwołanie**: **apelacja** (**14 dni** od doręczenia wyroku z uzasadnieniem) → **kasacja** do **Sądu Najwyższego**,
+- **kary**: grzywna, ograniczenie wolności, pozbawienie wolności, dożywotnie pozbawienie wolności.
+
+### Postępowanie administracyjne (Kodeks postępowania administracyjnego)
+- **czego dotyczy**: sprawy obywatela z **urzędem** – np. pozwolenie na budowę, dowód osobisty, zasiłek, meldunek,
+- **jak się zaczyna**: na **wniosek** (podanie) strony albo **z urzędu**,
+- **terminy**: sprawa prosta – **niezwłocznie**, wymagająca postępowania wyjaśniającego – do **miesiąca**, szczególnie skomplikowana – do **2 miesięcy**; gdy urząd zwleka, strona składa **ponaglenie**,
+- **rozstrzygnięcie**: **decyzja administracyjna**,
+- **odwołanie**: w ciągu **14 dni** do organu **wyższego stopnia** (np. od decyzji wójta – do **samorządowego kolegium odwoławczego**), składane **za pośrednictwem** organu, który wydał decyzję,
+- **sądy administracyjne**: na ostateczną decyzję – **skarga** do **wojewódzkiego sądu administracyjnego** (**30 dni**) → **skarga kasacyjna** do **Naczelnego Sądu Administracyjnego**.
+
+| | cywilne | karne | administracyjne |
+|---|---|---|---|
+| kto wszczyna | powód / wnioskodawca | prokurator, policja (lub pokrzywdzony) | strona lub urząd |
+| kto rozstrzyga | sąd powszechny | sąd powszechny | organ administracji, potem sąd administracyjny |
+| rozstrzygnięcie | wyrok, postanowienie | wyrok | decyzja |
+| odwołanie | apelacja → skarga kasacyjna (SN) | apelacja → kasacja (SN) | odwołanie → skarga do WSA → NSA |`);

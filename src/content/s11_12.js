@@ -426,7 +426,7 @@ R('XII.3', 'charakteryzuje systemy polityczne oparte na współpracy legislatywy
 ## System parlamentarno-gabinetowy – Wielka Brytania
 - **monarcha** (Karol III) – funkcje reprezentacyjne,
 - **parlament**: **Izba Gmin** (650 posłów wybieranych w **okręgach jednomandatowych** systemem większości względnej – *first past the post*, kadencja max 5 lat) i **Izba Lordów** (niewybieralna: lordowie dożywotni, część dziedzicznych, biskupi),
-- **rząd (gabinet)** z **premierem** – liderem partii mającej większość w Izbie Gmin (od 2024 r. **Keir Starmer**, Partia Pracy); ministrowie są zwykle członkami parlamentu (**unia personalna**),
+- **rząd (gabinet)** z **premierem** – liderem partii mającej większość w Izbie Gmin (od lipca 2026 r. **Andy Burnham**, Partia Pracy – zastąpił Keira Starmera, premiera od 2024 r., bez nowych wyborów, bo premierem zostaje lider partii większościowej; zapowiada m.in. zastąpienie Izby Lordów wybieralnym Senatem); ministrowie są zwykle członkami parlamentu (**unia personalna**),
 - **odpowiedzialność rządu przed Izbą Gmin** (wotum nieufności), premier może doprowadzić do przedterminowych wyborów,
 - **dominacja gabinetu** nad parlamentem dzięki zdyscyplinowanej większości („dyktatura gabinetowa”),
 - tradycyjnie **system dwupartyjny** (konserwatyści – laburzyści; dziś rośnie rola innych partii), **gabinet cieni** opozycji,

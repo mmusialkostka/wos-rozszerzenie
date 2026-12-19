@@ -1,5 +1,5 @@
 /* Service worker: praca offline (aplikacja, czcionki, zdjęcia) */
-var VERSION = 'da64d6f40e';
+var VERSION = '9e0781a346';
 var CORE = 'wos-core-' + VERSION;
 var IMG = 'wos-img-v1';
 var FONTS = 'wos-fonts-v1';
@@ -16,7 +16,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  if (/(^|\.)wikimedia\.org$/.test(url.hostname)) {
+  if (/(^|\.)wikimedia\.org$/.test(url.hostname) || url.hostname === 'images.unsplash.com') {
     e.respondWith(caches.open(IMG).then(function (c) {
       return c.match(req.url).then(function (hit) { return hit || fetch(req).then(function (r) { c.put(req.url, r.clone()); return r; }); });
     }));

@@ -100,7 +100,8 @@ WOS.PEOPLE_CATS = { scena: 'Polska scena polityczna (2026)', prez: 'Prezydenci I
   P('Wiktor Orbán', 'swiat', 'Wieloletni premier Węgier (Fidesz), symbol „demokracji nieliberalnej”.', 'VIII.7', 'Viktor Orbán');
   P('Emmanuel Macron', 'swiat', 'Prezydent Francji (od 2017 r.).', 'XII.4');
   P('Friedrich Merz', 'swiat', 'Kanclerz Niemiec (od 2025 r., CDU).', 'XII.3');
-  P('Keir Starmer', 'swiat', 'Premier Wielkiej Brytanii (od 2024 r., Partia Pracy).', 'XII.3');
+  P('Andy Burnham', 'swiat', 'Premier Wielkiej Brytanii od lipca 2026 r. (Partia Pracy); wcześniej burmistrz Wielkiego Manchesteru.', 'XII.3');
+  P('Keir Starmer', 'swiat', 'Premier Wielkiej Brytanii w latach 2024–2026 (Partia Pracy); ustąpił w lipcu 2026 r.', 'XII.3');
   P('Donald Trump', 'swiat', 'Prezydent USA (2017–2021 i od 2025 r.).', 'XII.4');
   P('Władimir Putin', 'swiat', 'Prezydent Rosji – system superprezydencki.', 'XII.5');
   P('Xi Jinping', 'swiat', 'Przewodniczący ChRL i sekretarz generalny KPCh (od 2012/2013).', 'XV.7');

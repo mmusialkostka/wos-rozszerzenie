@@ -23,13 +23,21 @@ TASKS, TERRS = xlsx_io.read_tasks(WB, RIDS); ERRS += TERRS
 if ERRS:
     print('UWAGA – pominięte wiersze w pytania.xlsx:'); [print('  ' + e) for e in ERRS]
 print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć,', len(TASKS), 'zadań sprawdzających')
+# obrazki z kolumny „Obraz” (Wikimedia Commons; dane w tools/photos_images.json)
+import images
+IMG_KEYS = [x['img'] for x in QS + TASKS if x.get('img')]
+IMAGES = {k: v for k, v in images.ensure(IMG_KEYS).items() if v}
+for x in QS + TASKS:
+    if x.get('img') and x['img'] not in IMAGES: x.pop('img'); x.pop('cap', None)
+print('Obrazki:', len(IMAGES), 'plików,', sum(1 for x in QS if x.get('img')), 'pytań i', sum(1 for x in TASKS if x.get('img')), 'zadań z ilustracją')
 def xlsx_js():
     return 'WOS.QS = ' + json.dumps(QS, ensure_ascii=False) + ';\nWOS.TERMS = ' + json.dumps(TERMS, ensure_ascii=False) + ';\nWOS.TASKS = ' + json.dumps(TASKS, ensure_ascii=False) + ';'
 
 def photos_js():
     p = json.load(open(os.path.join(D, 'tools', 'photos_people.json'), encoding='utf-8'))
     keep = {k: {'thumb': v['thumb'], 'page': v['page'], 'author': v['author'], 'license': v['license']} for k, v in p.items() if v}
-    return 'WOS.PHOTOS = ' + json.dumps(keep, ensure_ascii=False) + ';'
+    imgs = {k: {f: v[f] for f in ('thumb', 'page', 'author', 'license', 'w', 'h', 'src') if f in v} for k, v in IMAGES.items()}
+    return 'WOS.PHOTOS = ' + json.dumps(keep, ensure_ascii=False) + ';\nWOS.IMAGES = ' + json.dumps(imgs, ensure_ascii=False) + ';'
 
 def bundle(pwa):
     html = r('index.html')

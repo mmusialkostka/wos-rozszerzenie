@@ -16,7 +16,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  if (/(^|\.)wikimedia\.org$/.test(url.hostname)) {
+  if (/(^|\.)wikimedia\.org$/.test(url.hostname) || url.hostname === 'images.unsplash.com') {
     e.respondWith(caches.open(IMG).then(function (c) {
       return c.match(req.url).then(function (hit) { return hit || fetch(req).then(function (r) { c.put(req.url, r.clone()); return r; }); });
     }));

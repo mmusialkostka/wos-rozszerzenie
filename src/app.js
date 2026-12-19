@@ -70,7 +70,13 @@
   function starHTML(n) { var h = '<span class="stars" aria-label="' + n + ' z 3 gwiazdek">'; for (var i = 0; i < 3; i++) h += ic('star', i < n ? 'on' : ''); return h + '</span>'; }
   function days(n) { return n <= 0 ? 'dziś' : n < 30 ? n + ' d' : n < 365 ? (Math.round(n / 3) / 10).toString().replace('.', ',') + ' mies.' : Math.round(n / 365) + ' l.'; }
   function photo(name) { return (WOS.PHOTOS || {})[name] || null; }
-  function credit(p) { if (!p) return ''; var a = (p.author || '').replace(/Unknown author(Unknown author)?/i, 'autor nieznany').replace(/^\s*$/, 'autor nieznany'); return 'Fot. ' + esc(a) + ', ' + esc(p.license || '') + ' – Wikimedia Commons'; }
+  function image(key) { return key ? (WOS.IMAGES || {})[key] || null : null; }
+  /* ilustracja pytania/zadania: obrazek z Commons + opcjonalny podpis + źródło */
+  function figHTML(img, cap, alt, cls) {
+    var wide = img.w && img.h && img.w > img.h * 1.05;
+    return '<figure class="' + cls + (wide ? ' wide' : '') + '"><img src="' + esc(img.thumb) + '" alt="' + esc(alt) + '" loading="eager"><figcaption>' + (cap ? '<b>' + esc(cap) + '</b>' : '') + '<a href="' + esc(img.page) + '" target="_blank" rel="noopener">' + credit(img) + '</a></figcaption></figure>';
+  }
+  function credit(p) { if (!p) return ''; var a = (p.author || '').replace(/Unknown author(Unknown author)?/i, 'autor nieznany').replace(/^\s*$/, 'autor nieznany'); return 'Fot. ' + esc(a) + ', ' + esc(p.license || '') + ' – ' + esc(p.src || 'Wikimedia Commons'); }
 
   /* ---------- Nawigacja ---------- */
   var NAV = [
@@ -203,9 +209,10 @@
      GENERATORY PYTAŃ
      ============================================================ */
   function fromBank(q) {
-    if (q.type === 'tf') return { key: 'q:' + q.id, q: q.q, opts: ['Prawda', 'Fałsz'], a: q.a ? 0 : 1, expl: q.expl, req: q.req, kind: 'tf' };
+    var im = image(q.img);
+    if (q.type === 'tf') return { key: 'q:' + q.id, q: q.q, opts: ['Prawda', 'Fałsz'], a: q.a ? 0 : 1, expl: q.expl, req: q.req, kind: 'tf', img: im, cap: q.cap, bank: true };
     var order = shuffle(q.opts.map(function (_, i) { return i; }));
-    return { key: 'q:' + q.id, q: q.q, opts: order.map(function (i) { return q.opts[i]; }), a: order.indexOf(q.a), expl: q.expl, req: q.req };
+    return { key: 'q:' + q.id, q: q.q, opts: order.map(function (i) { return q.opts[i]; }), a: order.indexOf(q.a), expl: q.expl, req: q.req, img: im, cap: q.cap, bank: true };
   }
   function termQ(t, reverse) {
     var sec = WOS.REQ[t.req].sec;
@@ -259,7 +266,7 @@
       updBar();
       var it = items[k], keys = ['1', '2', '3', '4', '5'];
       var h = '<div class="card qcard' + (it.img ? ' withimg' : '') + '">' + (it.req && WOS.REQ[it.req] ? '<a class="qreq" href="#/pkt/' + it.req + '" title="' + esc(WOS.REQ[it.req].text) + '">' + reqLabel(it.req) + '</a>' : '') +
-        (it.img ? '<figure class="qimg"><img src="' + esc(it.img.thumb) + '" alt="Zdjęcie osoby do rozpoznania" loading="eager"><figcaption>' + credit(it.img) + '</figcaption></figure>' : '') +
+        (it.img ? figHTML(it.img, it.cap, it.cap || (it.bank ? 'Ilustracja do pytania' : 'Zdjęcie osoby do rozpoznania'), 'qimg' + (it.bank ? '' : ' face')) : '') +
         (it.chart ? '<div class="qchart">' + it.chart + '</div>' : '') +
         '<p class="qtext">' + (it.html ? it.q : esc(it.q)) + '</p></div>' +
         '<div class="opts' + (it.kind === 'tf' ? ' two' : '') + (it.small ? ' small' : '') + '">' + it.opts.map(function (op, i) { return '<button class="opt" data-i="' + i + '"><kbd>' + keys[i] + '</kbd><span>' + esc(op) + '</span></button>'; }).join('') + '</div><div id="fb" aria-live="polite"></div>';
@@ -961,7 +968,7 @@
     if (o.time) h += '<div class="qbar"><div class="qprog"><span>' + list.length + ' zad. · ' + max + ' pkt</span></div><div class="timer" id="timer"></div></div>';
     h += list.map(function (z, zi) {
       return '<section class="card ztask"><div class="zhead"><span class="pic" style="--h:' + SEC_HUE[WOS.REQ[z.req].sec] + '">' + ic('task') + '</span><div><p class="kicker">Zadanie ' + (zi + 1) + ' · ' + taskPts(z) + ' pkt · <a href="#/pkt/' + z.req + '">' + reqLabel(z.req) + '</a></p><h2>' + esc(z.title) + '</h2></div></div>' +
-        (z.src ? '<div class="zsrc notes">' + U.md(z.src) + '</div>' : '') + z.items.map(function (it, ii) { return itemHTML(it, zi, ii); }).join('') + '</section>';
+        (z.src ? '<div class="zsrc notes">' + U.md(z.src) + '</div>' : '') + (image(z.img) ? figHTML(image(z.img), z.cap, z.cap || 'Ilustracja do zadania', 'qimg zimg') : '') + z.items.map(function (it, ii) { return itemHTML(it, zi, ii); }).join('') + '</section>';
     }).join('');
     h += '<div class="actions" id="zact"><button class="btn primary block" id="zchk">' + ic('check') + 'Sprawdź' + (list.length > 1 ? ' wszystkie zadania' : '') + '</button></div><div id="zres"></div>';
     main.innerHTML = h;
@@ -1044,7 +1051,7 @@
     h += '<h2 class="sec">Odznaki (' + Object.keys(S.badges).length + '/' + G.BADGES.length + ')</h2><section class="badges">' + G.BADGES.map(function (b) { return '<div class="bdg ' + (S.badges[b[0]] ? 'got' : '') + '"><span class="bic">' + ic(b[3]) + '</span><b>' + esc(b[1]) + '</b><small>' + esc(b[2]) + '</small></div>'; }).join('') + '</section>';
     h += '<h2 class="sec">Ustawienia</h2><section class="card form"><label>Cel dzienny (XP) <input type="number" id="goal" min="20" max="500" step="10" value="' + s.goal + '"></label><label>Nowe pojęcia dziennie <input type="number" id="npd" min="0" max="60" value="' + s.newPerDay + '"></label><label class="sw"><input type="checkbox" id="snd"' + (s.sound ? ' checked' : '') + '> Dźwięki</label><label>Motyw <select id="th"><option value="">systemowy</option><option value="light"' + (s.theme === 'light' ? ' selected' : '') + '>jasny</option><option value="dark"' + (s.theme === 'dark' ? ' selected' : '') + '>ciemny</option></select></label></section>';
     h += '<section class="card"><h2>Kopia postępu</h2><p class="muted">Postęp jest zapisany w tej przeglądarce. Eksportuj go, by przenieść na inne urządzenie.</p><div class="row"><button class="btn" id="exp">Eksportuj</button><label class="btn">Importuj<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="rst">Wyzeruj</button></div></section>';
-    h += '<section class="card note"><h2>O aplikacji</h2><p>Treści oparte na podstawie programowej WOS (zakres rozszerzony) z 2022 r. ze zmianami z 2024 r. – bez treści usuniętych. Dane aktualne: <b>' + esc(WOS.ASOF) + '</b> (Sejm, Senat, partie, CBOS, GUS, budżet). Notatki i pytania mają charakter pomocniczy – w razie wątpliwości sprawdź podręcznik i aktualne źródła.</p><details><summary>Źródła zdjęć (Wikimedia Commons)</summary><ul class="credits">' + WOS.PEOPLE.filter(function (p) { return photo(p.name); }).map(function (p) { var ph = photo(p.name); return '<li><a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(p.short) + '</a> – ' + credit(ph) + '</li>'; }).join('') + '</ul></details></section>';
+    h += '<section class="card note"><h2>O aplikacji</h2><p>Treści oparte na podstawie programowej WOS (zakres rozszerzony) z 2022 r. ze zmianami z 2024 r. – bez treści usuniętych. Dane aktualne: <b>' + esc(WOS.ASOF) + '</b> (Sejm, Senat, partie, CBOS, GUS, budżet). Notatki i pytania mają charakter pomocniczy – w razie wątpliwości sprawdź podręcznik i aktualne źródła.</p><details><summary>Źródła zdjęć (Wikimedia Commons, Unsplash)</summary><ul class="credits">' + WOS.PEOPLE.filter(function (p) { return photo(p.name); }).map(function (p) { var ph = photo(p.name); return '<li><a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(p.short) + '</a> – ' + credit(ph) + '</li>'; }).join('') + Object.keys(WOS.IMAGES || {}).sort().map(function (k) { var im = WOS.IMAGES[k]; return '<li><a href="' + esc(im.page) + '" target="_blank" rel="noopener">' + esc(k.replace(/^(wiki|en|File):/, '')) + '</a> – ' + credit(im) + '</li>'; }).join('') + '</ul></details></section>';
     main.innerHTML = h;
     $('#goal').onchange = function () { s.goal = Math.max(20, +this.value || 60); G.save(); renderStatus(); };
     $('#npd').onchange = function () { s.newPerDay = Math.max(0, Math.min(60, +this.value || 0)); G.save(); };
