@@ -1,2 +1,7 @@
 __pycache__/
 .claude/
+
+przeglad.html
+zmiany*.json
+pytania_kopia_*.xlsx
+~$*

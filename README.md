@@ -14,3 +14,20 @@ Aplikacja do nauki wiedzy o społeczeństwie w zakresie rozszerzonym, zbudowana 
 
 ## Aktualność
 Dane o scenie politycznej (marszałkowie, kluby, liderzy, PE), budżet 2026, CBOS i GUS – stan na październik 2026 r. Przed maturą sprawdź aktualność. Treści mają charakter pomocniczy.
+
+## Przegląd i poprawianie bazy pytań
+
+```
+python tools/przeglad.py                              # tworzy przeglad.html (tylko lokalnie)
+python tools/zastosuj_zmiany.py zmiany.json           # podgląd zmian
+python tools/zastosuj_zmiany.py zmiany.json --zapisz  # zapis do pytania.xlsx (Excel zamknięty; robi kopię)
+python build.py
+```
+
+Na stronie `przeglad.html` każda pozycja ma numer (p0123, t045, Z-XI-01, Z-XI-01#2) i przyciski Popraw / Uwaga / Usuń.
+Zmiany pamięta przeglądarka; „Pobierz zmiany” zapisuje `zmiany.json`, „Lista zmian jako tekst” daje listę do wklejenia.
+
+## Obrazki
+
+Kolumna „Obraz” w arkuszach Pytania i Zadania: `wiki:Tytuł artykułu`, `en:Title`, `File:Plik.jpg` (Wikimedia Commons)
+lub `unsplash:temat-N`; po `|` opcjonalny podpis. Dane o autorze i licencji: `tools/photos_images.json` (uzupełnia `build.py`).
