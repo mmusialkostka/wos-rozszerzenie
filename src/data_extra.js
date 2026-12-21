@@ -22,12 +22,18 @@ WOS.PARTIES = [
 WOS.SEJM_OTHER = { 'Demokracja Bezpośrednia (koło)': 3, 'niezrzeszeni': 9 };
 
 /* ---------- Doktryny: rozpoznaj po postulacie ---------- */
-WOS.DOCTRINES = ['konserwatyzm', 'liberalizm', 'nacjonalizm', 'socjalizm', 'chadecja'];
+WOS.DOCTRINES = ['konserwatyzm', 'liberalizm', 'nacjonalizm', 'socjaldemokracja', 'chadecja', 'komunizm', 'anarchizm', 'faszyzm', 'nazizm'];
+// punkt podstawy, do którego odsyła wyjaśnienie
+WOS.DOCTRINE_REQ = { konserwatyzm: 'VIII.3', liberalizm: 'VIII.3', nacjonalizm: 'VIII.3', socjaldemokracja: 'VIII.3', chadecja: 'VIII.3', komunizm: 'VIII.5', anarchizm: 'VIII.3', faszyzm: 'VIII.6', nazizm: 'VIII.5' };
 WOS.DOCTRINE_DESC = {
   konserwatyzm: 'tradycja, religia, rodzina, autorytet, ewolucyjne zmiany (E. Burke)',
   liberalizm: 'wolność jednostki, wolny rynek, państwo minimalne, prawa naturalne (J. Locke, A. Smith)',
   nacjonalizm: 'naród jako najwyższa wartość, interes narodowy (R. Dmowski)',
-  socjalizm: 'równość, sprawiedliwość społeczna, interes pracowników, państwo opiekuńcze (K. Marks, PPS)',
+  socjaldemokracja: 'reformistyczna lewica: demokracja parlamentarna i gospodarka rynkowa połączone z państwem opiekuńczym, progresywnymi podatkami i silnymi związkami zawodowymi (E. Bernstein, W. Brandt; w Polsce tradycja PPS)',
+  komunizm: 'zniesienie prywatnej własności środków produkcji, walka klas, rewolucja i dyktatura proletariatu, docelowo społeczeństwo bezklasowe (K. Marks, F. Engels, W. Lenin)',
+  anarchizm: 'zniesienie państwa i wszelkiej władzy opartej na przymusie, dobrowolne zrzeszenia, samorządność i wzajemna pomoc (P.-J. Proudhon, M. Bakunin, P. Kropotkin; w Polsce E. Abramowski)',
+  faszyzm: 'państwo totalne ponad jednostką, kult wodza (duce), korporacjonizm, militaryzm, antyliberalizm i antykomunizm (B. Mussolini, G. Gentile)',
+  nazizm: 'narodowy socjalizm: rasizm i antysemityzm, „przestrzeń życiowa” (Lebensraum), wspólnota narodowa i zasada wodzostwa (A. Hitler, „Mein Kampf”)',
   chadecja: 'godność osoby, dobro wspólne, pomocniczość, solidarność, społeczna gospodarka rynkowa'
 };
 WOS.POSTULATES = [
@@ -48,12 +54,29 @@ WOS.POSTULATES = [
   ['Najważniejszym celem jest jedność i siła narodu oraz obrona jego tożsamości przed wpływami obcymi.', 'nacjonalizm'],
   ['Jestem Polakiem – więc mam obowiązki polskie (parafraza myśli R. Dmowskiego).', 'nacjonalizm'],
   ['Suwerenność narodowa jest wartością nadrzędną wobec integracji ponadnarodowej.', 'nacjonalizm'],
-  ['Środki produkcji powinny być własnością społeczną lub poddane kontroli pracowników.', 'socjalizm'],
-  ['Państwo powinno zapewnić bezpłatną opiekę zdrowotną, edukację i zabezpieczenie socjalne dla wszystkich.', 'socjalizm'],
-  ['Należy wprowadzić wysokie, progresywne podatki dla najbogatszych, by zmniejszyć nierówności.', 'socjalizm'],
-  ['Historia jest historią walki klas.', 'socjalizm'],
-  ['Pracownicy muszą mieć silne związki zawodowe i ochronę przed wyzyskiem.', 'socjalizm'],
-  ['Każdy według zdolności, każdemu według potrzeb.', 'socjalizm'],
+  ['Państwo powinno zapewnić bezpłatną opiekę zdrowotną, edukację i zabezpieczenie socjalne dla wszystkich.', 'socjaldemokracja'],
+  ['Należy wprowadzić progresywne podatki dla najbogatszych, by zmniejszyć nierówności.', 'socjaldemokracja'],
+  ['Pracownicy muszą mieć silne związki zawodowe i ochronę przed wyzyskiem.', 'socjaldemokracja'],
+  ['Sprawiedliwość społeczną należy osiągać przez reformy i wybory, a nie przez rewolucję.', 'socjaldemokracja'],
+  ['Gospodarka rynkowa jest do przyjęcia, jeśli państwo łagodzi jej skutki polityką socjalną.', 'socjaldemokracja'],
+  ['Środki produkcji powinny przestać być własnością prywatną i przejść na własność społeczną.', 'komunizm'],
+  ['Historia jest historią walki klas.', 'komunizm'],
+  ['Każdy według zdolności, każdemu według potrzeb.', 'komunizm'],
+  ['Robotnicy powinni obalić burżuazję w rewolucji i ustanowić dyktaturę proletariatu.', 'komunizm'],
+  ['Partia jako awangarda klasy robotniczej powinna kierować rewolucją.', 'komunizm'],
+  ['Celem jest społeczeństwo bezklasowe, w którym państwo obumrze.', 'komunizm'],
+  ['Własność to kradzież (P.-J. Proudhon).', 'anarchizm'],
+  ['Państwo jest źródłem przemocy i ucisku, dlatego należy je znieść.', 'anarchizm'],
+  ['Ludzie powinni żyć w dobrowolnych, samorządnych wspólnotach opartych na wzajemnej pomocy.', 'anarchizm'],
+  ['Żadna władza nie jest prawomocna, jeśli opiera się na przymusie.', 'anarchizm'],
+  ['Wszystko w państwie, nic poza państwem, nic przeciw państwu (B. Mussolini).', 'faszyzm'],
+  ['Pracodawcy i pracownicy powinni współpracować w korporacjach podporządkowanych państwu, zamiast walczyć ze sobą.', 'faszyzm'],
+  ['Wódz uosabia wolę narodu, a parlamentaryzm i liberalizm są oznaką słabości.', 'faszyzm'],
+  ['Wojna i ekspansja hartują naród i są miarą jego wielkości.', 'faszyzm'],
+  ['Dzieje to walka ras, a „czystość krwi” jest warunkiem przetrwania narodu.', 'nazizm'],
+  ['Naród potrzebuje „przestrzeni życiowej” zdobytej kosztem ludów uznanych za niższe rasowo.', 'nazizm'],
+  ['Wspólnotę narodową należy „oczyścić” z Żydów i innych grup uznanych za obce rasowo.', 'nazizm'],
+  ['Jedna Rzesza, jeden naród, jeden wódz – a wódz ma władzę nieograniczoną (zasada wodzostwa).', 'nazizm'],
   ['Państwo nie powinno wyręczać rodziny i wspólnot lokalnych w tym, co mogą zrobić same (zasada pomocniczości).', 'chadecja'],
   ['Gospodarka rynkowa musi być połączona z solidarnością społeczną i godnością pracy.', 'chadecja'],
   ['Polityka powinna opierać się na katolickiej nauce społecznej i godności osoby ludzkiej.', 'chadecja'],

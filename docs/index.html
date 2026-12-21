@@ -4036,12 +4036,18 @@ WOS.PARTIES = [
 WOS.SEJM_OTHER = { 'Demokracja Bezpośrednia (koło)': 3, 'niezrzeszeni': 9 };
 
 /* ---------- Doktryny: rozpoznaj po postulacie ---------- */
-WOS.DOCTRINES = ['konserwatyzm', 'liberalizm', 'nacjonalizm', 'socjalizm', 'chadecja'];
+WOS.DOCTRINES = ['konserwatyzm', 'liberalizm', 'nacjonalizm', 'socjaldemokracja', 'chadecja', 'komunizm', 'anarchizm', 'faszyzm', 'nazizm'];
+// punkt podstawy, do którego odsyła wyjaśnienie
+WOS.DOCTRINE_REQ = { konserwatyzm: 'VIII.3', liberalizm: 'VIII.3', nacjonalizm: 'VIII.3', socjaldemokracja: 'VIII.3', chadecja: 'VIII.3', komunizm: 'VIII.5', anarchizm: 'VIII.3', faszyzm: 'VIII.6', nazizm: 'VIII.5' };
 WOS.DOCTRINE_DESC = {
   konserwatyzm: 'tradycja, religia, rodzina, autorytet, ewolucyjne zmiany (E. Burke)',
   liberalizm: 'wolność jednostki, wolny rynek, państwo minimalne, prawa naturalne (J. Locke, A. Smith)',
   nacjonalizm: 'naród jako najwyższa wartość, interes narodowy (R. Dmowski)',
-  socjalizm: 'równość, sprawiedliwość społeczna, interes pracowników, państwo opiekuńcze (K. Marks, PPS)',
+  socjaldemokracja: 'reformistyczna lewica: demokracja parlamentarna i gospodarka rynkowa połączone z państwem opiekuńczym, progresywnymi podatkami i silnymi związkami zawodowymi (E. Bernstein, W. Brandt; w Polsce tradycja PPS)',
+  komunizm: 'zniesienie prywatnej własności środków produkcji, walka klas, rewolucja i dyktatura proletariatu, docelowo społeczeństwo bezklasowe (K. Marks, F. Engels, W. Lenin)',
+  anarchizm: 'zniesienie państwa i wszelkiej władzy opartej na przymusie, dobrowolne zrzeszenia, samorządność i wzajemna pomoc (P.-J. Proudhon, M. Bakunin, P. Kropotkin; w Polsce E. Abramowski)',
+  faszyzm: 'państwo totalne ponad jednostką, kult wodza (duce), korporacjonizm, militaryzm, antyliberalizm i antykomunizm (B. Mussolini, G. Gentile)',
+  nazizm: 'narodowy socjalizm: rasizm i antysemityzm, „przestrzeń życiowa” (Lebensraum), wspólnota narodowa i zasada wodzostwa (A. Hitler, „Mein Kampf”)',
   chadecja: 'godność osoby, dobro wspólne, pomocniczość, solidarność, społeczna gospodarka rynkowa'
 };
 WOS.POSTULATES = [
@@ -4062,12 +4068,29 @@ WOS.POSTULATES = [
   ['Najważniejszym celem jest jedność i siła narodu oraz obrona jego tożsamości przed wpływami obcymi.', 'nacjonalizm'],
   ['Jestem Polakiem – więc mam obowiązki polskie (parafraza myśli R. Dmowskiego).', 'nacjonalizm'],
   ['Suwerenność narodowa jest wartością nadrzędną wobec integracji ponadnarodowej.', 'nacjonalizm'],
-  ['Środki produkcji powinny być własnością społeczną lub poddane kontroli pracowników.', 'socjalizm'],
-  ['Państwo powinno zapewnić bezpłatną opiekę zdrowotną, edukację i zabezpieczenie socjalne dla wszystkich.', 'socjalizm'],
-  ['Należy wprowadzić wysokie, progresywne podatki dla najbogatszych, by zmniejszyć nierówności.', 'socjalizm'],
-  ['Historia jest historią walki klas.', 'socjalizm'],
-  ['Pracownicy muszą mieć silne związki zawodowe i ochronę przed wyzyskiem.', 'socjalizm'],
-  ['Każdy według zdolności, każdemu według potrzeb.', 'socjalizm'],
+  ['Państwo powinno zapewnić bezpłatną opiekę zdrowotną, edukację i zabezpieczenie socjalne dla wszystkich.', 'socjaldemokracja'],
+  ['Należy wprowadzić progresywne podatki dla najbogatszych, by zmniejszyć nierówności.', 'socjaldemokracja'],
+  ['Pracownicy muszą mieć silne związki zawodowe i ochronę przed wyzyskiem.', 'socjaldemokracja'],
+  ['Sprawiedliwość społeczną należy osiągać przez reformy i wybory, a nie przez rewolucję.', 'socjaldemokracja'],
+  ['Gospodarka rynkowa jest do przyjęcia, jeśli państwo łagodzi jej skutki polityką socjalną.', 'socjaldemokracja'],
+  ['Środki produkcji powinny przestać być własnością prywatną i przejść na własność społeczną.', 'komunizm'],
+  ['Historia jest historią walki klas.', 'komunizm'],
+  ['Każdy według zdolności, każdemu według potrzeb.', 'komunizm'],
+  ['Robotnicy powinni obalić burżuazję w rewolucji i ustanowić dyktaturę proletariatu.', 'komunizm'],
+  ['Partia jako awangarda klasy robotniczej powinna kierować rewolucją.', 'komunizm'],
+  ['Celem jest społeczeństwo bezklasowe, w którym państwo obumrze.', 'komunizm'],
+  ['Własność to kradzież (P.-J. Proudhon).', 'anarchizm'],
+  ['Państwo jest źródłem przemocy i ucisku, dlatego należy je znieść.', 'anarchizm'],
+  ['Ludzie powinni żyć w dobrowolnych, samorządnych wspólnotach opartych na wzajemnej pomocy.', 'anarchizm'],
+  ['Żadna władza nie jest prawomocna, jeśli opiera się na przymusie.', 'anarchizm'],
+  ['Wszystko w państwie, nic poza państwem, nic przeciw państwu (B. Mussolini).', 'faszyzm'],
+  ['Pracodawcy i pracownicy powinni współpracować w korporacjach podporządkowanych państwu, zamiast walczyć ze sobą.', 'faszyzm'],
+  ['Wódz uosabia wolę narodu, a parlamentaryzm i liberalizm są oznaką słabości.', 'faszyzm'],
+  ['Wojna i ekspansja hartują naród i są miarą jego wielkości.', 'faszyzm'],
+  ['Dzieje to walka ras, a „czystość krwi” jest warunkiem przetrwania narodu.', 'nazizm'],
+  ['Naród potrzebuje „przestrzeni życiowej” zdobytej kosztem ludów uznanych za niższe rasowo.', 'nazizm'],
+  ['Wspólnotę narodową należy „oczyścić” z Żydów i innych grup uznanych za obce rasowo.', 'nazizm'],
+  ['Jedna Rzesza, jeden naród, jeden wódz – a wódz ma władzę nieograniczoną (zasada wodzostwa).', 'nazizm'],
   ['Państwo nie powinno wyręczać rodziny i wspólnot lokalnych w tym, co mogą zrobić same (zasada pomocniczości).', 'chadecja'],
   ['Gospodarka rynkowa musi być połączona z solidarnością społeczną i godnością pracy.', 'chadecja'],
   ['Polityka powinna opierać się na katolickiej nauce społecznej i godności osoby ludzkiej.', 'chadecja'],
@@ -5225,18 +5248,19 @@ var WOS = window.WOS || (window.WOS = {});
   V.doktryny = function (mode) {
     if (mode === 'quiz') {
       var build = function () {
-        var items = shuffle(WOS.POSTULATES).slice(0, 10).map(function (p) { return { q: 'Który kierunek myśli politycznej wyraża ten postulat?<span class="defq">„' + esc(p[0]) + '”</span>', html: true, opts: WOS.DOCTRINES.slice(), a: WOS.DOCTRINES.indexOf(p[1]), expl: '<b>' + p[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[p[1]]), req: 'VIII.3', counter: 'doctrines' }; });
-        var thinkers = [['Edmund Burke', 'konserwatyzm'], ['John Locke', 'liberalizm'], ['Adam Smith', 'liberalizm'], ['Roman Dmowski', 'nacjonalizm'], ['Karol Marks', 'socjalizm'], ['Bolesław Limanowski', 'socjalizm'], ['Wojciech Korfanty', 'chadecja'], ['Konrad Adenauer', 'chadecja'], ['John Stuart Mill', 'liberalizm'], ['Stańczycy krakowscy', 'konserwatyzm']];
-        shuffle(thinkers).slice(0, 4).forEach(function (t) { items.push({ q: 'Z którym kierunkiem myśli politycznej łączysz: <b>' + esc(t[0]) + '</b>?', html: true, opts: WOS.DOCTRINES.slice(), a: WOS.DOCTRINES.indexOf(t[1]), expl: '', req: 'VIII.3', counter: 'doctrines' }); });
+        // cztery odpowiedzi: właściwa + trzy losowe z pozostałych kierunków
+        var four = function (d) { var o = shuffle([d].concat(shuffle(WOS.DOCTRINES.filter(function (x) { return x !== d; })).slice(0, 3))); return { opts: o, a: o.indexOf(d) }; };
+        var items = shuffle(WOS.POSTULATES).slice(0, 10).map(function (p) { var f = four(p[1]); return { q: 'Który kierunek myśli politycznej wyraża ten postulat?<span class="defq">„' + esc(p[0]) + '”</span>', html: true, opts: f.opts, a: f.a, expl: '<b>' + p[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[p[1]]), req: WOS.DOCTRINE_REQ[p[1]], counter: 'doctrines' }; });
+        var thinkers = [['Edmund Burke', 'konserwatyzm'], ['John Locke', 'liberalizm'], ['Adam Smith', 'liberalizm'], ['Roman Dmowski', 'nacjonalizm'], ['Karol Marks', 'komunizm'], ['Włodzimierz Lenin', 'komunizm'], ['Eduard Bernstein', 'socjaldemokracja'], ['Willy Brandt', 'socjaldemokracja'], ['Ignacy Daszyński', 'socjaldemokracja'], ['Michaił Bakunin', 'anarchizm'], ['Piotr Kropotkin', 'anarchizm'], ['Edward Abramowski', 'anarchizm'], ['Benito Mussolini', 'faszyzm'], ['Giovanni Gentile', 'faszyzm'], ['Adolf Hitler', 'nazizm'], ['Alfred Rosenberg', 'nazizm'], ['Wojciech Korfanty', 'chadecja'], ['Konrad Adenauer', 'chadecja'], ['John Stuart Mill', 'liberalizm'], ['Stańczycy krakowscy', 'konserwatyzm']];
+        shuffle(thinkers).slice(0, 4).forEach(function (t) { var f = four(t[1]); items.push({ q: 'Z którym kierunkiem myśli politycznej łączysz: <b>' + esc(t[0]) + '</b>?', html: true, opts: f.opts, a: f.a, expl: '<b>' + t[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[t[1]]), req: WOS.DOCTRINE_REQ[t[1]], counter: 'doctrines' }); });
         return shuffle(items);
       };
       return runQuiz({ title: 'Doktryny polityczne', back: '#/doktryny', items: build(), rebuild: build });
     }
-    var h = head('Doktryny polityczne', 'Pięć kierunków z podstawy (VIII.3). Na maturze rozpoznajesz je po postulatach, twórcach i polskim kontekście.', '#/cwicz');
+    var h = head('Doktryny polityczne', 'Kierunki myśli politycznej z podstawy (VIII.3) oraz ideologie totalitarne i radykalne (VIII.4–VIII.6). Na maturze rozpoznajesz je po postulatach, twórcach i kontekście historycznym.', '#/cwicz');
     h += '<div class="row"><a class="btn primary" href="#/doktryny/quiz">' + ic('target') + 'Quiz: rozpoznaj doktrynę</a><a class="btn" href="#/pkt/VIII.3">Pełna notatka VIII.3</a></div>';
-    var hue = { konserwatyzm: 225, liberalizm: 45, nacjonalizm: 0, socjalizm: 345, chadecja: 140 };
     h += '<section class="doctrines">' + WOS.DOCTRINES.map(function (d) {
-      return '<div class="card doct" style="--h:' + hue[d] + '"><h2>' + d + '</h2><p>' + esc(WOS.DOCTRINE_DESC[d]) + '</p><ul>' + WOS.POSTULATES.filter(function (p) { return p[1] === d; }).slice(0, 3).map(function (p) { return '<li>„' + esc(p[0]) + '”</li>'; }).join('') + '</ul></div>';
+      return '<div class="card doct"><h2>' + d + '</h2><p>' + esc(WOS.DOCTRINE_DESC[d]) + '</p><ul>' + WOS.POSTULATES.filter(function (p) { return p[1] === d; }).slice(0, 3).map(function (p) { return '<li>„' + esc(p[0]) + '”</li>'; }).join('') + '</ul></div>';
     }).join('') + '</section>';
     main.innerHTML = h;
   };

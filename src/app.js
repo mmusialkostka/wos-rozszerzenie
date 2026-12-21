@@ -554,18 +554,19 @@
   V.doktryny = function (mode) {
     if (mode === 'quiz') {
       var build = function () {
-        var items = shuffle(WOS.POSTULATES).slice(0, 10).map(function (p) { return { q: 'Który kierunek myśli politycznej wyraża ten postulat?<span class="defq">„' + esc(p[0]) + '”</span>', html: true, opts: WOS.DOCTRINES.slice(), a: WOS.DOCTRINES.indexOf(p[1]), expl: '<b>' + p[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[p[1]]), req: 'VIII.3', counter: 'doctrines' }; });
-        var thinkers = [['Edmund Burke', 'konserwatyzm'], ['John Locke', 'liberalizm'], ['Adam Smith', 'liberalizm'], ['Roman Dmowski', 'nacjonalizm'], ['Karol Marks', 'socjalizm'], ['Bolesław Limanowski', 'socjalizm'], ['Wojciech Korfanty', 'chadecja'], ['Konrad Adenauer', 'chadecja'], ['John Stuart Mill', 'liberalizm'], ['Stańczycy krakowscy', 'konserwatyzm']];
-        shuffle(thinkers).slice(0, 4).forEach(function (t) { items.push({ q: 'Z którym kierunkiem myśli politycznej łączysz: <b>' + esc(t[0]) + '</b>?', html: true, opts: WOS.DOCTRINES.slice(), a: WOS.DOCTRINES.indexOf(t[1]), expl: '', req: 'VIII.3', counter: 'doctrines' }); });
+        // cztery odpowiedzi: właściwa + trzy losowe z pozostałych kierunków
+        var four = function (d) { var o = shuffle([d].concat(shuffle(WOS.DOCTRINES.filter(function (x) { return x !== d; })).slice(0, 3))); return { opts: o, a: o.indexOf(d) }; };
+        var items = shuffle(WOS.POSTULATES).slice(0, 10).map(function (p) { var f = four(p[1]); return { q: 'Który kierunek myśli politycznej wyraża ten postulat?<span class="defq">„' + esc(p[0]) + '”</span>', html: true, opts: f.opts, a: f.a, expl: '<b>' + p[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[p[1]]), req: WOS.DOCTRINE_REQ[p[1]], counter: 'doctrines' }; });
+        var thinkers = [['Edmund Burke', 'konserwatyzm'], ['John Locke', 'liberalizm'], ['Adam Smith', 'liberalizm'], ['Roman Dmowski', 'nacjonalizm'], ['Karol Marks', 'komunizm'], ['Włodzimierz Lenin', 'komunizm'], ['Eduard Bernstein', 'socjaldemokracja'], ['Willy Brandt', 'socjaldemokracja'], ['Ignacy Daszyński', 'socjaldemokracja'], ['Michaił Bakunin', 'anarchizm'], ['Piotr Kropotkin', 'anarchizm'], ['Edward Abramowski', 'anarchizm'], ['Benito Mussolini', 'faszyzm'], ['Giovanni Gentile', 'faszyzm'], ['Adolf Hitler', 'nazizm'], ['Alfred Rosenberg', 'nazizm'], ['Wojciech Korfanty', 'chadecja'], ['Konrad Adenauer', 'chadecja'], ['John Stuart Mill', 'liberalizm'], ['Stańczycy krakowscy', 'konserwatyzm']];
+        shuffle(thinkers).slice(0, 4).forEach(function (t) { var f = four(t[1]); items.push({ q: 'Z którym kierunkiem myśli politycznej łączysz: <b>' + esc(t[0]) + '</b>?', html: true, opts: f.opts, a: f.a, expl: '<b>' + t[1] + '</b>: ' + esc(WOS.DOCTRINE_DESC[t[1]]), req: WOS.DOCTRINE_REQ[t[1]], counter: 'doctrines' }); });
         return shuffle(items);
       };
       return runQuiz({ title: 'Doktryny polityczne', back: '#/doktryny', items: build(), rebuild: build });
     }
-    var h = head('Doktryny polityczne', 'Pięć kierunków z podstawy (VIII.3). Na maturze rozpoznajesz je po postulatach, twórcach i polskim kontekście.', '#/cwicz');
+    var h = head('Doktryny polityczne', 'Kierunki myśli politycznej z podstawy (VIII.3) oraz ideologie totalitarne i radykalne (VIII.4–VIII.6). Na maturze rozpoznajesz je po postulatach, twórcach i kontekście historycznym.', '#/cwicz');
     h += '<div class="row"><a class="btn primary" href="#/doktryny/quiz">' + ic('target') + 'Quiz: rozpoznaj doktrynę</a><a class="btn" href="#/pkt/VIII.3">Pełna notatka VIII.3</a></div>';
-    var hue = { konserwatyzm: 225, liberalizm: 45, nacjonalizm: 0, socjalizm: 345, chadecja: 140 };
     h += '<section class="doctrines">' + WOS.DOCTRINES.map(function (d) {
-      return '<div class="card doct" style="--h:' + hue[d] + '"><h2>' + d + '</h2><p>' + esc(WOS.DOCTRINE_DESC[d]) + '</p><ul>' + WOS.POSTULATES.filter(function (p) { return p[1] === d; }).slice(0, 3).map(function (p) { return '<li>„' + esc(p[0]) + '”</li>'; }).join('') + '</ul></div>';
+      return '<div class="card doct"><h2>' + d + '</h2><p>' + esc(WOS.DOCTRINE_DESC[d]) + '</p><ul>' + WOS.POSTULATES.filter(function (p) { return p[1] === d; }).slice(0, 3).map(function (p) { return '<li>„' + esc(p[0]) + '”</li>'; }).join('') + '</ul></div>';
     }).join('') + '</section>';
     main.innerHTML = h;
   };
