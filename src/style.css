@@ -751,3 +751,12 @@ a { color: var(--ink); }
 .hero-photo figcaption { position: absolute; right: 8px; bottom: 6px; z-index: 1; font-size: .6rem; line-height: 1.2; max-width: 80%; text-align: right; }
 .hero-photo figcaption a { color: #fff; text-decoration: none; background: rgba(0, 0, 0, .45); padding: 2px 6px; border-radius: 4px; }
 @media (max-width: 900px) { .hero-photo { margin: 0 -22px 4px; height: 150px; } }
+
+/* zdjęcia działów */
+.sectile .sthumb { width: 64px; height: 64px; flex: none; border-radius: 10px; overflow: hidden; background: var(--bg2); }
+.sectile .sthumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8); }
+.secphoto { position: relative; margin: 0 0 16px; height: 180px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+.secphoto img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; filter: saturate(.8); }
+.secphoto figcaption { position: absolute; right: 8px; bottom: 6px; font-size: .6rem; max-width: 80%; text-align: right; }
+.secphoto figcaption a { color: #fff; text-decoration: none; background: rgba(0, 0, 0, .45); padding: 2px 6px; border-radius: 4px; }
+@media (max-width: 520px) { .secphoto { height: 140px; } }

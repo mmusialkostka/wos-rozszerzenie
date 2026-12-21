@@ -154,9 +154,10 @@
     return '<section class="card" style="padding:0"><div class="weekhead"><h2>Twój tydzień</h2><span class="tag ' + (st ? 'mid' : 'info') + '">' + ic('flame') + (st ? 'seria: ' + st + ' ' + (st === 1 ? 'dzień' : 'dni') : 'zacznij serię dziś') + '</span></div><div class="week">' + h + '</div></section>';
   }
   function bigRing(p) { var r = 44, c = 2 * Math.PI * r; return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="bg"/><circle cx="50" cy="50" r="' + r + '" class="fg" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - p)) + '"/></svg>'; }
+  function secImg(id) { var k = (WOS.SEC_IMG || {})[id]; return k ? image(k) : null; }
   function secTile(s) {
     var tot = s.reqs.length * 3, got = s.reqs.reduce(function (a, r) { return a + G.stars(r); }, 0);
-    return '<a class="sectile" href="#/dzial/' + s.id + '" style="--h:' + SEC_HUE[s.id] + '"><span class="sic">' + ic(SEC_IC[s.id]) + '</span><span class="sbody"><span class="snum">Dział ' + s.id + '</span><b>' + esc(s.title) + '</b><span class="sbar">' + bar(got, tot, 'thin') + '<small>' + got + '/' + tot + ' ★</small></span></span></a>';
+    return '<a class="sectile" href="#/dzial/' + s.id + '" style="--h:' + SEC_HUE[s.id] + '">' + (secImg(s.id) ? '<span class="sthumb"><img src="' + esc(secImg(s.id).thumb) + '" alt="" loading="lazy"></span>' : '<span class="sic">' + ic(SEC_IC[s.id]) + '</span>') + '<span class="sbody"><span class="snum">Dział ' + s.id + '</span><b>' + esc(s.title) + '</b><span class="sbar">' + bar(got, tot, 'thin') + '<small>' + got + '/' + tot + ' ★</small></span></span></a>';
   }
 
   /* ============================================================
@@ -170,6 +171,7 @@
   V.dzial = function (id) {
     var s = secOf(id); if (!s) return go('#/podstawa');
     var h = head('<span class="secbadge" style="--h:' + SEC_HUE[id] + '">' + ic(SEC_IC[id]) + id + '</span> ' + esc(s.title), s.reqs.length + ' punktów · ' + WOS.QS.filter(function (q) { return WOS.REQ[q.req].sec === id; }).length + ' pytań · ' + WOS.TERMS.filter(function (t) { return WOS.REQ[t.req].sec === id; }).length + ' pojęć', '#/podstawa');
+    var si = secImg(id); if (si) h = h.replace('<h1>', '<figure class="secphoto"><img src="' + esc(si.thumb) + '" alt=""><figcaption><a href="' + esc(si.page) + '" target="_blank" rel="noopener">' + credit(si) + '</a></figcaption></figure><h1>');
     h += '<div class="row"><a class="btn primary" href="#/quiz/' + id + '">' + ic('target') + 'Quiz z działu</a><a class="btn" href="#/fiszki/' + id + '">' + ic('cards') + 'Fiszki z działu</a><a class="btn ghost" href="#/druk/' + id + '">' + ic('print') + 'Drukuj notatki</a></div>';
     h += '<section class="reqlist">' + s.reqs.map(function (r) {
       var q = WOS.QS.filter(function (x) { return x.req === r; }).length, st = G.reqStat(r);

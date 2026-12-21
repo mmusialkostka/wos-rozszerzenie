@@ -26,6 +26,12 @@ print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć,', len(TASKS), 'zad
 # obrazki z kolumny „Obraz” (Wikimedia Commons; dane w tools/photos_images.json)
 import images
 IMG_KEYS = [x['img'] for x in QS + TASKS if x.get('img')]
+# zdjęcia działów (kafel na mapie podstawy i pas na stronie działu)
+SEC_IMG = {'I': 'en:The Thinker', 'II': 'en:Constitution of Poland', 'III': 'wiki:Cerkiew św. Paraskewy w Kwiatoniu', 'IV': 'en:Nuclear family',
+           'V': 'en:Pyramid of Capitalist System', 'VI': 'en:Volunteering', 'VII': 'en:Human migration', 'VIII': 'wiki:Pnyks', 'IX': 'en:Newspaper',
+           'X': 'en:Lady Justice', 'XI': 'File:2024-09 Sejm RP Sala Posiedzeń (4).jpg', 'XII': 'en:Palace of Westminster', 'XIII': 'wiki:Okrągły Stół (Polska)',
+           'XIV': 'wiki:Ministerstwo Spraw Zagranicznych (Polska)', 'XV': 'en:Fall of the Berlin Wall'}
+IMG_KEYS += list(SEC_IMG.values())
 IMG_KEYS += ['File:2024-09 Sejm RP Sala Posiedzeń (4).jpg', 'File:Gmach Sejmu od strony ulicy Piotra Maszyńskiego.jpg']  # zdjęcia na stronie startowej
 # zdjęcia do „Rozpoznaj polityka” (src/data_faces.js)
 FACE_KEYS = json.loads(subprocess.run(['node', '-e', "global.window=global;eval(require('fs').readFileSync(%s,'utf8'));process.stdout.write(JSON.stringify(WOS.FACES.map(f=>[f.name,f.img])))" % json.dumps(os.path.join(S, 'data_faces.js'))], capture_output=True, text=True, encoding='utf-8', check=True).stdout)
@@ -43,7 +49,7 @@ def photos_js():
     p = json.load(open(os.path.join(D, 'tools', 'photos_people.json'), encoding='utf-8'))
     keep = {k: {'thumb': v['thumb'], 'page': v['page'], 'author': v['author'], 'license': v['license']} for k, v in p.items() if v}
     imgs = {k: {f: v[f] for f in ('thumb', 'page', 'author', 'license', 'w', 'h', 'src') if f in v} for k, v in IMAGES.items()}
-    return 'WOS.PHOTOS = ' + json.dumps(keep, ensure_ascii=False) + ';\nWOS.IMAGES = ' + json.dumps(imgs, ensure_ascii=False) + ';'
+    return 'WOS.PHOTOS = ' + json.dumps(keep, ensure_ascii=False) + ';\nWOS.IMAGES = ' + json.dumps(imgs, ensure_ascii=False) + ';\nWOS.SEC_IMG = ' + json.dumps({k: v for k, v in SEC_IMG.items() if v in IMAGES}, ensure_ascii=False) + ';'
 
 def bundle(pwa):
     html = r('index.html')
