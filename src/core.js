@@ -72,11 +72,14 @@ var WOS = window.WOS || (window.WOS = {});
   function xpToday() { return S.xpLog[today()] || 0; }
 
   /* ---------- Poziomy: kariera obywatelska ---------- */
-  var LEVELS = [[0, 'Wyborca'], [150, 'Radny'], [400, 'Wójt'], [800, 'Starosta'], [1400, 'Marszałek województwa'], [2200, 'Poseł'], [3200, 'Senator'], [4500, 'Minister'], [6000, 'Marszałek Sejmu'], [8000, 'Premier'], [10500, 'Prezydent']];
+  // Progi rosną z każdym poziomem (odstępy 300 → 11 000 XP). Poprawna odpowiedź to 8 XP (z combo do 32),
+  // więc pierwszy awans przychodzi po jednym–dwóch quizach, a „Prezydent” wymaga ok. 200 quizów – całego roku pracy.
+  var LEVELS = [[0, 'Wyborca'], [300, 'Sołtys'], [800, 'Radny'], [1600, 'Wójt'], [2800, 'Burmistrz'], [4500, 'Starosta'], [6800, 'Marszałek województwa'],
+    [9800, 'Wojewoda'], [13500, 'Poseł'], [18000, 'Senator'], [23500, 'Wiceminister'], [30000, 'Minister'], [38000, 'Marszałek Sejmu'], [47000, 'Premier'], [58000, 'Prezydent']];
   function level(xp) {
     if (xp == null) xp = S.xp;
     var i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++;
-    var from = LEVELS[i][0], to = LEVELS[i + 1] ? LEVELS[i + 1][0] : from + 4000;
+    var from = LEVELS[i][0], to = LEVELS[i + 1] ? LEVELS[i + 1][0] : from + 12000;
     return { i: i, name: LEVELS[i][1], from: from, to: to, pct: Math.min(1, (xp - from) / (to - from)), next: LEVELS[i + 1] ? LEVELS[i + 1][1] : null };
   }
 

@@ -4,7 +4,7 @@ Aplikacja do nauki wiedzy o społeczeństwie w zakresie rozszerzonym, zbudowana 
 
 **Zawartość:** 15 działów i 128 punktów podstawy – do każdego notatka, pojęcia i pytania · 582 pojęcia (fiszki z powtórkami SM-2) · 566 pytań z wyjaśnieniami · „Kto to?” – 89 osób ze zdjęciami (Wikimedia Commons) · partie i liderzy · doktryny polityczne · 13 zestawów danych z wykresami (wybory, CBOS, GUS, budżet, Eurostat) · kalkulator D’Hondta i Sainte-Laguë z zadaniami · kworum i większości · Konstytucja (artykuły, kompetencje organów, proces ustawodawczy) · systemy polityczne · oś czasu · Błyskawica 60 s · egzamin próbny.
 
-**Motywacja:** XP i poziomy (od Wyborcy do Prezydenta), combo ×2–×4, seria dni, cel dzienny, gwiazdki za punkty podstawy, 17 odznak.
+**Motywacja:** XP i 15 poziomów (od Wyborcy do Prezydenta – progi rosną, najwyższy wymaga ok. 58 000 XP), combo ×2–×4, seria dni, cel dzienny, gwiazdki za punkty podstawy, 17 odznak.
 
 - **Na telefonie:** otwórz stronę aplikacji i wybierz „Zainstaluj aplikację” / „Dodaj do ekranu głównego”. Działa offline.
 - **Na komputerze:** plik `WOS_rozszerzenie.html`.
