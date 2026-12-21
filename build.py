@@ -26,6 +26,7 @@ print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć,', len(TASKS), 'zad
 # obrazki z kolumny „Obraz” (Wikimedia Commons; dane w tools/photos_images.json)
 import images
 IMG_KEYS = [x['img'] for x in QS + TASKS if x.get('img')]
+IMG_KEYS += ['File:2024-09 Sejm RP Sala Posiedzeń (4).jpg', 'File:Gmach Sejmu od strony ulicy Piotra Maszyńskiego.jpg']  # zdjęcia na stronie startowej
 # zdjęcia do „Rozpoznaj polityka” (src/data_faces.js)
 FACE_KEYS = json.loads(subprocess.run(['node', '-e', "global.window=global;eval(require('fs').readFileSync(%s,'utf8'));process.stdout.write(JSON.stringify(WOS.FACES.map(f=>[f.name,f.img])))" % json.dumps(os.path.join(S, 'data_faces.js'))], capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 IMG_KEYS += [k for _, k in FACE_KEYS]

@@ -119,11 +119,18 @@
   /* ============================================================
      START
      ============================================================ */
+  /* zdjęcie w nagłówku strony startowej (zmienia się co dzień; Wikimedia Commons) */
+  var HERO = ['File:2024-09 Sejm RP Sala Posiedzeń (4).jpg', 'File:Gmach Sejmu od strony ulicy Piotra Maszyńskiego.jpg'];
+  function heroPhoto() {
+    var ok = HERO.filter(function (k) { return image(k); }); if (!ok.length) return '';
+    var im = image(ok[Math.floor(Date.now() / 864e5) % ok.length]);
+    return '<figure class="hero-photo"><img src="' + esc(im.thumb) + '" alt="" loading="eager"><figcaption><a href="' + esc(im.page) + '" target="_blank" rel="noopener">' + credit(im) + '</a></figcaption></figure>';
+  }
   V.start = function () {
     var L = G.level(), hr = new Date().getHours(), hello = hr < 11 ? 'Dzień dobry' : hr < 18 ? 'Cześć' : 'Dobry wieczór';
     var due = SRS.due().length, nl = Math.min(SRS.newLeft(), SRS.fresh().length), reqs = Object.keys(WOS.REQ);
     var read = G.countRead(), s3 = G.countStars(3), s2 = G.countStars(2), nm = mistakeKeys().length;
-    var h = '<section class="hero"><div class="hero-l"><p class="kicker">WOS · zakres rozszerzony</p><h1>' + hello + '!</h1><p>' +
+    var hp = heroPhoto(), h = '<section class="hero' + (hp ? ' withphoto' : '') + '">' + hp + '<div class="hero-l"><p class="kicker">WOS · zakres rozszerzony</p><h1>' + hello + '!</h1><p>' +
       (due ? 'Masz <b>' + due + '</b> pojęć do powtórki i ' + nl + ' nowych na dziś.' : nl ? 'Powtórki zrobione. Na dziś czeka <b>' + nl + '</b> nowych pojęć.' : 'Wszystkie powtórki i nowe pojęcia na dziś zrobione. Pora na ćwiczenia!') + '</p>' +
       '<div class="hero-btns"><a class="btn light" href="#/fiszki">' + ic('cards') + 'Fiszki' + (due + nl ? ' <span class="badge-n">' + (due + nl) + '</span>' : '') + '</a>' + (nm ? '<a class="btn ghostw" href="#/bledy">' + ic('redo') + 'Moje błędy <span class="badge-n">' + nm + '</span></a>' : '<a class="btn ghostw" href="#/blyskawica">' + ic('zap') + 'Błyskawica 60 s</a>') + '</div></div>' +
       '<div class="hero-r"><div class="bigring">' + bigRing(L.pct) + '<div><b>' + (L.i + 1) + '</b><small>poziom</small></div></div><p><b>' + esc(L.name) + '</b><br><small>' + S.xp + ' XP' + (L.next ? ' · do awansu: ' + (L.to - S.xp) : '') + '</small></p></div></section>';
@@ -1073,7 +1080,7 @@
       return '<a href="#/dzial/' + s.id + '" title="' + esc(s.id + '. ' + s.title + ': ' + got + '/' + tot + ' gwiazdek') + '"><span class="bt" style="--h:' + SEC_HUE[s.id] + '"><i style="height:' + Math.round(100 * got / tot) + '%"></i></span>' + s.id + '</a>';
     }).join('') + '</div><p class="muted small" style="margin:10px 0 0">Wysokość słupka = odsetek zdobytych gwiazdek w dziale.</p></section>';
     h += '<h2 class="sec">Odznaki (' + Object.keys(S.badges).length + '/' + G.BADGES.length + ')</h2><section class="badges">' + G.BADGES.map(function (b) { return '<div class="bdg ' + (S.badges[b[0]] ? 'got' : '') + '"><span class="bic">' + ic(b[3]) + '</span><b>' + esc(b[1]) + '</b><small>' + esc(b[2]) + '</small></div>'; }).join('') + '</section>';
-    h += '<h2 class="sec">Ustawienia</h2><section class="card form"><label>Cel dzienny (XP) <input type="number" id="goal" min="20" max="500" step="10" value="' + s.goal + '"></label><label>Nowe pojęcia dziennie <input type="number" id="npd" min="0" max="60" value="' + s.newPerDay + '"></label><label class="sw"><input type="checkbox" id="snd"' + (s.sound ? ' checked' : '') + '> Dźwięki</label><label>Motyw <select id="th"><option value="">systemowy</option><option value="light"' + (s.theme === 'light' ? ' selected' : '') + '>jasny</option><option value="dark"' + (s.theme === 'dark' ? ' selected' : '') + '>ciemny</option></select></label></section>';
+    h += '<h2 class="sec">Ustawienia</h2><section class="card form"><label>Cel dzienny (XP) <input type="number" id="goal" min="20" max="500" step="10" value="' + s.goal + '"></label><label>Nowe pojęcia dziennie <input type="number" id="npd" min="0" max="60" value="' + s.newPerDay + '"></label><label class="sw"><input type="checkbox" id="snd"' + (s.sound ? ' checked' : '') + '> Dźwięki</label><label>Motyw <select id="th"><option value="">jasny</option><option value="dark"' + (s.theme === 'dark' ? ' selected' : '') + '>ciemny</option><option value="system"' + (s.theme === 'system' ? ' selected' : '') + '>jak w systemie</option></select></label></section>';
     h += '<section class="card"><h2>Kopia postępu</h2><p class="muted">Postęp jest zapisany w tej przeglądarce. Eksportuj go, by przenieść na inne urządzenie.</p><div class="row"><button class="btn" id="exp">Eksportuj</button><label class="btn">Importuj<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="rst">Wyzeruj</button></div></section>';
     h += '<section class="card note"><h2>O aplikacji</h2><p>Treści oparte na podstawie programowej WOS (zakres rozszerzony) z 2022 r. ze zmianami z 2024 r. – bez treści usuniętych. Dane aktualne: <b>' + esc(WOS.ASOF) + '</b> (Sejm, Senat, partie, CBOS, GUS, budżet). Notatki i pytania mają charakter pomocniczy – w razie wątpliwości sprawdź podręcznik i aktualne źródła.</p><details><summary>Źródła zdjęć (Wikimedia Commons, Unsplash)</summary><ul class="credits">' + WOS.PEOPLE.filter(function (p) { return photo(p.name); }).map(function (p) { var ph = photo(p.name); return '<li><a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(p.short) + '</a> – ' + credit(ph) + '</li>'; }).join('') + Object.keys(WOS.IMAGES || {}).sort().map(function (k) { var im = WOS.IMAGES[k]; return '<li><a href="' + esc(im.page) + '" target="_blank" rel="noopener">' + esc(k.replace(/^(wiki|en|File):/, '')) + '</a> – ' + credit(im) + '</li>'; }).join('') + '</ul></details></section>';
     main.innerHTML = h;
@@ -1086,7 +1093,7 @@
     $('#rst').onclick = function () { if (confirm('Usunąć cały postęp? Tego nie da się cofnąć.')) { localStorage.removeItem(G.KEY); location.reload(); } };
   };
 
-  function applyTheme() { if (S.settings.theme) document.documentElement.setAttribute('data-theme', S.settings.theme); else document.documentElement.removeAttribute('data-theme'); }
+  function applyTheme() { var t = S.settings.theme === 'light' ? '' : S.settings.theme; if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t || 'light'); }
   applyTheme();
   G.checkBadges();
   route();
