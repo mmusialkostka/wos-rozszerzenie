@@ -76,7 +76,7 @@
     var wide = img.w && img.h && img.w > img.h * 1.05;
     return '<figure class="' + cls + (wide ? ' wide' : '') + '"><img src="' + esc(img.thumb) + '" alt="' + esc(alt) + '" loading="eager"><figcaption>' + (cap ? '<b>' + esc(cap) + '</b>' : '') + '<a href="' + esc(img.page) + '" target="_blank" rel="noopener">' + credit(img) + '</a></figcaption></figure>';
   }
-  function credit(p) { if (!p) return ''; var a = (p.author || '').replace(/Unknown author(Unknown author)?/i, 'autor nieznany').replace(/^\s*$/, 'autor nieznany'); return 'Fot. ' + esc(a) + ', ' + esc(p.license || '') + ' – ' + esc(p.src || 'Wikimedia Commons'); }
+  function credit(p) { if (!p) return ''; var a = (p.author || '').replace(/^(\s*unknown(\s*author)?\s*)+$/i, 'autor nieznany').replace(/Unknown author(Unknown author)?/i, 'autor nieznany').replace(/^\s*$/, 'autor nieznany'); return 'Fot. ' + esc(a) + ', ' + esc(p.license || '') + ' – ' + esc(p.src || 'Wikimedia Commons'); }
 
   /* ---------- Nawigacja ---------- */
   var NAV = [

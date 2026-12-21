@@ -70,7 +70,7 @@ manifest = {
     'name': 'WOS – rozszerzenie', 'short_name': 'WOS', 'lang': 'pl',
     'description': 'Nauka WOS w zakresie rozszerzonym: podstawa programowa, fiszki, quizy, wykresy.',
     'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
-    'background_color': '#eef0f6', 'theme_color': '#1e2f5e',
+    'background_color': '#f5f5f3', 'theme_color': '#16233f',
     'icons': [
         {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
         {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},

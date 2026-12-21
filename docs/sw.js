@@ -1,5 +1,5 @@
 /* Service worker: praca offline (aplikacja, czcionki, zdjęcia) */
-var VERSION = '757e412fac';
+var VERSION = '0f64c4f23b';
 var CORE = 'wos-core-' + VERSION;
 var IMG = 'wos-img-v1';
 var FONTS = 'wos-fonts-v1';
