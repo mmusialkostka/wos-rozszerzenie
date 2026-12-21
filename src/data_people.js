@@ -97,7 +97,7 @@ WOS.PEOPLE_CATS = { scena: 'Polska scena polityczna (2026)', prez: 'Prezydenci I
   P('Jean Monnet', 'swiat', 'Ojciec integracji europejskiej, twórca planu EWWiS.', 'XV.10');
   P('Konrad Adenauer', 'swiat', 'Kanclerz RFN (1949–1963), chadek, ojciec integracji europejskiej.', 'VIII.3');
   P('Alcide De Gasperi', 'swiat', 'Premier Włoch, chadek, ojciec integracji europejskiej.', 'VIII.3');
-  P('Wiktor Orbán', 'swiat', 'Wieloletni premier Węgier (Fidesz), symbol „demokracji nieliberalnej”.', 'VIII.7', 'Viktor Orbán');
+  P('Wiktor Orbán', 'swiat', 'Premier Węgier 1998–2002 i 2010–2026 (Fidesz), symbol „demokracji nieliberalnej”; w 2026 r. przegrał wybory z partią Tisza Pétera Magyara.', 'VIII.7', 'Viktor Orbán');
   P('Emmanuel Macron', 'swiat', 'Prezydent Francji (od 2017 r.).', 'XII.4');
   P('Friedrich Merz', 'swiat', 'Kanclerz Niemiec (od 2025 r., CDU).', 'XII.3');
   P('Andy Burnham', 'swiat', 'Premier Wielkiej Brytanii od lipca 2026 r. (Partia Pracy); wcześniej burmistrz Wielkiego Manchesteru.', 'XII.3');

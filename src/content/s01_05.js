@@ -295,7 +295,7 @@ R('III.9', 'wymienia największe mniejszości narodowe w Rzeczypospolitej Polski
 - **Mniejszość etniczna** – spełnia te same warunki, ale **nie utożsamia się z narodem posiadającym własne państwo**.
 
 ## Lista ustawowa
-- **9 mniejszości narodowych**: białoruska, czeska, litewska, niemiecka, ormiańska, rosyjska, słowacka, ukraińska, żydowska,
+- **10 mniejszości narodowych**: białoruska, czeska, grecka, litewska, niemiecka, ormiańska, rosyjska, słowacka, ukraińska, żydowska (grecką dopisano nowelizacją z 2026 r., obowiązującą od grudnia 2026 r.),
 - **4 mniejszości etniczne**: karaimska, łemkowska, romska, tatarska,
 - **język regionalny**: **kaszubski**.
 

@@ -9,7 +9,7 @@ S = os.path.join(D, 'src')
 r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
 
 JS = ['dsl.js', 'content/s01_05.js', 'content/s06_10.js', 'content/s11_12.js', 'content/s13_15.js', 'content/x_poszerzenie.js', '__XLSX__',
-      'data_people.js', 'data_extra.js', '__PHOTOS__', 'core.js', 'app.js']
+      'data_people.js', 'data_extra.js', 'data_faces.js', '__PHOTOS__', 'core.js', 'app.js']
 
 # Pytania i pojęcia (a od wersji 2 także zadania sprawdzające) są w pytania.xlsx – edytowalne w Excelu.
 sys.path.insert(0, os.path.join(D, 'tools'))
@@ -26,9 +26,14 @@ print('Z arkusza:', len(QS), 'pytań,', len(TERMS), 'pojęć,', len(TASKS), 'zad
 # obrazki z kolumny „Obraz” (Wikimedia Commons; dane w tools/photos_images.json)
 import images
 IMG_KEYS = [x['img'] for x in QS + TASKS if x.get('img')]
+# zdjęcia do „Rozpoznaj polityka” (src/data_faces.js)
+FACE_KEYS = json.loads(subprocess.run(['node', '-e', "global.window=global;eval(require('fs').readFileSync(%s,'utf8'));process.stdout.write(JSON.stringify(WOS.FACES.map(f=>[f.name,f.img])))" % json.dumps(os.path.join(S, 'data_faces.js'))], capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+IMG_KEYS += [k for _, k in FACE_KEYS]
 IMAGES = {k: v for k, v in images.ensure(IMG_KEYS).items() if v}
 for x in QS + TASKS:
     if x.get('img') and x['img'] not in IMAGES: x.pop('img'); x.pop('cap', None)
+miss = [n for n, k in FACE_KEYS if k not in IMAGES]
+if miss: print('Rozpoznaj polityka – brak zdjęcia (osoba pominięta):', ', '.join(miss))
 print('Obrazki:', len(IMAGES), 'plików,', sum(1 for x in QS if x.get('img')), 'pytań i', sum(1 for x in TASKS if x.get('img')), 'zadań z ilustracją')
 def xlsx_js():
     return 'WOS.QS = ' + json.dumps(QS, ensure_ascii=False) + ';\nWOS.TERMS = ' + json.dumps(TERMS, ensure_ascii=False) + ';\nWOS.TASKS = ' + json.dumps(TASKS, ensure_ascii=False) + ';'

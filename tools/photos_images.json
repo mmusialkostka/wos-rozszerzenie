@@ -35,6 +35,15 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Gmach_Kancelarii_Prezesa_Rady_Ministr%C3%B3w_2022.jpg/960px-Gmach_Kancelarii_Prezesa_Rady_Ministr%C3%B3w_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
+ "File:Gmach Sejmu od strony ulicy Piotra Maszyńskiego.jpg": {
+  "author": "Adrian Grycuk",
+  "file": "Gmach Sejmu od strony ulicy Piotra Maszyńskiego.jpg",
+  "h": 525,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Gmach_Sejmu_od_strony_ulicy_Piotra_Maszy%C5%84skiego.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Gmach_Sejmu_od_strony_ulicy_Piotra_Maszy%C5%84skiego.jpg/960px-Gmach_Sejmu_od_strony_ulicy_Piotra_Maszy%C5%84skiego.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
  "File:House of Commons 2010.jpg": {
   "author": "UK government",
   "file": "House of Commons 2010.jpg",
@@ -270,6 +279,15 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/DEgov-BKAmt-Logo.svg/960px-DEgov-BKAmt-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
+ "en:Haakon VIII": {
+  "author": "Sámediggi Sametinget",
+  "file": "Haakon in 2025 (cropped).jpg",
+  "h": 1047,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haakon_in_2025_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Haakon_in_2025_%28cropped%29.jpg/960px-Haakon_in_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
  "en:Headquarters of the United Nations": {
   "author": "Kidfly182",
   "file": "Midtown Manhattan Skyline 004 (cropped).jpg",
@@ -397,6 +415,15 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Friedenspalast_Den_Haag_%28100MP%29.jpg/960px-Friedenspalast_Den_Haag_%28100MP%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
+ "en:Philippe of Belgium": {
+  "author": "Laurie DIEFFEMBACQ",
+  "file": "King Philippe of Belgium (January 2025).jpg",
+  "h": 1149,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Philippe_of_Belgium_(January_2025).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/King_Philippe_of_Belgium_%28January_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
  "en:Polish Round Table Agreement": {
   "author": "Dawid Drabik",
   "file": "Okrągły Stół Pałac Prezydencki 2019.jpg",
@@ -504,6 +531,15 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:White_House_north_and_south_sides.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/960px-White_House_north_and_south_sides.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "en:Zbigniew Bogucki": {
+  "author": "Aleksander Zieliński/Kancelaria Sejmu",
+  "file": "Zbigniew Bogucki komisja sejmowa 2026 (croppedv2).jpg",
+  "h": 800,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zbigniew_Bogucki_komisja_sejmowa_2026_(croppedv2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Zbigniew_Bogucki_komisja_sejmowa_2026_%28croppedv2%29.jpg/960px-Zbigniew_Bogucki_komisja_sejmowa_2026_%28croppedv2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
  "en:Élysée Palace": {
@@ -1015,7 +1051,268 @@
   "thumb": "https://images.unsplash.com/photo-1775947933085-30050ddad6b3?w=800&h=533&fit=crop&auto=format&q=70",
   "w": 800
  },
+ "wiki:Adam Bodnar": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Min. Adam Bodnar.jpg",
+  "h": 1092,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Min._Adam_Bodnar.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Min._Adam_Bodnar.jpg/960px-Min._Adam_Bodnar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Adrian Zandberg": {
+  "author": "Adrian Grycuk",
+  "file": "Adrian Zandberg Sejm 2020.jpg",
+  "h": 1062,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Adrian_Zandberg_Sejm_2020.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Adrian_Zandberg_Sejm_2020.jpg/960px-Adrian_Zandberg_Sejm_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Agnieszka Dziemianowicz-Bąk": {
+  "author": "Adrian Grycuk",
+  "file": "Agnieszka Dziemianowicz-Bąk 2023.jpg",
+  "h": 1019,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Agnieszka_Dziemianowicz-B%C4%85k_2023.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Agnieszka_Dziemianowicz-B%C4%85k_2023.jpg/960px-Agnieszka_Dziemianowicz-B%C4%85k_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Aleksander Kwaśniewski": {
+  "author": "© European Union 2012 - Source : EP",
+  "file": "Aleksander Kwaśniewski 2012 (cropped).jpg",
+  "h": 1164,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Aleksander_Kwa%C5%9Bniewski_2012_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Aleksander_Kwa%C5%9Bniewski_2012_%28cropped%29.jpg/960px-Aleksander_Kwa%C5%9Bniewski_2012_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Andrej Babiš": {
+  "author": "Vox España",
+  "file": "Andrej Babiš 2025 (cropped).jpg",
+  "h": 1067,
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_2025_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Andrej_Babi%C5%A1_2025_%28cropped%29.jpg/960px-Andrej_Babi%C5%A1_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Andrzej Domański": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Andrzej Domański KPRM.jpg",
+  "h": 1052,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Andrzej_Doma%C5%84ski_KPRM.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Andrzej_Doma%C5%84ski_KPRM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Andrzej Duda": {
+  "author": "Jakub Szymczuk & Adobe Photoshop",
+  "file": "President of Poland Andrzej Duda (cropped).jpg",
+  "h": 1120,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:President_of_Poland_Andrzej_Duda_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/President_of_Poland_Andrzej_Duda_%28cropped%29.jpg/960px-President_of_Poland_Andrzej_Duda_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Anna Korwin-Piotrowska": {
+  "author": "Sejm_RP",
+  "file": "Uroczystość wręczenia uchwał Sejmu o wyborze przez Sejm na sędziów Trybunału Konstytucyjnego oraz ślubowania wobec Prezydenta Rzeczypospolitej Polskiej - 55196557051 (cropped).jpg",
+  "h": 933,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Uroczysto%C5%9B%C4%87_wr%C4%99czenia_uchwa%C5%82_Sejmu_o_wyborze_przez_Sejm_na_s%C4%99dzi%C3%B3w_Trybuna%C5%82u_Konstytucyjnego_oraz_%C5%9Blubowania_wobec_Prezydenta_Rzeczypospolitej_Polskiej_-_55196557051_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Uroczysto%C5%9B%C4%87_wr%C4%99czenia_uchwa%C5%82_Sejmu_o_wyborze_przez_Sejm_na_s%C4%99dzi%C3%B3w_Trybuna%C5%82u_Konstytucyjnego_oraz_%C5%9Blubowania_wobec_Prezydenta_Rzeczypospolitej_Polskiej_-_55196557051_%28cropped%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Anna Maria Żukowska": {
+  "author": "Klub Lewicy",
+  "file": "Anna Maria Żukowska 2025.jpg",
+  "h": 1146,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Anna_Maria_%C5%BBukowska_2025.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/52/Anna_Maria_%C5%BBukowska_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:António Costa": {
+  "author": "Frédéric Sierakowski - European Council",
+  "file": "Antonio Costa Portrait 2024 (cropped).jpg",
+  "h": 1067,
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File:Antonio_Costa_Portrait_2024_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Antonio_Costa_Portrait_2024_%28cropped%29.jpg/960px-Antonio_Costa_Portrait_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:António Guterres": {
+  "author": "U.S. Department of State from United States",
+  "file": "António Guterres United Nations Secretary-General in 2024 (cropped).jpg",
+  "h": 1064,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Guterres_United_Nations_Secretary-General_in_2024_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ant%C3%B3nio_Guterres_United_Nations_Secretary-General_in_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Barack Obama": {
+  "author": "Official White House Photo by Pete Souza",
+  "file": "President Barack Obama.jpg",
+  "h": 999,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/960px-President_Barack_Obama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Barbara Nowacka": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Min. Barbara Nowacka.jpg",
+  "h": 1087,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Min._Barbara_Nowacka.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Min._Barbara_Nowacka.jpg/960px-Min._Barbara_Nowacka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Beata Szydło": {
+  "author": "© European Union 2024 - Source : EP",
+  "file": "Beata Szydło MEP (2024).jpg",
+  "h": 1029,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Beata_Szyd%C5%82o_MEP_(2024).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Beata_Szyd%C5%82o_MEP_%282024%29.jpg/960px-Beata_Szyd%C5%82o_MEP_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
  "wiki:Belweder": null,
+ "wiki:Benedykt XVI": {
+  "author": "Kancelaria Prezydenta RP",
+  "file": "Benedykt XVI (2010-10-17) 4.jpg",
+  "h": 1158,
+  "license": "GFDL 1.2",
+  "page": "https://commons.wikimedia.org/wiki/File:Benedykt_XVI_(2010-10-17)_4.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Benedykt_XVI_%282010-10-17%29_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Bogdan Święczkowski": {
+  "author": "UnknownUnknown",
+  "file": "Bogdan Święczkowski 2019.jpg",
+  "h": 922,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Bogdan_%C5%9Awi%C4%99czkowski_2019.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bogdan_%C5%9Awi%C4%99czkowski_2019.jpg/960px-Bogdan_%C5%9Awi%C4%99czkowski_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Bronisław Komorowski": {
+  "author": "Wojciech Grzędziński",
+  "file": "Bronisław Komorowski (2).jpg",
+  "h": 1100,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Bronis%C5%82aw_Komorowski_(2).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Bronis%C5%82aw_Komorowski_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Cerkiew św. Paraskewy w Kwiatoniu": {
+  "author": "Piter329c",
+  "file": "Zabytkowa cerkiew wpisana na listę UNESCO.jpg",
+  "h": 533,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zabytkowa_cerkiew_wpisana_na_list%C4%99_UNESCO.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Zabytkowa_cerkiew_wpisana_na_list%C4%99_UNESCO.jpg/960px-Zabytkowa_cerkiew_wpisana_na_list%C4%99_UNESCO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Christine Lagarde": {
+  "author": "Lemrich / European Central Bank",
+  "file": "Lagarde ECB Portrait 2019.jpg",
+  "h": 1067,
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagarde_ECB_Portrait_2019.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Lagarde_ECB_Portrait_2019.jpg/960px-Lagarde_ECB_Portrait_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Dariusz Klimczak": {
+  "author": "Marek Gorczyński",
+  "file": "Dariusz Klimczak 2024.jpg",
+  "h": 1200,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dariusz_Klimczak_2024.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dariusz_Klimczak_2024.jpg/960px-Dariusz_Klimczak_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Donald Trump": {
+  "author": "Daniel Torok",
+  "file": "Official Presidential Portrait of President Donald J. Trump (2025).jpg",
+  "h": 1000,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/960px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Donald Tusk": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Donald Tusk KPRM HQ.jpg",
+  "h": 1050,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Donald_Tusk_KPRM_HQ.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Donald_Tusk_KPRM_HQ.jpg/960px-Donald_Tusk_KPRM_HQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Emmanuel Macron": {
+  "author": "Nebojša Tejić",
+  "file": "Emmanuel Macron 2025 (cropped).jpg",
+  "h": 1107,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Emmanuel_Macron_2025_%28cropped%29.jpg/960px-Emmanuel_Macron_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Ewa Kopacz": {
+  "author": "© European Union 2024 - Source : EP",
+  "file": "Official portrait of Ewa Kopacz 4 (cropped).jpg",
+  "h": 1035,
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Ewa_Kopacz_4_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Official_portrait_of_Ewa_Kopacz_4_%28cropped%29.jpg/960px-Official_portrait_of_Ewa_Kopacz_4_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Filip VI Burbon": {
+  "author": "Saeima",
+  "file": "Daiga Mieriņa tiekas ar Spānijas karali - 53814974005 (cropped).jpg",
+  "h": 1066,
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daiga_Mieri%C5%86a_tiekas_ar_Sp%C4%81nijas_karali_-_53814974005_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Daiga_Mieri%C5%86a_tiekas_ar_Sp%C4%81nijas_karali_-_53814974005_%28cropped%29.jpg/960px-Daiga_Mieri%C5%86a_tiekas_ar_Sp%C4%81nijas_karali_-_53814974005_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Franciszek (papież)": {
+  "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+  "file": "Pope Francis Korea Haemi Castle 19 (4x5 cropped).jpg",
+  "h": 1003,
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19_(4x5_cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Pope_Francis_Korea_Haemi_Castle_19_%284x5_cropped%29.jpg/960px-Pope_Francis_Korea_Haemi_Castle_19_%284x5_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Frank-Walter Steinmeier": {
+  "author": "Original: Steffen Prößdorf; Derivative work: Nagae Iku",
+  "file": "2025-05-28 Event, Politik- Besuch des Präsidenten der Ukraine Wolodymyr Selenskyj beim deutschen Bundespräsidenten Frank-Walter Steinmeier STP 5822 (Frank-Walter Steinmeier).jpg",
+  "h": 1082,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2025-05-28_Event,_Politik-_Besuch_des_Pr%C3%A4sidenten_der_Ukraine_Wolodymyr_Selenskyj_beim_deutschen_Bundespr%C3%A4sidenten_Frank-Walter_Steinmeier_STP_5822_(Frank-Walter_Steinmeier).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8d/2025-05-28_Event%2C_Politik-_Besuch_des_Pr%C3%A4sidenten_der_Ukraine_Wolodymyr_Selenskyj_beim_deutschen_Bundespr%C3%A4sidenten_Frank-Walter_Steinmeier_STP_5822_%28Frank-Walter_Steinmeier%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Friedrich Merz": {
+  "author": "Sandro Halank, Wikimedia Commons",
+  "file": "2025-02-23 Bundestagswahl – Wahlabend CDU by Sandro Halank–070.jpg",
+  "h": 1295,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93070.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93070.jpg/960px-2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93070.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:George W. Bush": {
+  "author": "Eric Draper",
+  "file": "George-W-Bush.jpeg",
+  "h": 1059,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/George-W-Bush.jpeg/960px-George-W-Bush.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
  "wiki:Gmach Kancelarii Prezesa Rady Ministrów w Warszawie": null,
  "wiki:Gmach Sądu Najwyższego w Warszawie": {
   "author": "User:Darwinek",
@@ -1035,7 +1332,331 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Herb_Polski.svg/960px-Herb_Polski.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
+ "wiki:Grzegorz Braun": {
+  "author": "© European Union 2024 - Source : EP",
+  "file": "Grzegorz Braun MEP (2024).jpg",
+  "h": 1029,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Grzegorz_Braun_MEP_(2024).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Grzegorz_Braun_MEP_%282024%29.jpg/960px-Grzegorz_Braun_MEP_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Hanna Suchocka": {
+  "author": "Unknown authorUnknown author",
+  "file": "Hanna Suchocka, Prime Minister of Poland 1992-1993.jpg",
+  "h": 1160,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hanna_Suchocka,_Prime_Minister_of_Poland_1992-1993.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hanna_Suchocka%2C_Prime_Minister_of_Poland_1992-1993.jpg/960px-Hanna_Suchocka%2C_Prime_Minister_of_Poland_1992-1993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Jan Krzysztof Bielecki": {
+  "author": "© European Union - Source : EP",
+  "file": "Premier Jan Krzysztof Bielecki 1991 HQ (cropped).jpg",
+  "h": 1181,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Premier_Jan_Krzysztof_Bielecki_1991_HQ_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Premier_Jan_Krzysztof_Bielecki_1991_HQ_%28cropped%29.jpg/960px-Premier_Jan_Krzysztof_Bielecki_1991_HQ_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Jan Olszewski": {
+  "author": "autor nieznany",
+  "file": "Jan Olszewski 3 (cropped).jpg",
+  "h": 1225,
+  "license": "GFDL 1.2",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Olszewski_3_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Jan_Olszewski_3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Jan Paweł II": {
+  "author": "Gregorini Demetrio",
+  "file": "ADAMELLO - PAPA - Giovanni Paolo II - panoramio (cropped).jpg",
+  "h": 933,
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ADAMELLO_-_PAPA_-_Giovanni_Paolo_II_-_panoramio_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9c/ADAMELLO_-_PAPA_-_Giovanni_Paolo_II_-_panoramio_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Jarosław Kaczyński": {
+  "author": "Chancellery of the Prime Minister of Poland",
+  "file": "02 Jarosław Kaczyński (cropped).jpg",
+  "h": 1041,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:02_Jaros%C5%82aw_Kaczy%C5%84ski_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7a/02_Jaros%C5%82aw_Kaczy%C5%84ski_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Jens Stoltenberg": {
+  "author": "Chairman of the Joint Chiefs of Staff from Washington D.C, United States",
+  "file": "JensStoltenberg (cropped).jpg",
+  "h": 1014,
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JensStoltenberg_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/JensStoltenberg_%28cropped%29.jpg/960px-JensStoltenberg_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Jerzy Buzek": {
+  "author": "© European Union - Source : EP",
+  "file": "Official portrait of Jerzy Buzek 2019.jpg",
+  "h": 1163,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Jerzy_Buzek_2019.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Official_portrait_of_Jerzy_Buzek_2019.jpg/960px-Official_portrait_of_Jerzy_Buzek_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Joanna Scheuring-Wielgus": {
+  "author": "European Union 2024 - Source : EP",
+  "file": "1718704879767 20240617 SCHEURING-WIELGUS Joanna PL 001.jpg",
+  "h": 1029,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:1718704879767_20240617_SCHEURING-WIELGUS_Joanna_PL_001.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/1718704879767_20240617_SCHEURING-WIELGUS_Joanna_PL_001.jpg/960px-1718704879767_20240617_SCHEURING-WIELGUS_Joanna_PL_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Joe Biden": {
+  "author": "Adam Schultz",
+  "file": "Joe Biden presidential portrait.jpg",
+  "h": 1000,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joe_Biden_presidential_portrait.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Joe_Biden_presidential_portrait.jpg/960px-Joe_Biden_presidential_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Julia Przyłębska": {
+  "author": "Stanisław Loba",
+  "file": "Julia Przyłębska - I Prezes Trybunału Konstytucyjnego.jpg",
+  "h": 900,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Julia_Przy%C5%82%C4%99bska_-_I_Prezes_Trybuna%C5%82u_Konstytucyjnego.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Julia_Przy%C5%82%C4%99bska_-_I_Prezes_Trybuna%C5%82u_Konstytucyjnego.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Józef Oleksy": {
+  "author": "© European Union - Source : EP",
+  "file": "Józef Oleksy 2012 (cropped).jpg",
+  "h": 1131,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:J%C3%B3zef_Oleksy_2012_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/J%C3%B3zef_Oleksy_2012_%28cropped%29.jpg/960px-J%C3%B3zef_Oleksy_2012_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Kaja Kallas": {
+  "author": "Aurore Martignoni / European Union",
+  "file": "Kallas portrait 2024 (cropped).jpg",
+  "h": 1200,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kallas_portrait_2024_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kallas_portrait_2024_%28cropped%29.jpg/960px-Kallas_portrait_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Karol III (król Wielkiej Brytanii)": {
+  "author": "White House",
+  "file": "King Charles III (July 2023).jpg",
+  "h": 1128,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/ac/King_Charles_III_%28July_2023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Karol Nawrocki": {
+  "author": "Daina LE LARDIC",
+  "file": "Karol Nawrocki i Roberta Metsola (2026) (cropped & flipped).jpg",
+  "h": 1031,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Karol_Nawrocki_i_Roberta_Metsola_(2026)_(cropped_%26_flipped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Karol_Nawrocki_i_Roberta_Metsola_%282026%29_%28cropped_%26_flipped%29.jpg/960px-Karol_Nawrocki_i_Roberta_Metsola_%282026%29_%28cropped_%26_flipped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Katarzyna Lubnauer": {
+  "author": "Łukasz Kamiński",
+  "file": "Katarzyna Lubnauer by Łukasz Kamiński (cropped).jpg",
+  "h": 1067,
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katarzyna_Lubnauer_by_%C5%81ukasz_Kami%C5%84ski_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Katarzyna_Lubnauer_by_%C5%81ukasz_Kami%C5%84ski_%28cropped%29.jpg/960px-Katarzyna_Lubnauer_by_%C5%81ukasz_Kami%C5%84ski_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Katarzyna Pełczyńska-Nałęcz": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Katarzyna Pełczyńska-Nałęcz 2024 (cropped).jpg",
+  "h": 1093,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Katarzyna_Pe%C5%82czy%C5%84ska-Na%C5%82%C4%99cz_2024_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/21/Katarzyna_Pe%C5%82czy%C5%84ska-Na%C5%82%C4%99cz_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Kazimierz Marcinkiewicz": {
+  "author": "© European Union 2005 - Source : EP",
+  "file": "Kazimierz Marcinkiewicz 2005 (cropped).jpg",
+  "h": 1069,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Kazimierz_Marcinkiewicz_2005_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/33/Kazimierz_Marcinkiewicz_2005_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
  "wiki:Kompleks budynków Sejmu RP": null,
+ "wiki:Krystyna Pawłowicz": {
+  "author": "Adrian Grycuk",
+  "file": "Krystyna Pawłowicz Sejm 2016.JPG",
+  "h": 1053,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Krystyna_Paw%C5%82owicz_Sejm_2016.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Krystyna_Paw%C5%82owicz_Sejm_2016.JPG/960px-Krystyna_Paw%C5%82owicz_Sejm_2016.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Krzysztof Bosak": {
+  "author": "Elekes Andor",
+  "file": "Krzysztof Bosak.jpg",
+  "h": 1207,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Krzysztof_Bosak.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Krzysztof_Bosak.jpg/960px-Krzysztof_Bosak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Krzysztof Gawkowski": {
+  "author": "Klub Lewicy",
+  "file": "Krzysztof Gawkowski 2022 2 (cropped).jpg",
+  "h": 1090,
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Krzysztof_Gawkowski_2022_2_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Krzysztof_Gawkowski_2022_2_%28cropped%29.jpg/960px-Krzysztof_Gawkowski_2022_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Lech Kaczyński": {
+  "author": "Chancellery of the President of the Republic of Poland",
+  "file": "Lech Kaczyński.jpg",
+  "h": 967,
+  "license": "GFDL 1.2",
+  "page": "https://commons.wikimedia.org/wiki/File:Lech_Kaczy%C5%84ski.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/00/Lech_Kaczy%C5%84ski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Lech Wałęsa": {
+  "author": "Taiwan Presidential Office",
+  "file": "03.17 總統接見「波蘭前總統華勒沙乙行」 - 55151702432 (cropped).jpg",
+  "h": 1012,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:03.17_%E7%B8%BD%E7%B5%B1%E6%8E%A5%E8%A6%8B%E3%80%8C%E6%B3%A2%E8%98%AD%E5%89%8D%E7%B8%BD%E7%B5%B1%E8%8F%AF%E5%8B%92%E6%B2%99%E4%B9%99%E8%A1%8C%E3%80%8D_-_55151702432_(cropped).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3b/03.17_%E7%B8%BD%E7%B5%B1%E6%8E%A5%E8%A6%8B%E3%80%8C%E6%B3%A2%E8%98%AD%E5%89%8D%E7%B8%BD%E7%B5%B1%E8%8F%AF%E5%8B%92%E6%B2%99%E4%B9%99%E8%A1%8C%E3%80%8D_-_55151702432_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Leon XIV": {
+  "author": "Ricardo Stuckert",
+  "file": "Leo XIV (13 October 2025).jpg",
+  "h": 1068,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Leo_XIV_(13_October_2025).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/80/Leo_XIV_%2813_October_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Leszek Miller": {
+  "author": "© European Union 2020 - Source : EP",
+  "file": "Official portrait of Leszek Miller 3.jpg",
+  "h": 1202,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Leszek_Miller_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Official_portrait_of_Leszek_Miller_3.jpg/960px-Official_portrait_of_Leszek_Miller_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Magdalena Biejat": {
+  "author": "Klub Lewicy",
+  "file": "Magdalena Biejat-5 (cropped).jpg",
+  "h": 978,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Magdalena_Biejat-5_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Magdalena_Biejat-5_%28cropped%29.jpg/960px-Magdalena_Biejat-5_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Marcin Horała": {
+  "author": "Wikimerketing",
+  "file": "Marcin Horała (cropped 3x4).jpg",
+  "h": 1059,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marcin_Hora%C5%82a_(cropped_3x4).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Marcin_Hora%C5%82a_%28cropped_3x4%29.jpg/960px-Marcin_Hora%C5%82a_%28cropped_3x4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Marcin Kierwiński": {
+  "author": "© European Union 2024 - Source : EP",
+  "file": "Official portrait of Marcin Kierwiński (cropped 2).jpg",
+  "h": 1153,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Marcin_Kierwi%C5%84ski_(cropped_2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Official_portrait_of_Marcin_Kierwi%C5%84ski_%28cropped_2%29.jpg/960px-Official_portrait_of_Marcin_Kierwi%C5%84ski_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Marcin Przydacz": {
+  "author": "MSZ",
+  "file": "Marcin Przydacz.jpg",
+  "h": 564,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Marcin_Przydacz.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Marcin_Przydacz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Marek Belka": {
+  "author": "NBP (Publication under CC License with the consent of NBP)",
+  "file": "Marek Belka NBP.jpg",
+  "h": 1090,
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marek_Belka_NBP.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Marek_Belka_NBP.jpg/960px-Marek_Belka_NBP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Mariusz Błaszczak": {
+  "author": "Kancelaria Premiera from Poland",
+  "file": "Mariusz Błaszczak 2015.jpg",
+  "h": 1060,
+  "license": "PDM-owner",
+  "page": "https://commons.wikimedia.org/wiki/File:Mariusz_B%C5%82aszczak_2015.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mariusz_B%C5%82aszczak_2015.jpg/960px-Mariusz_B%C5%82aszczak_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Mark Rutte": {
+  "author": "European Commission (Christophe Licoppe)",
+  "file": "Mark Rutte, 23.03.23 (cropped).jpg",
+  "h": 1137,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mark_Rutte,_23.03.23_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Mark_Rutte%2C_23.03.23_%28cropped%29.jpg/960px-Mark_Rutte%2C_23.03.23_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Marta Cienkowska": {
+  "author": "Ministry of Culture and National Heritage",
+  "file": "Marta Cienkowska 2025 (cropped).png",
+  "h": 696,
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marta_Cienkowska_2025_(cropped).png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marta_Cienkowska_2025_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Mateusz Morawiecki": {
+  "author": "Krystian Maj",
+  "file": "Morawiecki Mateusz 2.jpg",
+  "h": 1206,
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Morawiecki_Mateusz_2.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Morawiecki_Mateusz_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Małgorzata Kidawa-Błońska": {
+  "author": "© European Union 2025 - Source : EP",
+  "file": "Małgorzata Kidawa-Błońska, Marshal of the Senate of the Republic of Poland.jpg",
+  "h": 850,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Ma%C5%82gorzata_Kidawa-B%C5%82o%C5%84ska,_Marshal_of_the_Senate_of_the_Republic_of_Poland.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ma%C5%82gorzata_Kidawa-B%C5%82o%C5%84ska%2C_Marshal_of_the_Senate_of_the_Republic_of_Poland.jpg/960px-Ma%C5%82gorzata_Kidawa-B%C5%82o%C5%84ska%2C_Marshal_of_the_Senate_of_the_Republic_of_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Małgorzata Manowska": {
+  "author": "Unknown authorUnknown author",
+  "file": "Małgorzata Manowska.jpg",
+  "h": 666,
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ma%C5%82gorzata_Manowska.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ma%C5%82gorzata_Manowska.jpg/960px-Ma%C5%82gorzata_Manowska.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
  "wiki:Okrągły Stół (Polska)": {
   "author": "Dawid Drabik",
   "file": "Okrągły Stół Pałac Prezydencki 2019.jpg",
@@ -1043,6 +1664,24 @@
   "license": "CC BY-SA 3.0 pl",
   "page": "https://commons.wikimedia.org/wiki/File:Okr%C4%85g%C5%82y_St%C3%B3%C5%82_Pa%C5%82ac_Prezydencki_2019.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Okr%C4%85g%C5%82y_St%C3%B3%C5%82_Pa%C5%82ac_Prezydencki_2019.jpg/960px-Okr%C4%85g%C5%82y_St%C3%B3%C5%82_Pa%C5%82ac_Prezydencki_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Paulina Hennig-Kloska": {
+  "author": "Tomasz Kaczor",
+  "file": "Paulina Hennig-Kloska (cropped2).jpg",
+  "h": 1066,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paulina_Hennig-Kloska_(cropped2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Paulina_Hennig-Kloska_%28cropped2%29.jpg/960px-Paulina_Hennig-Kloska_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Paweł Szefernaker": {
+  "author": "MSWiA",
+  "file": "Paweł Szefernaker.png",
+  "h": 603,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Pawe%C5%82_Szefernaker.png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pawe%C5%82_Szefernaker.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "w": 800
  },
  "wiki:Pałac Prezydencki w Warszawie": {
@@ -1054,6 +1693,150 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Warszawa_Pa%C5%82ac_Prezydencki_2011.jpg/960px-Warszawa_Pa%C5%82ac_Prezydencki_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  },
+ "wiki:Petr Pavel": {
+  "author": "Jana Jabůrková, Jiří Turek (J3T)",
+  "file": "Petr Pavel.jpg",
+  "h": 1143,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Petr_Pavel.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Petr_Pavel.jpg/960px-Petr_Pavel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Piotr Zgorzelski": {
+  "author": "Klub Lewicy",
+  "file": "Piotr Zgorzelski 2023.jpg",
+  "h": 1056,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Piotr_Zgorzelski_2023.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Piotr_Zgorzelski_2023.jpg/960px-Piotr_Zgorzelski_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Przemysław Czarnek": {
+  "author": "Adrian Grycuk",
+  "file": "Przemysław Czarnek Sejm 2019.jpg",
+  "h": 975,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Przemys%C5%82aw_Czarnek_Sejm_2019.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Przemys%C5%82aw_Czarnek_Sejm_2019.jpg/960px-Przemys%C5%82aw_Czarnek_Sejm_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Przemysław Wipler": {
+  "author": "Adrian Grycuk",
+  "file": "Przemysław Wipler Sejm 2015 09.JPG",
+  "h": 1209,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Przemys%C5%82aw_Wipler_Sejm_2015_09.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Przemys%C5%82aw_Wipler_Sejm_2015_09.JPG/960px-Przemys%C5%82aw_Wipler_Sejm_2015_09.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Péter Magyar": {
+  "author": "Xavier Lejeune / European Commission",
+  "file": "Péter Magyar at EC, May 2026 03 (cropped).jpg",
+  "h": 1199,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:P%C3%A9ter_Magyar_at_EC,_May_2026_03_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/P%C3%A9ter_Magyar_at_EC%2C_May_2026_03_%28cropped%29.jpg/960px-P%C3%A9ter_Magyar_at_EC%2C_May_2026_03_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Radosław Sikorski": {
+  "author": "Ministry of Foreign Affairs of Poland",
+  "file": "Min. Radosław Sikorski 2024 (cropped).jpg",
+  "h": 1101,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Min._Rados%C5%82aw_Sikorski_2024_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Min._Rados%C5%82aw_Sikorski_2024_%28cropped%29.jpg/960px-Min._Rados%C5%82aw_Sikorski_2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Rafał Leśkiewicz": {
+  "author": "W2k2",
+  "file": "Rafał Leśkiewicz IMG 0644.jpg",
+  "h": 533,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rafa%C5%82_Le%C5%9Bkiewicz_IMG_0644.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Rafa%C5%82_Le%C5%9Bkiewicz_IMG_0644.jpg/960px-Rafa%C5%82_Le%C5%9Bkiewicz_IMG_0644.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Rafał Trzaskowski": {
+  "author": "Adrian Tync",
+  "file": "Rafal Trzaskowski 2020 Bytom.jpg",
+  "h": 1200,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rafal_Trzaskowski_2020_Bytom.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Rafal_Trzaskowski_2020_Bytom.jpg/960px-Rafal_Trzaskowski_2020_Bytom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Robert Biedroń": {
+  "author": "European Union 2024 - Source : EP",
+  "file": "1718636928282 20190605 BIEDRON Robert PL 64.jpg",
+  "h": 1029,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:1718636928282_20190605_BIEDRON_Robert_PL_64.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/1718636928282_20190605_BIEDRON_Robert_PL_64.jpg/960px-1718636928282_20190605_BIEDRON_Robert_PL_64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Robert Fico": {
+  "author": "European Commission (Lukasz Kobus)",
+  "file": "Robert Fico, Nov 2023.jpg",
+  "h": 1095,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Robert_Fico,_Nov_2023.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Robert_Fico%2C_Nov_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Roberta Metsola": {
+  "author": "© European Union 2024 - Source : EP",
+  "file": "1642085345236 20191112 METSOLA Roberta 007.jpg",
+  "h": 1029,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:1642085345236_20191112_METSOLA_Roberta_007.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/1642085345236_20191112_METSOLA_Roberta_007.jpg/960px-1642085345236_20191112_METSOLA_Roberta_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Ryszard Petru": {
+  "author": "Adrian Grycuk",
+  "file": "Ryszard Petru Sejm 02 2016.JPG",
+  "h": 1139,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Ryszard_Petru_Sejm_02_2016.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Ryszard_Petru_Sejm_02_2016.JPG/960px-Ryszard_Petru_Sejm_02_2016.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Szymon Hołownia": {
+  "author": "Adrian Grycuk",
+  "file": "Szymon Hołownia 2022.jpg",
+  "h": 1032,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Szymon_Ho%C5%82ownia_2022.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Szymon_Ho%C5%82ownia_2022.jpg/960px-Szymon_Ho%C5%82ownia_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Sławomir Mentzen": {
+  "author": "CzarneckiRadek",
+  "file": "Sławomir Mentzen 2 (cropped).jpg",
+  "h": 1066,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C5%82awomir_Mentzen_2_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/S%C5%82awomir_Mentzen_2_%28cropped%29.jpg/960px-S%C5%82awomir_Mentzen_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Tadeusz Mazowiecki": {
+  "author": "© European Union 1990 - Source : EP",
+  "file": "Tadeusz Mazowiecki 1990 (cropped4).jpg",
+  "h": 1066,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Tadeusz_Mazowiecki_1990_(cropped4).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tadeusz_Mazowiecki_1990_%28cropped4%29.jpg/960px-Tadeusz_Mazowiecki_1990_%28cropped4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Tomasz Siemoniak": {
+  "author": "Ministry of the Interior and Administration of Poland",
+  "file": "Tomasz Siemoniak 2024 cropped.png",
+  "h": 1117,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomasz_Siemoniak_2024_cropped.png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Tomasz_Siemoniak_2024_cropped.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
  "wiki:Trybunał Konstytucyjny (Polska)": {
   "author": "Adrian Grycuk",
   "file": "Trybunał Konstytucyjny zima 2016.jpg",
@@ -1061,6 +1844,116 @@
   "license": "CC BY-SA 3.0 pl",
   "page": "https://commons.wikimedia.org/wiki/File:Trybuna%C5%82_Konstytucyjny_zima_2016.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Trybuna%C5%82_Konstytucyjny_zima_2016.jpg/960px-Trybuna%C5%82_Konstytucyjny_zima_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Ursula von der Leyen": {
+  "author": "European People's Party",
+  "file": "Ursula von der Leyen 2024.jpg",
+  "h": 1066,
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ursula_von_der_Leyen_2024.jpg/960px-Ursula_von_der_Leyen_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Viktor Orbán": {
+  "author": "© European Union 2024 - Philippe BUISSIN",
+  "file": "Viktor Orban.2024 (cropped).jpg",
+  "h": 1060,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Viktor_Orban.2024_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Viktor_Orban.2024_%28cropped%29.jpg/960px-Viktor_Orban.2024_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Waldemar Pawlak": {
+  "author": "Komitet Wyborczy Kandydata na Prezydenta RP Waldemara Pawlaka (Dariusz Iwański)",
+  "file": "Waldemar Pawlak candidate 2010 D crop.jpg",
+  "h": 915,
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waldemar_Pawlak_candidate_2010_D_crop.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Waldemar_Pawlak_candidate_2010_D_crop.jpg/960px-Waldemar_Pawlak_candidate_2010_D_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Waldemar Żurek": {
+  "author": "© European Union 2026 - Source : EP",
+  "file": "Waldemar Żurek 2026.jpg",
+  "h": 1027,
+  "license": "European Parliament",
+  "page": "https://commons.wikimedia.org/wiki/File:Waldemar_%C5%BBurek_2026.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Waldemar_%C5%BBurek_2026.jpg/960px-Waldemar_%C5%BBurek_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Wilhelm Aleksander": {
+  "author": "European Union",
+  "file": "King Willem-Alexander 2025.jpg",
+  "h": 1066,
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Willem-Alexander_2025.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/King_Willem-Alexander_2025.jpg/960px-King_Willem-Alexander_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Wilhelm Aleksander (król Niderlandów)": null,
+ "wiki:Wojciech Jaruzelski": {
+  "author": "Original: Unknown authorUnknown authorDerivative work: TharonXX",
+  "file": "Gen. Wojciech Jaruzelski 13 grudnia 1981.JPG",
+  "h": 1063,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gen._Wojciech_Jaruzelski_13_grudnia_1981.JPG",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/26/Gen._Wojciech_Jaruzelski_13_grudnia_1981.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Władimir Putin": {
+  "author": "Kremlin.ru",
+  "file": "Vladimir Putin (2026 02 23).jpg",
+  "h": 1056,
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23).jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/86/Vladimir_Putin_%282026_02_23%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800
+ },
+ "wiki:Władysław Kosiniak-Kamysz": {
+  "author": "Krzysztof Niedziela (Verconer)",
+  "file": "Władysław Kosiniak-Kamysz, Poseł na Sejm RP, Prezes Polskiego Stronnictwa Ludowego.jpg",
+  "h": 1200,
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Kosiniak-Kamysz,_Pose%C5%82_na_Sejm_RP,_Prezes_Polskiego_Stronnictwa_Ludowego.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/W%C5%82adys%C5%82aw_Kosiniak-Kamysz%2C_Pose%C5%82_na_Sejm_RP%2C_Prezes_Polskiego_Stronnictwa_Ludowego.jpg/960px-W%C5%82adys%C5%82aw_Kosiniak-Kamysz%2C_Pose%C5%82_na_Sejm_RP%2C_Prezes_Polskiego_Stronnictwa_Ludowego.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Włodzimierz Cimoszewicz": {
+  "author": "Adam Nurkiewicz",
+  "file": "Włodzimierz Cimoszewicz Kancelaria Senatu.jpg",
+  "h": 1200,
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:W%C5%82odzimierz_Cimoszewicz_Kancelaria_Senatu.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/W%C5%82odzimierz_Cimoszewicz_Kancelaria_Senatu.jpg/960px-W%C5%82odzimierz_Cimoszewicz_Kancelaria_Senatu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Włodzimierz Czarzasty": {
+  "author": "Zack Masternak",
+  "file": "Włodzimierz Czarzasty 2025 (cropped).jpg",
+  "h": 1082,
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:W%C5%82odzimierz_Czarzasty_2025_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/W%C5%82odzimierz_Czarzasty_2025_%28cropped%29.jpg/960px-W%C5%82odzimierz_Czarzasty_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Zbigniew Bogucki": null,
+ "wiki:Zbigniew Ziobro": {
+  "author": "The Chancellery of the Prime Minister of the Republic of Poland",
+  "file": "Min. Zbigniew Ziobro 2022 2.jpg",
+  "h": 1024,
+  "license": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Min._Zbigniew_Ziobro_2022_2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Min._Zbigniew_Ziobro_2022_2.jpg/960px-Min._Zbigniew_Ziobro_2022_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 800
+ },
+ "wiki:Świątynia Miłosierdzia i Miłości w Płocku": {
+  "author": "Mateusz Szymkiewicz",
+  "file": "Fasada2.jpg",
+  "h": 1629,
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fasada2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fasada2.jpg/960px-Fasada2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 800
  }
 }

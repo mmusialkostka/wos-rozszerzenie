@@ -559,3 +559,13 @@ select.good { border-color: var(--ok); background: var(--ok-soft); } select.badi
 .zfb { margin-top: 10px; }
 .zfb:empty { display: none; }
 @media (max-width: 640px) { .ztask { padding: 18px 16px; } .zmrow { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Rozpoznaj polityka – odpowiedzi ze zdjęciami */
+.opts.faces { grid-template-columns: 1fr 1fr; }
+@media (min-width: 760px) { .opts.faces { grid-template-columns: repeat(4, 1fr); } }
+.opts.faces .opt { position: relative; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; min-height: 0; }
+.opts.faces .opt kbd { position: absolute; top: 14px; left: 14px; z-index: 1; }
+.opts.faces .opt img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 14px; background: var(--bg, #eee); }
+.opts.faces .fname, .opts.faces .fcred { display: none; }
+.opts.faces.revealed .fname { display: block; text-align: center; font-size: .95rem; }
+.opts.faces.revealed .fcred { display: block; text-align: center; font-size: .62rem; font-weight: 400; opacity: .7; line-height: 1.25; overflow-wrap: anywhere; }

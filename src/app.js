@@ -237,6 +237,21 @@
     return { key: 'p:' + p.name, q: ph ? 'Kto to jest?' : 'Kto to? <span class="defq">' + esc(p.desc) + '</span>', html: true, img: ph, opts: opts.map(function (x) { return x.short; }), a: opts.indexOf(p), expl: '<b>' + esc(p.short) + '</b> – ' + esc(p.desc), req: p.req, counter: 'faces' };
   }
 
+  /* pytanie „Kto z nich to …?” – cztery zdjęcia; błędne odpowiedzi z tego samego kręgu i tej samej płci */
+  function faceImg(f) { return image(f.img) || photo(f.name); }
+  function faceOK(f) { return !!faceImg(f); }
+  function faceQ(p) {
+    var pool = WOS.FACES.filter(function (f) { return f !== p && f.sex === p.sex && faceOK(f); });
+    var circ = p.c[Math.floor(Math.random() * p.c.length)], picked = [];
+    [circ].concat(p.c.filter(function (x) { return x !== circ; }), WOS.FACE_NEAR[circ] || []).forEach(function (c) {
+      var cand = shuffle(pool.filter(function (f) { return f.c.indexOf(c) >= 0 && picked.indexOf(f) < 0; }));
+      while (picked.length < 3 && cand.length) picked.push(cand.pop());
+    });
+    if (picked.length < 3) { var rest = shuffle(pool.filter(function (f) { return picked.indexOf(f) < 0; })); while (picked.length < 3 && rest.length) picked.push(rest.pop()); }
+    var opts = shuffle([p].concat(picked));
+    return { key: 'f:' + p.name, q: 'Kto z nich to <b>' + esc(p.name) + '</b>?', html: true, faces: opts.map(faceImg), opts: opts.map(function (f) { return f.name; }), a: opts.indexOf(p), expl: '<b>' + esc(p.name) + '</b> – ' + esc(p.desc), req: p.req, counter: 'faces' };
+  }
+
   /* ============================================================
      SILNIK QUIZU (combo, XP, wyjaśnienia)
      opts: {title, back, items, mode: 'normal'|'exam'|'blitz', time, onEnd, counter}
@@ -269,7 +284,7 @@
         (it.img ? figHTML(it.img, it.cap, it.cap || (it.bank ? 'Ilustracja do pytania' : 'Zdjęcie osoby do rozpoznania'), 'qimg' + (it.bank ? '' : ' face')) : '') +
         (it.chart ? '<div class="qchart">' + it.chart + '</div>' : '') +
         '<p class="qtext">' + (it.html ? it.q : esc(it.q)) + '</p></div>' +
-        '<div class="opts' + (it.kind === 'tf' ? ' two' : '') + (it.small ? ' small' : '') + '">' + it.opts.map(function (op, i) { return '<button class="opt" data-i="' + i + '"><kbd>' + keys[i] + '</kbd><span>' + esc(op) + '</span></button>'; }).join('') + '</div><div id="fb" aria-live="polite"></div>';
+        '<div class="opts' + (it.kind === 'tf' ? ' two' : '') + (it.small ? ' small' : '') + (it.faces ? ' faces' : '') + '">' + it.opts.map(function (op, i) { return it.faces ? '<button class="opt" data-i="' + i + '"><kbd>' + keys[i] + '</kbd><img src="' + esc(it.faces[i].thumb) + '" alt="Zdjęcie ' + 'ABCD'[i] + '" loading="eager"><span class="fname">' + esc(op) + '</span><small class="fcred">' + credit(it.faces[i]) + '</small></button>' : '<button class="opt" data-i="' + i + '"><kbd>' + keys[i] + '</kbd><span>' + esc(op) + '</span></button>'; }).join('') + '</div><div id="fb" aria-live="polite"></div>';
       $('#stage').innerHTML = h;
       $$('.opt').forEach(function (b) { b.onclick = function () { answer(+b.getAttribute('data-i'), b); }; });
     }
@@ -292,6 +307,7 @@
       if (mode === 'exam') { btn.classList.add('picked'); $$('.opt').forEach(function (x) { x.disabled = true; }); setTimeout(function () { k++; show(); }, 220); return; }
       $$('.opt').forEach(function (x) { x.disabled = true; var j = +x.getAttribute('data-i'); if (j === it.a) x.classList.add('right'); });
       if (!ok) btn.classList.add('wrong'); else btn.classList.add('pop');
+      if (it.faces) $('.opts').classList.add('revealed');
       updBar();
       if (mode === 'blitz') { setTimeout(function () { k++; show(); }, ok ? 260 : 700); return; }
       var praise = pick(['Świetnie!', 'Dokładnie tak!', 'Brawo!', 'Celnie!', 'Tak jest!', 'Znakomicie!']);
@@ -466,13 +482,21 @@
      KTO TO? – osoby
      ============================================================ */
   V.osoby = function (cat) {
-    var cats = WOS.PEOPLE_CATS;
+    var cats = WOS.PEOPLE_CATS, FC = WOS.FACE_CIRCLES, faces = WOS.FACES.filter(faceOK);
+    if (cat === 'twarze') {
+      var circ = arguments[1], fpool = faces.filter(function (f) { return !circ || f.c.indexOf(circ) >= 0; });
+      var fbuild = function () { return shuffle(fpool).slice(0, circ ? 12 : 15).map(faceQ); };
+      return runQuiz({ title: 'Rozpoznaj polityka' + (circ && FC[circ] ? ' – ' + FC[circ] : ''), back: '#/osoby', items: fbuild(), rebuild: fbuild });
+    }
     if (cat && cats[cat]) {
       var pool = WOS.PEOPLE.filter(function (p) { return p.cat === cat; });
       var build = function () { return shuffle(pool).slice(0, 10).map(function (p) { return personQ(p, WOS.PEOPLE); }); };
       return runQuiz({ title: 'Kto to? – ' + cats[cat], back: '#/osoby', items: build(), rebuild: build });
     }
     var h = head('Kto to?', 'Rozpoznawanie polityków, myślicieli i postaci z podstawy programowej. Zdjęcia: Wikimedia Commons (autorzy i licencje pod zdjęciami).', '#/cwicz');
+    h += '<h2 class="sec">Rozpoznaj polityka – cztery zdjęcia</h2><p class="muted">Wskaż właściwe zdjęcie; po odpowiedzi zobaczysz nazwiska i krótki opis funkcji. Stan na ' + esc(WOS.ASOF || 'XII 2026') + '.</p>';
+    h += '<section class="tiles">' + tile(['#/osoby/twarze', 'user', 'Wszyscy razem', faces.length + ' osób · losowo 15', 330]) + Object.keys(FC).map(function (c) { var n = faces.filter(function (f) { return f.c.indexOf(c) >= 0; }).length; return n >= 4 ? tile(['#/osoby/twarze/' + c, c === 'usa' || c === 'eur' || c === 'int' || c === 'krol' ? 'globe' : 'user', FC[c], n + ' osób', 330]) : ''; }).join('') + '</section>';
+    h += '<h2 class="sec">Kto to? – zdjęcie i nazwiska</h2>';
     h += '<section class="tiles">' + Object.keys(cats).map(function (c) { var n = WOS.PEOPLE.filter(function (p) { return p.cat === c; }).length; return tile(['#/osoby/' + c, c === 'mysl' ? 'book' : c === 'swiat' ? 'globe' : 'user', cats[c], n + ' osób · quiz', { scena: 15, prez: 0, prem: 225, mysl: 265, mniej: 140, swiat: 190 }[c]]); }).join('') + '</section>';
     h += '<h2 class="sec">Galeria</h2><div class="chips">' + Object.keys(cats).map(function (c, i) { return '<button class="chip ' + (i === 0 ? 'on' : '') + '" data-c="' + c + '">' + cats[c] + '</button>'; }).join('') + '</div><section class="gallery" id="gal"></section>';
     main.innerHTML = h;

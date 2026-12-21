@@ -45,7 +45,7 @@ def main(path, write):
             for f, v in c['edit'].items():
                 if f not in col[n]: missing.append(f'{k}: brak kolumny {f}'); continue
                 old = sheets[n].cell(target[0], col[n][f]).value
-                sheets[n].cell(target[0], col[n][f], v if v != '' else None)
+                sheets[n].cell(target[0], col[n][f]).value = v if v != '' else None
                 done.append(f'POPRAW {k} · {f}: „{old or ""}” → „{v}”')
 
     for n, rows in to_delete.items():
