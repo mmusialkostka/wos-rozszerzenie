@@ -1100,4 +1100,16 @@
   applyTheme();
   G.checkBadges();
   route();
+
+  /* jednorazowy komunikat przy pierwszym wejściu – strona rozmyta, dalej dopiero po „Rozumiem” */
+  if (!S.seenNotice) {
+    var nb = document.createElement('div'); nb.className = 'notice-back';
+    nb.innerHTML = '<div class="notice" role="alertdialog" aria-modal="true" aria-labelledby="ntitle" aria-describedby="ntext"><p class="kicker">Zanim zaczniesz</p><h2 id="ntitle">Ważna informacja</h2>' +
+      '<p id="ntext">Aplikacja jest tylko metodą powtórki i utrwalania materiału. Nie może stanowić jedynego sposobu nauki, lecz będzie dopełniać rzeczy robione poza nią – karty powtórzeniowe, robienie zadań maturalnych, przeglądanie i czytanie podręczników czy prezentacji. Wszystko jest dostępne na wspólnym dysku Google, nie można ograniczać się tylko do aplikacji.</p>' +
+      '<button class="btn primary block" id="nok">Rozumiem</button></div>';
+    document.body.appendChild(nb); document.body.classList.add('noscroll');
+    var nok = nb.querySelector('#nok'); nok.focus();
+    nok.onclick = function () { S.seenNotice = Date.now(); G.save(); document.body.classList.remove('noscroll'); nb.remove(); };
+    nb.addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); nok.focus(); } });
+  }
 })();

@@ -760,3 +760,10 @@ a { color: var(--ink); }
 .secphoto figcaption { position: absolute; right: 8px; bottom: 6px; font-size: .6rem; max-width: 80%; text-align: right; }
 .secphoto figcaption a { color: #fff; text-decoration: none; background: rgba(0, 0, 0, .45); padding: 2px 6px; border-radius: 4px; }
 @media (max-width: 520px) { .secphoto { height: 140px; } }
+
+/* jednorazowy komunikat przy pierwszym wejściu */
+.notice-back { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: tin .3s; }
+.notice { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 26px 24px; max-width: 460px; width: 100%; box-shadow: var(--shadow2); }
+.notice h2 { font-size: 1.3rem; margin-bottom: .6em; }
+.notice p#ntext { color: var(--ink2); line-height: 1.65; margin-bottom: 1.3em; }
+body.noscroll { overflow: hidden; }

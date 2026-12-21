@@ -779,6 +779,13 @@ a { color: var(--ink); }
 .secphoto figcaption a { color: #fff; text-decoration: none; background: rgba(0, 0, 0, .45); padding: 2px 6px; border-radius: 4px; }
 @media (max-width: 520px) { .secphoto { height: 140px; } }
 
+/* jednorazowy komunikat przy pierwszym wejściu */
+.notice-back { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: tin .3s; }
+.notice { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 26px 24px; max-width: 460px; width: 100%; box-shadow: var(--shadow2); }
+.notice h2 { font-size: 1.3rem; margin-bottom: .6em; }
+.notice p#ntext { color: var(--ink2); line-height: 1.65; margin-bottom: 1.3em; }
+body.noscroll { overflow: hidden; }
+
 </style>
 </head>
 <body>
@@ -5807,6 +5814,18 @@ var WOS = window.WOS || (window.WOS = {});
   applyTheme();
   G.checkBadges();
   route();
+
+  /* jednorazowy komunikat przy pierwszym wejściu – strona rozmyta, dalej dopiero po „Rozumiem” */
+  if (!S.seenNotice) {
+    var nb = document.createElement('div'); nb.className = 'notice-back';
+    nb.innerHTML = '<div class="notice" role="alertdialog" aria-modal="true" aria-labelledby="ntitle" aria-describedby="ntext"><p class="kicker">Zanim zaczniesz</p><h2 id="ntitle">Ważna informacja</h2>' +
+      '<p id="ntext">Aplikacja jest tylko metodą powtórki i utrwalania materiału. Nie może stanowić jedynego sposobu nauki, lecz będzie dopełniać rzeczy robione poza nią – karty powtórzeniowe, robienie zadań maturalnych, przeglądanie i czytanie podręczników czy prezentacji. Wszystko jest dostępne na wspólnym dysku Google, nie można ograniczać się tylko do aplikacji.</p>' +
+      '<button class="btn primary block" id="nok">Rozumiem</button></div>';
+    document.body.appendChild(nb); document.body.classList.add('noscroll');
+    var nok = nb.querySelector('#nok'); nok.focus();
+    nok.onclick = function () { S.seenNotice = Date.now(); G.save(); document.body.classList.remove('noscroll'); nb.remove(); };
+    nb.addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); nok.focus(); } });
+  }
 })();
 
 </script>
