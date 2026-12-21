@@ -704,6 +704,62 @@ input[type=number], input[type=search], input[type=text], input:not([type]), sel
   .main { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 }
 
+/* ============================================================
+   WERSJA 4 – jeszcze ciszej
+   Monochromia + jeden akcent tylko dla danych (postęp, wykres, gwiazdki).
+   Bez kolorowych bloków i ikon w ramkach; hierarchię budują typografia,
+   odstępy i cienkie linie.
+   ============================================================ */
+:root { --primary: #15171c; --primary-d: #000; --primary-2: #3b3f47; --primary-soft: #f0f0ed; --r: 12px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --primary: #eceef1; --primary-d: #fff; --primary-2: #c3c7ce; --primary-soft: #1f2227; } }
+:root[data-theme="dark"] { --primary: #eceef1; --primary-d: #fff; --primary-2: #c3c7ce; --primary-soft: #1f2227; }
+body { font-size: 15.5px; }
+h1 { font-size: 1.75rem; } .sec { font-size: 1rem; margin: 34px 0 12px; } .phead .lead { font-size: .95rem; }
+a { color: var(--ink); }
+
+/* górny pasek: tekst zamiast „pigułek” */
+.pill, .pill.goal.done { background: transparent; border: none; padding: 6px 6px; font-weight: 500; color: var(--muted); }
+.pill.hot { color: var(--ink); }
+.pill.goal.done { color: var(--ok); }
+.lvdot, .brand .logo { background: transparent; color: var(--ink); border: 1px solid var(--line2); }
+.status { background: var(--bg); }
+
+/* blok startowy: biały, bez wypełnienia */
+.hero { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.hero .kicker, .hero-r small { color: var(--muted); }
+.hero p { color: var(--ink2); }
+.hero h1 { font-size: 1.9rem; }
+.hero .bigring .bg { stroke: var(--bg2); }
+.hero .btn.light { background: var(--primary); color: var(--on-primary); }
+.hero .btn.ghostw { background: transparent; color: var(--ink); border-color: var(--line2); }
+.hero .badge-n { background: var(--on-primary); color: var(--primary); }
+
+/* licznik do matury: sama liczba */
+.mleft { background: transparent; border-radius: 0; border-right: 1px solid var(--line); color: var(--ink); width: 92px; height: auto; padding-right: 14px; }
+.mleft b { font-weight: 700; font-size: 2.4rem; }
+.mleft span { font-weight: 500; color: var(--muted); }
+
+/* kafle i działy: ikony bez ramek, liniowe, szare */
+.tile .tic, .sectile .sic, .pic, .secbadge .ic { background: transparent; border: none; color: var(--muted); width: 28px; height: 28px; }
+.tile { padding: 16px; gap: 12px; }
+.tile small, .sectile .snum { font-size: .78rem; }
+.bigic { background: transparent; border: none; }
+
+/* przyciski i wybór */
+.btn { font-weight: 500; }
+.btn.primary:hover { background: var(--primary-d); border-color: var(--primary-d); }
+.chip { background: transparent; }
+.tab.on, .seg button.on { background: var(--surface2); color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 6px 6px 0 0; }
+.nav a.on { box-shadow: inset 2px 0 0 var(--ink); }
+.tag.info, .rid, .qreq { background: transparent; border: 1px solid var(--line2); color: var(--ink2); }
+.week .day.today { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.combo.hot span { background: var(--ink); color: var(--surface); }
+.combo.hot { animation: none; }
+.fb.ok, .fb.bad, .fb.mid { background: var(--surface); border: 1px solid var(--line); }
+.fb.ok { border-left: 3px solid var(--ok); } .fb.bad { border-left: 3px solid var(--bad); } .fb.mid { border-left: 3px solid var(--mid); }
+.opt.right { background: var(--surface); } .opt.wrong { background: var(--surface); }
+@media (max-width: 900px) { .bottomnav a.on { color: var(--ink); } .bottomnav a.on .ic { stroke-width: 2.1; } }
+
 </style>
 </head>
 <body>
